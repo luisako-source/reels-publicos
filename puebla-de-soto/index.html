@@ -45,7 +45,7 @@ img{max-width:100%}a{color:inherit}
 
 <header class="ch"><div class="in"><img src="escudo.png" alt="Escudo del C.D. Puebla de Soto"><div style="flex:1"><div class="t1">Club Deportivo</div><div class="t2">Puebla de Soto</div><div class="t3">…tu club de la pedanía</div></div></div></header>
 <section id="inicio" style="max-width:760px;margin:0 auto;padding:22px 16px 10px">
- <div class="vid"><video src="escudo-v3.mp4" poster="escudo-poster-v3.jpg" autoplay muted playsinline preload="auto" aria-label="Escudo del club animado"></video><button class="snd" id="snd">🔊 Activar sonido</button></div>
+ <div class="vid"><video src="escudo-v3.mp4" poster="escudo-poster-v3.jpg" autoplay muted playsinline preload="auto" aria-label="Escudo del club animado"></video><button class="vbtn" id="snd" aria-label="Activar sonido" title="Sonido"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 10l5 5M22 10l-5 5"/></svg></button><button class="vbtn" id="rep" aria-label="Ver otra vez la animación" title="Ver otra vez" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button></div>
  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px">
   <a class="rc fill" href="app.html#inscripcion"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21c1-4 3.5-6 7-6s6 2 7 6M19 4v6M16 7h6"/></svg><div><b>Inscripciones</b><span>Nuevo jugador/a</span></div></a>
   <a class="rc" href="app.html#renovacion"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><div><b>Renovaciones</b><span>Ya eres del club</span></div></a>
@@ -53,139 +53,9 @@ img{max-width:100%}a{color:inherit}
  <a class="rc dark" href="app.html#cuotas" style="margin-top:20px"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><div><b>Pago de cuotas</b><span>Paga la cuota de la temporada</span></div></a>
  <a class="rc" href="https://www.ffrm.es/" rel="noopener" style="margin-top:20px"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>Calendarios y resultados</b><span>Federación de Fútbol (FFRM)</span></div></a>
  <div class="stats" style="margin-top:20px"><div><b>+20</b><span>Equipos</span></div><div><b>~300</b><span>Licencias</span></div><div><b>1989</b><span>Fundación</span></div></div>
- <p style="text-align:center;margin:18px 0 0"><a class="btn b-line" href="#club" style="border-color:var(--ring)">Conoce el club ↓</a></p>
+ <p style="text-align:center;margin:18px 0 0"><a class="btn b-line" href="app.html#club" style="border-color:var(--ring)">Conoce el club</a></p>
 </section>
 <main>
-
-<style>
-.club{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
-.club h2{margin-bottom:18px}
-.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px;margin-top:26px}
-.pillar{background:var(--lime);border-radius:14px;padding:18px 20px}
-.pillar h3{font-size:22px;color:var(--red-ink)}:root[data-theme=dark] .pillar h3{color:#f3958a}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pillar h3{color:#f3958a}}
-.pillar p{margin:6px 0 0;font-size:16px}
-.timeline{position:relative;background:var(--pitch);color:#fff;border-radius:22px;padding:30px 28px;overflow:hidden}
-.timeline::after{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border:3px solid rgba(255,255,255,.15);border-radius:50%}
-.timeline h3{margin-bottom:12px}
-.tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:5.2em 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.18)}
-.tl b{font:800 26px "Playfair Display",sans-serif;color:var(--lamp)}
-@media(max-width:820px){.club{grid-template-columns:1fr}}
-</style>
-<section class="band" id="club"><div class="wrap club">
- <div>
-  <h2>Un club de pedanía con alma de grande</h2>
-  <p class="lead">El C.D. Puebla de Soto nació en 1989 en esta pedanía de Murcia y no ha dejado de crecer: hoy suma más de veinte equipos y cerca de trescientas licencias. Aquí se forman futbolistas, pero sobre todo se forman personas.</p>
-  <div class="ctas2"><a class="btn b-pitch" href="#equipos">Ver equipos</a><a class="btn b-line" href="app.html#inscripcion">Inscribe a tu hijo</a><a class="btn b-line" href="#contacto">Contactar</a></div>
-  <div class="pillars">
-   <div class="pillar"><h3>Formación</h3><p>Entrenadores con método y un plan de trabajo por edades, de debutantes a sénior.</p></div>
-   <div class="pillar"><h3>Valores</h3><p>Respeto al rival, al árbitro y al compañero. El esfuerzo se aplaude antes que el resultado.</p></div>
-   <div class="pillar"><h3>Familia</h3><p>Padres, abuelos y vecinos en la grada. El club es de todos los que lo empujan.</p></div>
-  </div>
- </div>
- <aside class="timeline" aria-label="Historia del club">
-  <img src="escudo.png" alt="Escudo del C.D. Puebla de Soto" style="float:right;width:120px;height:auto;margin:-6px -6px 10px 12px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))"><h3>Nuestra historia</h3>
-  <ul class="tl">
-   <li><b>1989</b><span>Fundación del club en Puebla de Soto.</span></li>
-   <li><b>1988-94</b><span>Primeras temporadas en Primera y Segunda Regional.</span></li>
-   <li><b>Hoy</b><span>Más de 20 equipos y cerca de 300 licencias.</span></li>
-   <li><b>2026</b><span>Entrada en el programa Escoles VCF del Valencia CF.</span></li>
-  </ul>
- </aside>
-</div></section>
-
-<style>
-.vcf{background:var(--deep);color:#fff}
-.vcf .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.vcf .lead{color:#f2ddd9}
-.badge{aspect-ratio:16/10;border-radius:22px;background:linear-gradient(135deg,#b02418,#3d0b07);display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid #5a1a14}
-.badge svg{width:86%;height:86%}
-.vcf ul{padding-left:20px;margin:18px 0 0}.vcf li{margin:6px 0}
-@media(max-width:820px){.vcf .wrap{grid-template-columns:1fr}}
-</style>
-<section class="band vcf" id="escoles"><div class="wrap">
- <div class="badge" aria-hidden="true">
-  <svg viewBox="0 0 400 250"><g fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="2"><rect x="10" y="10" width="380" height="230" rx="6"/><path d="M200 10v230"/><circle cx="200" cy="125" r="44"/><rect x="10" y="70" width="56" height="110"/><rect x="334" y="70" width="56" height="110"/></g>
-  <g font-family="Playfair Display" font-weight="800" text-anchor="middle"><image href="escudo.png" x="35" y="55" width="140" height="122"/><text x="200" y="135" font-size="34" fill="#f4cc46">+</text><text x="295" y="118" font-size="40" fill="#fff">ESCOLES</text><text x="295" y="152" font-size="40" fill="#fff">VCF</text></g></svg>
- </div>
- <div>
-  <h2>Club conveniado Escoles VCF</h2>
-  <p class="lead">En julio de 2026 el Valencia CF incorporó al C.D. Puebla de Soto a su programa Escoles VCF, una red de unos cincuenta clubes en la Comunitat Valenciana y la Región de Murcia.</p>
-  <ul><li>Metodología de trabajo compartida con la Academia.</li><li>Formación para nuestros entrenadores.</li><li>Seguimiento y oportunidades para los jugadores.</li></ul>
-  <div class="ctas2"><a class="btn b-lamp" href="app.html#inscripcion">Quiero que juegue aquí</a><a class="btn b-line" href="app.html#renovacion">Renovar plaza</a></div>
-  <p class="sample">Las ventajas concretas del convenio las confirma el club; aquí se indican de forma general.</p>
- </div>
-</div></section>
-
-<style>
-.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px;margin-top:32px}
-.team{position:relative;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
-.team .shirt{height:132px;background:var(--pitch);display:grid;place-items:center;position:relative}
-.team .shirt::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.06) 22px 44px)}
-.team .shirt svg{width:84px;height:84px;position:relative}
-.team .body{padding:16px 18px 20px}
-.team h3{font-size:28px}.team .age{font-weight:700;color:var(--red-ink)}
-.team p{margin:6px 0 0;font-size:15px;color:var(--soft)}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;font:600 15px Manrope,sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--pitch);border-color:var(--pitch);color:#fff}
-</style>
-<section class="band" id="equipos"><div class="wrap">
- <h2>Nuestros equipos</h2>
- <p class="lead">Del primer toque a la competición sénior. Cada edad tiene su equipo, su entrenador y su objetivo.</p>
- <div class="filters" role="group" aria-label="Filtrar equipos">
-  <button class="chip" aria-pressed="true" data-f="todos">Todos</button><button class="chip" aria-pressed="false" data-f="base">Fútbol base</button><button class="chip" aria-pressed="false" data-f="comp">Competición</button>
- </div>
- <div class="teams" id="teams"></div>
- <p class="sample">Edades orientativas por año de nacimiento; el club confirmará categorías y número de equipos de la temporada 2026-27.</p>
-</div></section>
-
-<style>
-.cal{background:var(--lime)}
-.cal .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
-.matches{display:grid;gap:12px}
-.match{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border-radius:14px;padding:14px 18px;border:1px solid var(--line)}
-.match .d{font:800 28px/1 "Playfair Display",sans-serif;color:var(--red-ink);white-space:nowrap}.match .d small{display:block;font:600 14px Manrope,sans-serif;color:var(--soft)}
-.match b{display:block;font-size:18px}.match span{font-size:15px;color:var(--soft)}
-.match .tag{font:700 13px Manrope,sans-serif;padding:6px 12px;border-radius:999px;background:var(--pitch);color:#fff;white-space:nowrap;border:2px solid var(--pitch)}.match .tag.out{background:transparent;border-color:var(--red-ink);color:var(--red-ink)}
-@media(max-width:820px){.cal .wrap{grid-template-columns:1fr}}
-@media(max-width:480px){.match{grid-template-columns:4.4em minmax(0,1fr)}.match .tag{grid-column:2;justify-self:start}}
-</style>
-<section class="band cal" id="calendario"><div class="wrap">
- <div>
-  <h2>Próximos partidos</h2>
-  <p class="lead">Todos los encuentros del fin de semana, con hora y campo. Ven a animar: el equipo juega mejor con su gente detrás.</p>
-  <div class="ctas2"><a class="btn b-pitch" href="https://www.ffrm.es/" rel="noopener">Calendario de la Federación</a><a class="btn b-line" href="https://www.instagram.com/c.d.puebladesoto/" rel="noopener">Resultados en Instagram</a></div>
- </div>
- <div>
-  <div class="matches" id="matches"></div>
-  <p class="sample">Partidos de ejemplo para ver el diseño; se cargarán desde el calendario de la Federación de Fútbol de la Región de Murcia.</p>
- </div>
-</div></section>
-
-<style>
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:180px;gap:12px;margin-top:30px}
-.ph{border-radius:14px;overflow:hidden;position:relative;background:var(--pitch2)}
-.ph:nth-child(1){grid-column:span 2;grid-row:span 2}.ph:nth-child(6){grid-column:span 2}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph svg{width:100%;height:100%;display:block}
-.ph figcaption{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:14px;padding:4px 10px;border-radius:6px}
-.drop{margin-top:16px;border:2px dashed var(--line);border-radius:14px;padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.drop.over{border-color:var(--lamp);background:color-mix(in srgb,var(--lamp) 12%,transparent)}
-.drop p{margin:0;font-size:15px;color:var(--soft);max-width:60ch}
-@media(max-width:720px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}.ph:nth-child(6){grid-column:span 2}}
-</style>
-<section class="band" id="galeria"><div class="wrap">
- <h2>La vida del club</h2>
- <p class="lead">Partidos, entrenamientos, torneos y celebraciones. La temporada contada en imágenes.</p>
- <div class="gal" id="gal"></div>
- <div class="ctas2" style="margin-top:18px"><a class="btn b-pitch" href="https://www.instagram.com/c.d.puebladesoto/" rel="noopener">Más fotos en Instagram</a><a class="btn b-line" href="https://www.facebook.com/CDPUEBLADESOTO/" rel="noopener">Facebook del club</a></div>
- <div class="drop" id="drop">
-  <p>Vista previa para el club: arrastra aquí fotos (o pulsa el botón) para ver cómo quedarían en la galería. Se quedan en tu navegador; no se sube nada.</p>
-  <label class="btn b-pitch" for="fotos">Elegir fotos</label><input type="file" id="fotos" accept="image/*" multiple hidden>
- </div>
-</div></section>
 
 <style>
 .fam{background:var(--deep);color:#fff}
@@ -248,49 +118,6 @@ body.pay main>*:not(#familias){display:none!important}
 </div></section>
 
 <style>
-.ins .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px)}
-.fees{list-style:none;padding:0;margin:20px 0 0}
-.fees li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.fees b{white-space:nowrap;font:800 24px "Playfair Display",sans-serif;color:var(--red-ink)}
-form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-form h3{grid-column:1/-1}
-label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
-.full{grid-column:1/-1}
-input,select{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;grid-column:1/-1}
-.check input{width:22px;min-height:22px;height:22px;flex:none;margin-top:2px}
-.ok-msg{grid-column:1/-1;background:var(--lime);border-radius:12px;padding:14px;display:none}
-@media(max-width:820px){.ins .wrap{grid-template-columns:1fr}}
-@media(max-width:480px){form{grid-template-columns:1fr}}
-</style>
-<section class="band ins" id="inscripcion"><div class="wrap">
- <div>
-  <h2>Inscripciones temporada 2026-27</h2>
-  <p class="lead">Rellena la preinscripción y el club te llama para la prueba de nivel o para cerrar plaza en su equipo.</p>
-  <ul class="fees">
-   <li><span>Matrícula (equipación y seguro incluidos)</span><b>90 €</b></li>
-   <li><span>Cuota mensual, septiembre a junio</span><b>30 €</b></li>
-   <li><span>Segundo hermano</span><b>−20 %</b></li>
-   <li><span>Debutantes (2 días por semana)</span><b>22 €</b></li>
-  </ul>
-  <p class="sample">Importes de ejemplo; los fija la junta directiva del club.</p>
- </div>
- <form id="form" novalidate>
-  <h3>Preinscripción</h3>
-  <label class="f full">Tipo de solicitud<select id="f-tipo"><option>Nueva inscripción</option><option>Renovación</option></select></label>
-  <label class="f">Nombre del jugador<input id="f-nombre" required autocomplete="off"></label>
-  <label class="f">Año de nacimiento<select id="f-anio" required></select></label>
-  <label class="f">Madre, padre o tutor<input id="f-tutor" required autocomplete="name"></label>
-  <label class="f">Teléfono<input id="f-tel" type="tel" required autocomplete="tel"></label>
-  <label class="f full">Correo electrónico<input id="f-mail" type="email" required autocomplete="email"></label>
-  <label class="f full">Categoría que le corresponde<input id="f-cat" readonly placeholder="Se calcula con el año de nacimiento"></label>
-  <label class="check"><input type="checkbox" id="f-rgpd" required><span>Soy el padre, madre o tutor legal y he leído la <a href="#privacidad">política de privacidad</a>. Acepto que el club trate estos datos para gestionar la inscripción.</span></label>
-  <button class="btn b-pitch full" type="submit" style="justify-content:center">Enviar preinscripción</button>
-  <div class="ok-msg" id="okmsg" role="status"></div>
- </form>
-</div></section>
-
-<style>
 .spons{background:var(--bg);text-align:left;border-top:1px solid var(--line)}
 .logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:14px;margin-top:26px}
 .logo{min-height:130px;border-radius:14px;background:#fff;color:#1d0d0b;border:1px solid #e6dcda;display:grid;place-items:center;font:800 26px "Playfair Display",sans-serif;text-align:center;padding:12px}
@@ -314,25 +141,16 @@ a.logo{text-decoration:none;color:inherit;transition:transform .15s,border-color
  <h2>Gracias a quienes nos empujan</h2>
  <p class="lead">Empresas de la zona que hacen posible que cada niño tenga equipación, campo y torneo.</p>
  
- <div class="logos"><a class="logo" href="https://www.gadeasesores.com/" rel="noopener"><img class="slogo" referrerpolicy="no-referrer" src="https://www.gadeasesores.com/wp-content/themes/gade/assets/images/logo-gade-header.svg" alt="GADE Asesores y Abogados" onerror="this.outerHTML='GADE'"><small>Asesoría y abogados · Murcia</small><small class="lk">Visitar web →</small></a><a class="logo" href="https://clesol.es/" rel="noopener"><img class="slogo" referrerpolicy="no-referrer" src="https://clesol.es/wp-content/uploads/2025/11/Logo_V2_Clesol.png" alt="CLESOL" onerror="this.outerHTML='CLESOL'"><small>Limpieza y mantenimiento de placas solares</small><small class="lk">Visitar web →</small></a><a class="logo" href="https://wearejeff.com/es/mrjeff/store/santodomingo-seiquer/" rel="noopener"><img class="slogo" src="mrjeff.png" alt="Mr Jeff"><small>Lavandería · C/ Alejandro Séiquer, 26 · Murcia</small><small class="lk">Visitar web →</small></a><a class="logo" href="https://www.electrollorente.es/" rel="noopener"><img class="slogo" referrerpolicy="no-referrer" src="https://electrollorente.es/wp-content/uploads/2024/02/logo-letras-imagen.webp" alt="Electro Llorente" onerror="this.outerHTML='Electro Llorente'"><small>Reparación de electrodomésticos · Puebla de Soto</small><small class="lk">Visitar web →</small></a>
- <div class="ctas2" style="margin-top:22px"><a class="btn b-pitch" href="#contacto">Quiero patrocinar al club</a></div></div>
-</div></section>
-
-<style>
-.contact .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.contact h2{grid-column:1/-1}
-.ci{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.ci h3{font-size:22px;margin-bottom:8px}.ci p{margin:0;font-size:16px}
-.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.soc a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--lime);font-weight:700;text-decoration:none}
-@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+ <style id="spons-grid">
+.spgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.spc{background:#fff;border:2px solid var(--ring,#e8b0a7);border-radius:18px;height:110px;overflow:hidden;display:grid;place-items:center;padding:12px;text-decoration:none;color:#2a0b08;transition:transform .15s,box-shadow .15s}
+.spc:hover{transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(74,15,11,.5)}
+.spc img{max-width:100%;max-height:78px;width:auto;height:auto;object-fit:contain}
+.spc b{font:800 15px Figtree,sans-serif;text-align:center}
+@media(max-width:760px){.spgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}.spc{height:76px!important;padding:6px!important;border-radius:14px}.spc img{max-height:56px!important}.spc b{font-size:11px}}
 </style>
-<section class="band contact" id="contacto"><div class="wrap">
- <h2>Ven a vernos</h2>
- <div class="ci"><h3>Domicilio social</h3><p>C/ Nuestra Señora de las Mercedes, 2, 2.º<br>30836 Puebla de Soto (Murcia)</p></div>
- <div class="ci"><h3>Cómo llegar</h3><div class="soc"><a href="https://www.google.com/maps/search/?api=1&query=Puebla+de+Soto+Murcia+campo+de+f%C3%BAtbol" rel="noopener">Abrir en Google Maps</a><a href="app.html">Abrir la app</a></div></div>
- <div class="ci"><h3>Síguenos</h3><div class="soc"><a href="https://www.instagram.com/c.d.puebladesoto/">Instagram</a><a href="https://www.facebook.com/CDPUEBLADESOTO/">Facebook</a><a href="https://x.com/cdpuebladesoto">X</a></div></div>
- <div class="ci"><h3>Horario de oficina</h3><p>Lunes a viernes, de 18:00 a 20:30, en el campo.</p><p class="sample">Horario de ejemplo; a confirmar por el club.</p></div>
+<div class="spgrid"><a class="spc" href="https://www.gadeasesores.com/" target="_blank" rel="noopener" title="GADE Asesores y Abogados"><img src="https://www.gadeasesores.com/wp-content/themes/gade/assets/images/logo-gade-header.svg" alt="GADE Asesores y Abogados" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<b>GADE Asesores y Abogados</b>'"></a><a class="spc" href="https://www.coinbroker.es/" target="_blank" rel="noopener" title="Coinbroker Murcia"><img src="patrocinadores/coinbroker.png" alt="Coinbroker Murcia" loading="lazy" onerror="this.outerHTML='<b>Coinbroker Murcia</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=Centro+%C3%93ptico+Alcantarilla" target="_blank" rel="noopener" title="Centro Óptico Alcantarilla"><img src="patrocinadores/centro-optico.png" alt="Centro Óptico Alcantarilla" loading="lazy" onerror="this.outerHTML='<b>Centro Óptico Alcantarilla</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=SFM+San+Francisco+m%C3%A1rmol+encimeras+Murcia" target="_blank" rel="noopener" title="San Francisco, mármol y encimeras"><img src="patrocinadores/san-francisco.png" alt="San Francisco, mármol y encimeras" loading="lazy" onerror="this.outerHTML='<b>San Francisco, mármol y encimeras</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=TSM+Log%C3%ADstica+Murcia" target="_blank" rel="noopener" title="TSM Logística"><img src="patrocinadores/tsm-logistica.png" alt="TSM Logística" loading="lazy" onerror="this.outerHTML='<b>TSM Logística</b>'"></a><a class="spc" href="https://clesol.es/" target="_blank" rel="noopener" title="CLESOL"><img src="patrocinadores/clesol.png" alt="CLESOL" loading="lazy" onerror="this.outerHTML='<b>CLESOL</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=Centro+Deportivo+Baktun+13+Alcantarilla" target="_blank" rel="noopener" title="Fitness Club Baktun 13"><img src="patrocinadores/baktun13.png" alt="Fitness Club Baktun 13" loading="lazy" onerror="this.outerHTML='<b>Fitness Club Baktun 13</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=Precocinados+Don+Carlos+Murcia" target="_blank" rel="noopener" title="Precocinados Don Carlos"><img src="patrocinadores/don-carlos.png" alt="Precocinados Don Carlos" loading="lazy" onerror="this.outerHTML='<b>Precocinados Don Carlos</b>'"></a><a class="spc" href="https://wa.me/34620261883" target="_blank" rel="noopener" title="Realizador de suelos, obras e interiorismo"><img src="patrocinadores/suelos.png" alt="Realizador de suelos, obras e interiorismo" loading="lazy" onerror="this.outerHTML='<b>Realizador de suelos, obras e interiorismo</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=Roca+Alimentaci%C3%B3n+Murcia" target="_blank" rel="noopener" title="Roca Alimentación"><img src="patrocinadores/roca.png" alt="Roca Alimentación" loading="lazy" onerror="this.outerHTML='<b>Roca Alimentación</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=Pescados+Canario+Murcia" target="_blank" rel="noopener" title="Pescados Canario"><img src="patrocinadores/pescados.png" alt="Pescados Canario" loading="lazy" onerror="this.outerHTML='<b>Pescados Canario</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=Jorge+Vives+construcci%C3%B3n+y+reformas+Murcia" target="_blank" rel="noopener" title="Jorge Vives, construcción y reformas"><img src="patrocinadores/jorge-vives.png" alt="Jorge Vives, construcción y reformas" loading="lazy" onerror="this.outerHTML='<b>Jorge Vives, construcción y reformas</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=Delivering+Experiences+log%C3%ADstica+Murcia" target="_blank" rel="noopener" title="Delivering Experiences, logística"><img src="patrocinadores/delivering.png" alt="Delivering Experiences, logística" loading="lazy" onerror="this.outerHTML='<b>Delivering Experiences, logística</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=Orenes+Fish+Murcia" target="_blank" rel="noopener" title="Orenes Fish"><img src="patrocinadores/orenes.png" alt="Orenes Fish" loading="lazy" onerror="this.outerHTML='<b>Orenes Fish</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=Munva+Eventos+Murcia" target="_blank" rel="noopener" title="Munva Eventos"><img src="patrocinadores/munva.png" alt="Munva Eventos" loading="lazy" onerror="this.outerHTML='<b>Munva Eventos</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=M%C3%A1rmoles+Alcantarilla" target="_blank" rel="noopener" title="Mármoles Alcantarilla"><img src="patrocinadores/marmoles.png" alt="Mármoles Alcantarilla" loading="lazy" onerror="this.outerHTML='<b>Mármoles Alcantarilla</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=Iberia+Vitae+Murcia" target="_blank" rel="noopener" title="Iberia Vitae"><img src="patrocinadores/iberia.png" alt="Iberia Vitae" loading="lazy" onerror="this.outerHTML='<b>Iberia Vitae</b>'"></a><a class="spc" href="https://wearejeff.com/es/mrjeff/store/santodomingo-seiquer/" target="_blank" rel="noopener" title="Mr Jeff Murcia"><img src="mrjeff.png" alt="Mr Jeff Murcia" loading="lazy" onerror="this.outerHTML='<b>Mr Jeff Murcia</b>'"></a><a class="spc" href="https://www.electrollorente.es/" target="_blank" rel="noopener" title="Electro Llorente"><img src="https://electrollorente.es/wp-content/uploads/2024/02/logo-letras-imagen.webp" alt="Electro Llorente" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<b>Electro Llorente</b>'"></a></div>
+ <div class="ctas2" style="margin-top:22px"><a class="btn b-pitch" href="app.html#contacto">Quiero patrocinar al club</a></div></div>
 </div></section>
 
 <style>
@@ -455,6 +273,10 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){.rc.dark::after{animation:none}}
 @media(max-width:560px){.rc:not(.dark){flex-direction:column;align-items:flex-start;gap:10px;padding:18px 16px}.rc:not(.dark) b{font-size:19px}.rc:not(.dark) span{font-size:15px}}
 .rep{width:44px;height:44px;padding:0!important;display:grid;place-items:center;font-size:22px!important;line-height:1;opacity:.85}.rep:hover{opacity:1}
+.vbtn{position:absolute;bottom:12px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(40,10,8,.55);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;transition:opacity .25s}
+.vbtn[hidden]{display:none!important}.vbtn:hover{background:rgba(74,15,11,.85)}
+#snd{right:12px}#rep{right:58px}
+.vid.fin #snd,.vid.fin #rep{opacity:0;pointer-events:none}.vid.fin.show #snd,.vid.fin.show #rep{opacity:1;pointer-events:auto}
 .snd{position:absolute;right:14px;bottom:14px;border:2px solid var(--ring);background:var(--dk);color:#fff;border-radius:999px;padding:10px 18px;font:700 15px Figtree,sans-serif;cursor:pointer}
 </style>
 <style id="rincon-sec">
@@ -477,10 +299,10 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 footer{background:transparent!important;border-top:2px solid var(--ring)!important}
 .logo{border:3px solid var(--ring)!important}.main-spon{border:3px solid var(--ring)!important;box-shadow:none!important}
 </style>
-<nav class="bbar" aria-label="Navegación principal"><a href="#inicio" data-v="inicio" class=""><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span>Inicio</span></a><a href="#equipos" data-v="equipos" class=""><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Temporada</span></a><a href="app.html#cuotas" data-v="cuotas" class="pay"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><span>Cuotas</span></a><a href="#club" data-v="club" class=""><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><span>El club</span></a><a href="#contacto" data-v="contacto" class=""><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contacto</span></a></nav>
+<nav class="bbar" aria-label="Navegación principal"><a href="#inicio" data-v="inicio" class=""><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span>Inicio</span></a><a href="app.html#temporada" data-v="temporada" class=""><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Temporada</span></a><a href="app.html#cuotas" data-v="cuotas" class="pay"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><span>Cuotas</span></a><a href="app.html#club" data-v="club" class=""><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><span>El club</span></a><a href="app.html#contacto" data-v="contacto" class=""><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contacto</span></a></nav>
 <script>
 {
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s)||document.createElement("div");
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const now=new Date();
 /* Pon aquí la dirección de la plataforma de pagos cuando el club la contrate */
@@ -545,29 +367,28 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;con
 }
 {const bl=[...document.querySelectorAll('.bbar a[href^="#"]')];const secs=bl.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){bl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(x=>io.observe(x))}
-{const bt=document.getElementById('snd'),vd=document.querySelector('.vid video');if(bt&&vd){
-// el vídeo se ve una sola vez al cargar; al acabar queda la foto fija del escudo
+{const bt=document.getElementById('snd'),rep=document.getElementById('rep'),vd=document.querySelector('.vid video');if(bt&&vd){
+const box=vd.parentElement, ON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>', OFF='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 10l5 5M22 10l-5 5"/></svg>';
+const icono=()=>{bt.innerHTML=vd.muted?OFF:ON;bt.setAttribute('aria-label',vd.muted?'Activar sonido':'Silenciar')};
+const im=new Image();im.src='escudo-poster-v3.jpg';im.alt='Escudo del C.D. Puebla de Soto';im.style.cssText='width:100%;height:100%;object-fit:cover;display:block;cursor:pointer';
+let done=false,tmr,hide;
 vd.loop=false;vd.removeAttribute('loop');
-const etiqueta=()=>{bt.textContent=vd.muted?'🔊 Activar sonido':'🔇 Silenciar'};
-let done=false;
-const box=vd.parentElement;const im=new Image();im.src='escudo-poster-v3.jpg';im.alt='Escudo del C.D. Puebla de Soto';im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';
-const rep=document.createElement('button');rep.className='snd rep';rep.textContent='↻';rep.setAttribute('aria-label','Ver otra vez la animación');rep.title='Ver otra vez';rep.hidden=true;box.appendChild(rep);
-let tmr;
-const fijar=()=>{if(done)return;done=true;clearTimeout(tmr);try{vd.pause()}catch(e){};vd.replaceWith(im);bt.hidden=true;rep.hidden=false};
-rep.addEventListener('click',e=>{e.stopPropagation();done=false;im.replaceWith(vd);vd.currentTime=0;vd.muted=false;vd.play().catch(()=>{vd.muted=true;vd.play().catch(()=>{})});rep.hidden=true;bt.hidden=false;etiqueta();tmr=setTimeout(fijar,15000)});
+// al acabar: foto fija y botones ocultos; al tocar el escudo, aparecen unos segundos
+const fijar=()=>{if(done)return;done=true;clearTimeout(tmr);try{vd.pause()}catch(e){};vd.replaceWith(im);rep.hidden=false;box.classList.add('fin')};
+const mostrar=()=>{box.classList.add('show');clearTimeout(hide);hide=setTimeout(()=>box.classList.remove('show'),4000)};
+im.addEventListener('click',e=>{e.stopPropagation();mostrar()});
 vd.addEventListener('ended',fijar);
 vd.addEventListener('timeupdate',()=>{if(vd.duration&&vd.currentTime>=vd.duration-0.08)fijar()});
-tmr=setTimeout(fijar,15000);   // por si el móvil no reproduce el vídeo
-bt.addEventListener('click',e=>{e.stopPropagation();vd.muted=!vd.muted;etiqueta()});
-// 1) intentar arrancar con sonido; si el navegador lo bloquea, arrancar en silencio
-vd.muted=false;
-const p=vd.play();
-if(p&&p.catch){p.then(etiqueta).catch(()=>{vd.muted=true;vd.play().catch(()=>{});etiqueta();
-  // 2) activar el sonido con el primer toque en cualquier parte de la página
-  const activar=()=>{if(!done&&vd.muted){vd.muted=false;vd.play().catch(()=>{});etiqueta()}quitar()};
-  const ev=['pointerdown','touchstart','keydown','click'];const quitar=()=>ev.forEach(n=>document.removeEventListener(n,activar,true));
-  ev.forEach(n=>document.addEventListener(n,activar,{capture:true,once:false,passive:true}));});}
-else etiqueta();}}
+tmr=setTimeout(fijar,15000);
+bt.addEventListener('click',e=>{e.stopPropagation();vd.muted=!vd.muted;icono();if(done)mostrar()});
+rep.addEventListener('click',e=>{e.stopPropagation();done=false;box.classList.remove('fin','show');im.replaceWith(vd);vd.currentTime=0;vd.muted=false;vd.play().catch(()=>{vd.muted=true;vd.play().catch(()=>{})});rep.hidden=true;icono();tmr=setTimeout(fijar,15000)});
+// sonido: intentar arrancar con audio; si el navegador lo bloquea, activarlo al primer toque
+vd.muted=false;const p=vd.play();
+if(p&&p.catch){p.then(icono).catch(()=>{vd.muted=true;vd.play().catch(()=>{});icono();
+  const ev=['pointerdown','touchstart','keydown'];const quitar=()=>ev.forEach(n=>document.removeEventListener(n,activar,true));
+  const activar=()=>{if(!done&&vd.muted){vd.muted=false;vd.play().catch(()=>{});icono()}quitar()};
+  ev.forEach(n=>document.addEventListener(n,activar,{capture:true,passive:true}));});} else icono();
+}}
 </script>
 </body>
 </html>

@@ -94,7 +94,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 4px;
 
 <!-- INICIO -->
 <section class="view" id="v-inicio">
- <div class="vid"><video src="escudo-v3.mp4" poster="escudo-poster-v3.jpg" autoplay muted playsinline preload="auto" aria-label="Escudo del club animado"></video><button class="snd" id="snd">🔊 Activar sonido</button></div>
+ <div class="vid"><video src="escudo-v3.mp4" poster="escudo-poster-v3.jpg" autoplay muted playsinline preload="auto" aria-label="Escudo del club animado"></video><button class="vbtn" id="snd" aria-label="Activar sonido" title="Sonido"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 10l5 5M22 10l-5 5"/></svg></button><button class="vbtn" id="rep" aria-label="Ver otra vez la animación" title="Ver otra vez" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button></div>
  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px">
   <a class="rc fill" href="#inscripcion"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21c1-4 3.5-6 7-6s6 2 7 6M19 4v6M16 7h6"/></svg><div><b>Inscripciones</b><span>Nuevo jugador/a</span></div></a>
   <a class="rc" href="#renovacion"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><div><b>Renovaciones</b><span>Ya eres del club</span></div></a>
@@ -109,10 +109,11 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 4px;
 </section>
 <section class="view" id="v-club">
  <h1>El club</h1>
- <div class="card" style="margin-top:14px"><h3>Desde 1989</h3><p>El C.D. Puebla de Soto nació en 1989 en esta pedanía de Murcia. Hoy suma más de veinte equipos y cerca de trescientas licencias.</p></div>
- <div class="card"><h3>Club conveniado Escoles VCF</h3><p>Desde julio de 2026 formamos parte del programa de clubes del Valencia CF en la Región de Murcia.</p></div>
- <div class="card"><h3>Nuestros valores</h3><p>Formación, respeto y familia. El esfuerzo se aplaude antes que el resultado.</p></div>
- <a class="btn full" href="./">Ver la web del club</a>
+ <div class="card" style="margin-top:14px"><h3>Desde 1989</h3><p>El C.D. Puebla de Soto nació en 1989 en esta pedanía de Murcia. Hoy suma más de veinte equipos y cerca de trescientas licencias, de debutantes a sénior.</p></div>
+ <div class="card row"><img src="escoles-vcf.png" alt="Escudo de Escoles VCF" style="width:72px;height:72px;flex:none"><div><h3>Club conveniado Escoles VCF</h3><p>Desde julio de 2026 formamos parte del programa de clubes del Valencia CF: metodología compartida, formación para entrenadores y seguimiento de jugadores.</p></div></div>
+ <div class="card"><h3>Nuestros valores</h3><p>Formación, respeto al rival y al árbitro, y familia. El esfuerzo se aplaude antes que el resultado.</p></div>
+ <a class="card" href="https://www.instagram.com/c.d.puebladesoto/" rel="noopener" style="display:flex;align-items:center;gap:14px;text-decoration:none"><span class="ico">📷</span><div><h3>Fotos y resultados</h3><p>Síguenos en Instagram</p></div><span class="chev">↗</span></a>
+ <a class="card" href="#patrocinadores" style="display:flex;align-items:center;gap:14px;text-decoration:none"><span class="ico">🤝</span><div><h3>Patrocinadores</h3><p>Empresas que apoyan al club</p></div><span class="chev">›</span></a>
 </section>
 
 <!-- TEMPORADA -->
@@ -152,12 +153,15 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 4px;
 <section class="view" id="v-patrocinadores">
  <a class="back" href="#temporada">‹ Temporada</a>
  <h1>Patrocinadores</h1>
- <div class="sp" style="margin-top:14px">
-  <a href="https://www.gadeasesores.com/" rel="noopener"><span><img referrerpolicy="no-referrer" src="https://www.gadeasesores.com/wp-content/themes/gade/assets/images/logo-gade-header.svg" alt="GADE Asesores y Abogados" onerror="this.outerHTML='GADE'"><small>Asesoría y abogados · Murcia</small></span></a>
-  <a href="https://clesol.es/" rel="noopener"><span><img referrerpolicy="no-referrer" src="https://clesol.es/wp-content/uploads/2025/11/Logo_V2_Clesol.png" alt="CLESOL" onerror="this.outerHTML='CLESOL'"><small>Limpieza de placas solares</small></span></a>
-  <a href="https://wearejeff.com/es/mrjeff/store/santodomingo-seiquer/" rel="noopener"><span><img src="mrjeff.png" alt="Mr Jeff"><small>Lavandería · Murcia</small></span></a>
-  <a href="https://www.electrollorente.es/" rel="noopener"><span><img referrerpolicy="no-referrer" src="https://electrollorente.es/wp-content/uploads/2024/02/logo-letras-imagen.webp" alt="Electro Llorente" onerror="this.outerHTML='Electro Llorente'"><small>Electrodomésticos · Puebla de Soto</small></span></a>
- </div>
+ <style id="spons-grid">
+.spgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.spc{background:#fff;border:2px solid var(--ring,#e8b0a7);border-radius:18px;height:100px;overflow:hidden;display:grid;place-items:center;padding:12px;text-decoration:none;color:#2a0b08;transition:transform .15s,box-shadow .15s}
+.spc:hover{transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(74,15,11,.5)}
+.spc img{max-width:100%;max-height:70px;width:auto;height:auto;object-fit:contain}
+.spc b{font:800 15px Figtree,sans-serif;text-align:center}
+@media(max-width:760px){.spgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}.spc{height:76px!important;padding:6px!important;border-radius:14px}.spc img{max-height:56px!important}.spc b{font-size:11px}}
+</style>
+<div class="spgrid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><a class="spc" href="https://www.gadeasesores.com/" target="_blank" rel="noopener" title="GADE Asesores y Abogados"><img src="https://www.gadeasesores.com/wp-content/themes/gade/assets/images/logo-gade-header.svg" alt="GADE Asesores y Abogados" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<b>GADE Asesores y Abogados</b>'"></a><a class="spc" href="https://www.coinbroker.es/" target="_blank" rel="noopener" title="Coinbroker Murcia"><img src="patrocinadores/coinbroker.png" alt="Coinbroker Murcia" loading="lazy" onerror="this.outerHTML='<b>Coinbroker Murcia</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=Centro+%C3%93ptico+Alcantarilla" target="_blank" rel="noopener" title="Centro Óptico Alcantarilla"><img src="patrocinadores/centro-optico.png" alt="Centro Óptico Alcantarilla" loading="lazy" onerror="this.outerHTML='<b>Centro Óptico Alcantarilla</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=SFM+San+Francisco+m%C3%A1rmol+encimeras+Murcia" target="_blank" rel="noopener" title="San Francisco, mármol y encimeras"><img src="patrocinadores/san-francisco.png" alt="San Francisco, mármol y encimeras" loading="lazy" onerror="this.outerHTML='<b>San Francisco, mármol y encimeras</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=TSM+Log%C3%ADstica+Murcia" target="_blank" rel="noopener" title="TSM Logística"><img src="patrocinadores/tsm-logistica.png" alt="TSM Logística" loading="lazy" onerror="this.outerHTML='<b>TSM Logística</b>'"></a><a class="spc" href="https://clesol.es/" target="_blank" rel="noopener" title="CLESOL"><img src="patrocinadores/clesol.png" alt="CLESOL" loading="lazy" onerror="this.outerHTML='<b>CLESOL</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=Centro+Deportivo+Baktun+13+Alcantarilla" target="_blank" rel="noopener" title="Fitness Club Baktun 13"><img src="patrocinadores/baktun13.png" alt="Fitness Club Baktun 13" loading="lazy" onerror="this.outerHTML='<b>Fitness Club Baktun 13</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=Precocinados+Don+Carlos+Murcia" target="_blank" rel="noopener" title="Precocinados Don Carlos"><img src="patrocinadores/don-carlos.png" alt="Precocinados Don Carlos" loading="lazy" onerror="this.outerHTML='<b>Precocinados Don Carlos</b>'"></a><a class="spc" href="https://wa.me/34620261883" target="_blank" rel="noopener" title="Realizador de suelos, obras e interiorismo"><img src="patrocinadores/suelos.png" alt="Realizador de suelos, obras e interiorismo" loading="lazy" onerror="this.outerHTML='<b>Realizador de suelos, obras e interiorismo</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=Roca+Alimentaci%C3%B3n+Murcia" target="_blank" rel="noopener" title="Roca Alimentación"><img src="patrocinadores/roca.png" alt="Roca Alimentación" loading="lazy" onerror="this.outerHTML='<b>Roca Alimentación</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=Pescados+Canario+Murcia" target="_blank" rel="noopener" title="Pescados Canario"><img src="patrocinadores/pescados.png" alt="Pescados Canario" loading="lazy" onerror="this.outerHTML='<b>Pescados Canario</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=Jorge+Vives+construcci%C3%B3n+y+reformas+Murcia" target="_blank" rel="noopener" title="Jorge Vives, construcción y reformas"><img src="patrocinadores/jorge-vives.png" alt="Jorge Vives, construcción y reformas" loading="lazy" onerror="this.outerHTML='<b>Jorge Vives, construcción y reformas</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=Delivering+Experiences+log%C3%ADstica+Murcia" target="_blank" rel="noopener" title="Delivering Experiences, logística"><img src="patrocinadores/delivering.png" alt="Delivering Experiences, logística" loading="lazy" onerror="this.outerHTML='<b>Delivering Experiences, logística</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=Orenes+Fish+Murcia" target="_blank" rel="noopener" title="Orenes Fish"><img src="patrocinadores/orenes.png" alt="Orenes Fish" loading="lazy" onerror="this.outerHTML='<b>Orenes Fish</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=Munva+Eventos+Murcia" target="_blank" rel="noopener" title="Munva Eventos"><img src="patrocinadores/munva.png" alt="Munva Eventos" loading="lazy" onerror="this.outerHTML='<b>Munva Eventos</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=M%C3%A1rmoles+Alcantarilla" target="_blank" rel="noopener" title="Mármoles Alcantarilla"><img src="patrocinadores/marmoles.png" alt="Mármoles Alcantarilla" loading="lazy" onerror="this.outerHTML='<b>Mármoles Alcantarilla</b>'"></a><a class="spc" href="https://www.google.com/maps/search/?api=1&query=Iberia+Vitae+Murcia" target="_blank" rel="noopener" title="Iberia Vitae"><img src="patrocinadores/iberia.png" alt="Iberia Vitae" loading="lazy" onerror="this.outerHTML='<b>Iberia Vitae</b>'"></a><a class="spc" href="https://wearejeff.com/es/mrjeff/store/santodomingo-seiquer/" target="_blank" rel="noopener" title="Mr Jeff Murcia"><img src="mrjeff.png" alt="Mr Jeff Murcia" loading="lazy" onerror="this.outerHTML='<b>Mr Jeff Murcia</b>'"></a><a class="spc" href="https://www.electrollorente.es/" target="_blank" rel="noopener" title="Electro Llorente"><img src="https://electrollorente.es/wp-content/uploads/2024/02/logo-letras-imagen.webp" alt="Electro Llorente" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<b>Electro Llorente</b>'"></a></div>
 </section>
 
 <!-- CUOTAS: flujo completo -->
@@ -336,6 +340,10 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){.rc.dark::after{animation:none}}
 @media(max-width:560px){.rc:not(.dark){flex-direction:column;align-items:flex-start;gap:10px;padding:18px 16px}.rc:not(.dark) b{font-size:19px}.rc:not(.dark) span{font-size:15px}}
 .rep{width:44px;height:44px;padding:0!important;display:grid;place-items:center;font-size:22px!important;line-height:1;opacity:.85}.rep:hover{opacity:1}
+.vbtn{position:absolute;bottom:12px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(40,10,8,.55);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;transition:opacity .25s}
+.vbtn[hidden]{display:none!important}.vbtn:hover{background:rgba(74,15,11,.85)}
+#snd{right:12px}#rep{right:58px}
+.vid.fin #snd,.vid.fin #rep{opacity:0;pointer-events:none}.vid.fin.show #snd,.vid.fin.show #rep{opacity:1;pointer-events:auto}
 .snd{position:absolute;right:14px;bottom:14px;border:2px solid var(--ring);background:var(--dk);color:#fff;border-radius:999px;padding:10px 18px;font:700 15px Figtree,sans-serif;cursor:pointer}
 </style>
 <style id="app-rincon">
@@ -436,29 +444,28 @@ const route=()=>{let v=location.hash.slice(1)||'inicio';if(!document.getElementB
  if(v==='cuotas'&&$('#c4').hidden&&$('#c3').hidden&&$('#c2').hidden)step(1);window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);step(1);route();
 }
-{const bt=document.getElementById('snd'),vd=document.querySelector('.vid video');if(bt&&vd){
-// el vídeo se ve una sola vez al cargar; al acabar queda la foto fija del escudo
+{const bt=document.getElementById('snd'),rep=document.getElementById('rep'),vd=document.querySelector('.vid video');if(bt&&vd){
+const box=vd.parentElement, ON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>', OFF='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 10l5 5M22 10l-5 5"/></svg>';
+const icono=()=>{bt.innerHTML=vd.muted?OFF:ON;bt.setAttribute('aria-label',vd.muted?'Activar sonido':'Silenciar')};
+const im=new Image();im.src='escudo-poster-v3.jpg';im.alt='Escudo del C.D. Puebla de Soto';im.style.cssText='width:100%;height:100%;object-fit:cover;display:block;cursor:pointer';
+let done=false,tmr,hide;
 vd.loop=false;vd.removeAttribute('loop');
-const etiqueta=()=>{bt.textContent=vd.muted?'🔊 Activar sonido':'🔇 Silenciar'};
-let done=false;
-const box=vd.parentElement;const im=new Image();im.src='escudo-poster-v3.jpg';im.alt='Escudo del C.D. Puebla de Soto';im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';
-const rep=document.createElement('button');rep.className='snd rep';rep.textContent='↻';rep.setAttribute('aria-label','Ver otra vez la animación');rep.title='Ver otra vez';rep.hidden=true;box.appendChild(rep);
-let tmr;
-const fijar=()=>{if(done)return;done=true;clearTimeout(tmr);try{vd.pause()}catch(e){};vd.replaceWith(im);bt.hidden=true;rep.hidden=false};
-rep.addEventListener('click',e=>{e.stopPropagation();done=false;im.replaceWith(vd);vd.currentTime=0;vd.muted=false;vd.play().catch(()=>{vd.muted=true;vd.play().catch(()=>{})});rep.hidden=true;bt.hidden=false;etiqueta();tmr=setTimeout(fijar,15000)});
+// al acabar: foto fija y botones ocultos; al tocar el escudo, aparecen unos segundos
+const fijar=()=>{if(done)return;done=true;clearTimeout(tmr);try{vd.pause()}catch(e){};vd.replaceWith(im);rep.hidden=false;box.classList.add('fin')};
+const mostrar=()=>{box.classList.add('show');clearTimeout(hide);hide=setTimeout(()=>box.classList.remove('show'),4000)};
+im.addEventListener('click',e=>{e.stopPropagation();mostrar()});
 vd.addEventListener('ended',fijar);
 vd.addEventListener('timeupdate',()=>{if(vd.duration&&vd.currentTime>=vd.duration-0.08)fijar()});
-tmr=setTimeout(fijar,15000);   // por si el móvil no reproduce el vídeo
-bt.addEventListener('click',e=>{e.stopPropagation();vd.muted=!vd.muted;etiqueta()});
-// 1) intentar arrancar con sonido; si el navegador lo bloquea, arrancar en silencio
-vd.muted=false;
-const p=vd.play();
-if(p&&p.catch){p.then(etiqueta).catch(()=>{vd.muted=true;vd.play().catch(()=>{});etiqueta();
-  // 2) activar el sonido con el primer toque en cualquier parte de la página
-  const activar=()=>{if(!done&&vd.muted){vd.muted=false;vd.play().catch(()=>{});etiqueta()}quitar()};
-  const ev=['pointerdown','touchstart','keydown','click'];const quitar=()=>ev.forEach(n=>document.removeEventListener(n,activar,true));
-  ev.forEach(n=>document.addEventListener(n,activar,{capture:true,once:false,passive:true}));});}
-else etiqueta();}}
+tmr=setTimeout(fijar,15000);
+bt.addEventListener('click',e=>{e.stopPropagation();vd.muted=!vd.muted;icono();if(done)mostrar()});
+rep.addEventListener('click',e=>{e.stopPropagation();done=false;box.classList.remove('fin','show');im.replaceWith(vd);vd.currentTime=0;vd.muted=false;vd.play().catch(()=>{vd.muted=true;vd.play().catch(()=>{})});rep.hidden=true;icono();tmr=setTimeout(fijar,15000)});
+// sonido: intentar arrancar con audio; si el navegador lo bloquea, activarlo al primer toque
+vd.muted=false;const p=vd.play();
+if(p&&p.catch){p.then(icono).catch(()=>{vd.muted=true;vd.play().catch(()=>{});icono();
+  const ev=['pointerdown','touchstart','keydown'];const quitar=()=>ev.forEach(n=>document.removeEventListener(n,activar,true));
+  const activar=()=>{if(!done&&vd.muted){vd.muted=false;vd.play().catch(()=>{});icono()}quitar()};
+  ev.forEach(n=>document.addEventListener(n,activar,{capture:true,passive:true}));});} else icono();
+}}
 </script>
 </body>
 </html>
