@@ -85,7 +85,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 4px;
 @media print{body{background:#fff}.top,.tabs,.bar,.noprint{display:none!important}.view{display:none!important}#v-ok{display:block!important}.ticket{border:1px solid #ccc}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .club-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.club-stats div{background:#fff;border:2px solid var(--ring,#e8b0a7);border-radius:18px;padding:12px 4px;text-align:center}.club-stats b{display:block;font-size:20px;font-weight:900;color:#4a0f0b}.club-stats span{font-size:12px;color:#6b5a57}
-.pay{border:0;padding:0;margin:14px 0 6px}.pay legend{font-weight:800;font-size:17px;margin-bottom:8px}.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--ring,#e8b0a7);border-radius:16px;padding:12px 14px;margin-bottom:8px;cursor:pointer}.opt input{margin-top:4px;accent-color:#4a0f0b;width:18px;height:18px}.opt b{display:block}.opt small{color:#6b5a57;font-size:14px}.opt:has(input:checked){border-color:#4a0f0b;background:#fff7f5}.sepa[hidden]{display:none}.mand{background:#f8f2f1;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:#3b2b29;margin:8px 0 12px}.mand p{margin:0 0 6px}.ida{font-style:italic}.firma{width:100%;height:140px;border:2px dashed var(--ring,#e8b0a7);border-radius:14px;background:#fff;touch-action:none;display:block}.lnk{background:none;border:0;color:#4a0f0b;font-weight:700;text-decoration:underline;font:inherit;cursor:pointer;padding:6px 0}
+.pay{border:0;padding:0;margin:14px 0 6px}.pay legend{font-weight:800;font-size:17px;margin-bottom:8px}.fpo{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--ring,#e8b0a7);border-radius:16px;padding:12px 14px;margin-bottom:8px;cursor:pointer}.fpo input{margin-top:4px;accent-color:#4a0f0b;width:18px;height:18px;flex:none}.fpo b{display:block}.fpo small{color:#6b5a57;font-size:14px}.fpo:has(input:checked){border-color:#4a0f0b;background:#fff7f5}.sepa[hidden]{display:none}.mand{background:#f8f2f1;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:#3b2b29;margin:8px 0 12px}.mand p{margin:0 0 6px}.ida{font-style:italic}.firma{width:100%;height:140px;border:2px dashed var(--ring,#e8b0a7);border-radius:14px;background:#fff;touch-action:none;display:block}.lnk{background:none;border:0;color:#4a0f0b;font-weight:700;text-decoration:underline;font:inherit;cursor:pointer;padding:6px 0}
 </style>
 </head>
 <body>
@@ -218,6 +218,22 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 4px;
   </div>
   <h3 style="margin:16px 2px 10px">Forma de pago</h3>
   <div class="grid2" id="metodos"></div>
+  <div class="sepa card" id="c-sepa" hidden style="margin-top:12px">
+   <h3 style="margin:14px 0 4px">Orden de domiciliación SEPA</h3>
+   <label class="f">Titular de la cuenta<input id="c-tit" autocomplete="name" data-sepa></label>
+   <label class="f">Dirección del titular<input id="c-dir" autocomplete="street-address" placeholder="Calle, número, código postal y localidad" data-sepa></label>
+   <label class="f">IBAN<input id="c-iban" inputmode="text" autocomplete="off" placeholder="ES00 0000 0000 0000 0000 0000" data-sepa style="text-transform:uppercase;letter-spacing:.04em"></label>
+   <p class="pill late" id="c-iban-err" hidden style="white-space:normal">El IBAN no es correcto. Revisa los números.</p>
+   <div class="mand"><p><b>Acreedor:</b> Club Deportivo Puebla de Soto · CIF G30338461 · C/ Nuestra Señora de las Mercedes, 2, 2º · 30836 Puebla de Soto (Murcia) · Identificador de acreedor: <span class="ida">pendiente de asignar por el banco</span></p>
+   <p><b>Tipo de pago:</b> recurrente (cuotas de la temporada 2026-27).</p>
+   <p>Mediante la firma de esta orden de domiciliación, el deudor autoriza (A) al acreedor a enviar instrucciones a la entidad del deudor para adeudar su cuenta y (B) a la entidad para efectuar los adeudos en su cuenta siguiendo las instrucciones del acreedor. Como parte de sus derechos, el deudor está legitimado al reembolso por su entidad en los términos y condiciones del contrato suscrito con la misma. La solicitud de reembolso deberá efectuarse dentro de las ocho semanas que siguen a la fecha de adeudo en cuenta. Puede obtener información adicional sobre sus derechos en su entidad financiera.</p></div>
+   <label class="f" style="margin-bottom:4px">Firma del titular</label>
+   <canvas class="firma" id="c-firma" width="600" height="200" aria-label="Firma del titular"></canvas>
+   <div style="display:flex;justify-content:space-between;align-items:center"><small style="color:#6b5a57">Firma con el dedo o el ratón</small><button type="button" class="lnk" id="c-borrar">Borrar firma</button></div>
+   <p class="pill late" id="c-firma-err" hidden style="white-space:normal">Falta la firma del titular.</p>
+   <label class="chk"><input type="checkbox" id="c-acep" data-sepa><span>Soy el titular de la cuenta (o estoy autorizado) y firmo esta orden de domiciliación.</span></label>
+  </div>
+   <p class="pill late" id="c-err" hidden style="white-space:normal">Rellena los datos del titular, el IBAN, la firma y la casilla.</p>
   <button class="btn full" id="ir-pago" style="margin-top:14px">Pagar</button>
   <p class="sample">El pago se hace en la pasarela segura del banco. Los datos de la tarjeta no pasan por la web del club.</p>
  </div>
@@ -267,8 +283,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 4px;
   <label class="f">DNI o pasaporte del jugador (si lo tiene)<input type="file" accept="image/*,.pdf" id="i-dni"></label>
   <label class="f">DNI del tutor que firma<input type="file" accept="image/*,.pdf" id="i-dnit"></label>
   <fieldset class="pay" id="i-pay"><legend>Forma de pago de las cuotas</legend>
-  <label class="opt"><input type="radio" name="i-fp" value="sepa" checked><span><b>Domiciliación bancaria</b><small>Recomendado. La cuota se carga sola cada mes; te avisamos antes de cada cargo.</small></span></label>
-  <label class="opt"><input type="radio" name="i-fp" value="tarjeta"><span><b>Tarjeta o Bizum</b><small>Pagas tú cada cuota desde la app.</small></span></label>
+  <label class="fpo"><input type="radio" name="i-fp" value="sepa" checked><span><b>Domiciliación bancaria</b><small>Recomendado. La cuota se carga sola cada mes; te avisamos antes de cada cargo.</small></span></label>
+  <label class="fpo"><input type="radio" name="i-fp" value="tarjeta"><span><b>Tarjeta o Bizum</b><small>Pagas tú cada cuota desde la app.</small></span></label>
   <div class="sepa" id="i-sepa">
    <h3 style="margin:14px 0 4px">Orden de domiciliación SEPA</h3>
    <label class="f">Titular de la cuenta<input id="i-tit" autocomplete="name" data-sepa></label>
@@ -302,8 +318,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 4px;
   <label class="f">Categoría de esta temporada<select id="r-cat" required></select></label>
   <label class="f">Correo electrónico del tutor<input id="r-mail" type="email" required autocomplete="email"></label>
   <fieldset class="pay" id="r-pay"><legend>Forma de pago de las cuotas</legend>
-  <label class="opt"><input type="radio" name="r-fp" value="sepa" checked><span><b>Domiciliación bancaria</b><small>Recomendado. La cuota se carga sola cada mes; te avisamos antes de cada cargo.</small></span></label>
-  <label class="opt"><input type="radio" name="r-fp" value="tarjeta"><span><b>Tarjeta o Bizum</b><small>Pagas tú cada cuota desde la app.</small></span></label>
+  <label class="fpo"><input type="radio" name="r-fp" value="sepa" checked><span><b>Domiciliación bancaria</b><small>Recomendado. La cuota se carga sola cada mes; te avisamos antes de cada cargo.</small></span></label>
+  <label class="fpo"><input type="radio" name="r-fp" value="tarjeta"><span><b>Tarjeta o Bizum</b><small>Pagas tú cada cuota desde la app.</small></span></label>
   <div class="sepa" id="r-sepa">
    <h3 style="margin:14px 0 4px">Orden de domiciliación SEPA</h3>
    <label class="f">Titular de la cuenta<input id="r-tit" autocomplete="name" data-sepa></label>
@@ -460,6 +476,7 @@ $('#conceptos').innerHTML=Object.entries(T).map(([k,v],i)=>`<label class="opt"><
 
 /* estado del flujo */
 const S={c:null,nombre:'',cat:'',mail:'',herm:false,sel:[],met:'Tarjeta',total:0,lines:[]};
+window.S=S;
 const step=n=>{['#c1','#c2','#c3','#c4'].forEach((id,i)=>$(id).hidden=i!==n-1);document.querySelectorAll('#steps i').forEach((x,i)=>x.classList.toggle('on',i<n));window.scrollTo(0,0)};
 document.querySelectorAll('#conceptos input').forEach(r=>r.addEventListener('change',()=>{S.c=r.value;step(2);$('#p-nombre').focus()}));
 document.querySelectorAll('[data-step]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();step(+a.dataset.step)}));
@@ -476,9 +493,9 @@ const buildPlazos=()=>{
  $('#plazos').innerHTML=`<h3>${esc(v.t)} · ${esc(S.nombre)}</h3><p>${esc(S.cat)}${S.herm?' · precio de hermano':''}</p>`+rows.map((r,i)=>`<label class="chk" style="color:var(--ink);align-items:center;border-top:1px solid var(--line);padding-top:10px"><input type="checkbox" data-r="${i}" ${r.st==='late'||rows.length===1||i===0?'checked':''}><span style="flex:1"><b>${esc(r.t)}</b><br><span style="color:var(--soft)">${esc(r.sub)}</span></span><span class="pill ${r.st==='late'?'late':'due'}">${r.st==='late'?'Vencido':'Pendiente'}</span><b style="white-space:nowrap;margin-left:8px">${eur(r.a)}</b></label>`).join('');
  $('#plazos').querySelectorAll('input').forEach(c=>c.addEventListener('change',calc));calc()};
 const calc=()=>{S.lines=[...$('#plazos').querySelectorAll('input:checked')].map(c=>S.rows[+c.dataset.r]);S.total=S.lines.reduce((a,r)=>a+r.a,0);$('#total').textContent=eur(S.total);$('#resumen').textContent=S.lines.length?S.lines.length+(S.lines.length>1?' conceptos':' concepto'):'Marca al menos uno';$('#ir-pago').disabled=!S.total};
-const mets=[['Tarjeta','Débito o crédito'],['Bizum','Con tu móvil'],['Oficina','Tarjeta en la oficina del club']];
+const mets=[['Tarjeta','Débito o crédito'],['Bizum','Con tu móvil'],['Domiciliación','Cargo en tu cuenta'],['Oficina','Tarjeta en la oficina del club']];
 $('#metodos').innerHTML=mets.map((m,i)=>`<label class="opt"><input type="radio" name="met" value="${m[0]}" ${i===0?'checked':''}><div class="card"><h3>${m[0]}</h3><p>${m[1]}</p></div></label>`).join('');
-$('#metodos').addEventListener('change',e=>{S.met=e.target.value;$('#ir-pago').textContent=S.met==='Oficina'?'Ver resumen para la oficina':'Pagar '+eur(S.total)});
+$('#metodos').addEventListener('change',e=>{S.met=e.target.value;$('#ir-pago').textContent=S.met==='Oficina'?'Ver resumen para la oficina':S.met==='Domiciliación'?'Firmar y domiciliar':'Pagar '+eur(S.total);$('#c-sepa').hidden=S.met!=='Domiciliación'});
 $('#ir-pago').addEventListener('click',()=>{if(!S.total)return;
  if(S.met==='Oficina'){$('#ofi').innerHTML=lineRows()+`<tr><th>Total</th><th>${eur(S.total)}</th></tr>`;location.hash='oficina';return}
  $('#gw-amt').textContent=eur(S.total);$('#gw-card').hidden=S.met!=='Tarjeta';$('#gw-bizum').hidden=S.met!=='Bizum';step(4)});
@@ -552,10 +569,10 @@ function setup(p,formId){const form=document.getElementById(formId);const box=do
   const okI=ibanOk(ib.value);document.getElementById(p+'-iban-err').hidden=okI;
   const okF=pads[p].isInked();document.getElementById(p+'-firma-err').hidden=okF;
   if(!okI||!okF||!form.checkValidity()){e.preventDefault();e.stopImmediatePropagation();document.getElementById(p+'-err').hidden=false;return}
-  window.__mandato=mandato(p);pads[p].clear()},true)}
-function mandato(p){const g=id=>document.getElementById(p+'-'+id).value.trim();
+  window.__mandato=mandato(p,document.getElementById(p+'-nombre').value.trim(),document.getElementById(p+'-cat').value);pads[p].clear()},true)}
+function mandato(p,jug,cat){const g=id=>document.getElementById(p+'-'+id).value.trim();
  const ref='PDS-2627-'+Date.now().toString(36).toUpperCase();const hoy=new Date().toLocaleDateString('es-ES');
- const d={ref,hoy,tit:g('tit'),dir:g('dir'),iban:fmtIban(g('iban')),jug:g('nombre'),cat:g('cat'),firma:pads[p].c.toDataURL('image/png')};
+ const d={ref,hoy,tit:g('tit'),dir:g('dir'),iban:fmtIban(g('iban')),jug,cat,firma:pads[p].c.toDataURL('image/png')};
  if(!window.jspdf)return {d,url:null};
  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});let y=20;const L=18,W=174;
  const t=(s,o={})=>{doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||10.5);const lines=doc.splitTextToSize(s,W);doc.text(lines,L,y);y+=lines.length*(o.s?o.s*0.45:4.9)+(o.g||2)};
@@ -570,6 +587,12 @@ function mandato(p){const g=id=>document.getElementById(p+'-'+id).value.trim();
 function done(){const m=window.__mandato;const box=document.getElementById('env-mand');if(!box)return;
  if(m&&m.url){box.hidden=false;const a=document.getElementById('env-mand-a');a.href=m.url;a.download=m.name;document.getElementById('env-pay').hidden=true}else{box.hidden=true;document.getElementById('env-pay').hidden=false}}
 window.addEventListener('hashchange',()=>{if(location.hash==='#enviado')done()});
+pad('c');(function(){const ib=document.getElementById('c-iban');ib.addEventListener('blur',()=>{if(ib.value)ib.value=fmtIban(ib.value)});ib.addEventListener('input',()=>document.getElementById('c-iban-err').hidden=true);
+document.getElementById('ir-pago').addEventListener('click',e=>{const S=window.S;if(!S||S.met!=='Domiciliación')return;e.stopImmediatePropagation();
+ const v=id=>document.getElementById('c-'+id);const okI=ibanOk(v('iban').value);v('iban-err').hidden=okI;const okF=pads.c.isInked();v('firma-err').hidden=okF;
+ const okD=v('tit').value.trim()&&v('dir').value.trim()&&v('acep').checked;v('err').hidden=!!(okI&&okF&&okD);if(!(okI&&okF&&okD)){v('sepa').scrollIntoView({behavior:'smooth'});return}
+ window.__mandato=mandato('c',S.nombre,S.cat);pads.c.clear();['tit','dir','iban'].forEach(k=>v(k).value='');v('acep').checked=false;
+ document.getElementById('env-t').textContent='Domiciliación registrada';document.getElementById('env-p').textContent='Las cuotas de '+S.nombre+' ('+S.cat+') se cargarán en la cuenta indicada. Te avisaremos antes de cada cargo.';location.hash='enviado'},true)})();
 setup('i','f-ins');setup('r','f-ren');
 })();
 </script>
