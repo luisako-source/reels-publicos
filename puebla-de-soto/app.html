@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>App C.D. Puebla de Soto</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b0d10">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="favicon.png">
@@ -18,7 +18,7 @@
    COLOUR grafito #121417, superficies #1a1d21, rojo del escudo apagado #c23b30 solo para acciones, dorado mínimo
    TYPE   Inter
    LAYOUT cabecera, contenido en columna de 760px, barra inferior de pestañas en móvil y superior en escritorio */
-:root{color-scheme:dark;--bg:#121417;--s1:#1a1d21;--s2:#22262b;--line:#2e333a;--ink:#eef1f4;--soft:#a5acb4;--acc:#c23b30;--acc2:#a7322a;--acc-ink:#f08a80;--gold:#d8b24a;--ok:#3f9a5c;--warn:#d8b24a}
+:root{color-scheme:light;--bg:#fbf7f6;--s1:#ffffff;--s2:#f6eeec;--line:#ecdfdc;--ink:#1d0d0b;--soft:#6b5552;--acc:#b02418;--acc2:#8f1c13;--acc-ink:#b02418;--gold:#b8901f;--ok:#2f6b1c;--warn:#b8901f}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
 a{color:inherit}
@@ -286,49 +286,32 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 4px;
 
 <nav class="bar" id="bar"></nav>
 
-<style id="modern">
-/* capa moderna: brillo vino y dorado, cristal, degradados y tipografía con carácter */
+<style id="light">
 [hidden]{display:none!important}
-:root{--glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.08);--edge:rgba(255,255,255,.10);--grad:linear-gradient(135deg,#ef5a43 0%,#c62f22 55%,#8f1c13 100%)}
-body{background:radial-gradient(900px 520px at 50% -160px,rgba(198,47,34,.42),transparent 62%),radial-gradient(700px 420px at 105% 8%,rgba(216,178,74,.13),transparent 60%),radial-gradient(600px 400px at -10% 40%,rgba(63,135,38,.10),transparent 60%),#0b0d10;background-attachment:fixed}
-h1,h2,h3,.amt,.door b,.top b{font-family:"Outfit",Inter,sans-serif}
-h1{font-size:clamp(30px,6vw,44px);font-weight:800;letter-spacing:-.025em}
-h2{font-weight:700}
-.card,.door,.contact a,.cats span,.legal details{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:20px}
-.card{transition:transform .18s,border-color .18s,background .18s}
-a.card:hover,.door:hover,.contact a:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.22);background:var(--glass2)}
-.btn{background:var(--grad);border:0;border-radius:16px;font-weight:700;box-shadow:0 12px 30px -8px rgba(239,90,67,.55),inset 0 1px 0 rgba(255,255,255,.25)}
-.btn:hover{background:var(--grad);filter:brightness(1.08)}
-.btn.ghost{background:var(--glass);border:1px solid var(--edge);box-shadow:none}
-.ico{background:linear-gradient(135deg,rgba(239,90,67,.22),rgba(216,178,74,.14));border:1px solid var(--edge);border-radius:14px;font-size:20px}
-.pill.due{background:rgba(216,178,74,.16);color:#f3d77e}.pill.ok{background:rgba(70,196,119,.16);color:#8ee6ad}.pill.late{background:rgba(239,90,67,.18);color:#ffb0a6}
-.steps i{height:5px}.steps i.on{background:var(--grad);box-shadow:0 0 12px rgba(239,90,67,.6)}
-.opt input:checked+.card{border-color:#ef5a43;box-shadow:0 0 0 1px #ef5a43 inset,0 10px 30px -12px rgba(239,90,67,.6);background:rgba(239,90,67,.08)}
-input,select{background:rgba(0,0,0,.28);border:1px solid var(--edge);border-radius:14px}
-input:focus,select:focus{border-color:#ef5a43;outline:none;box-shadow:0 0 0 3px rgba(239,90,67,.25)}
-.top{background:rgba(11,13,16,.72);border-bottom:1px solid var(--edge)}
-.tabs a.on{background:var(--grad);color:#fff;box-shadow:0 6px 18px -6px rgba(239,90,67,.6)}
-.amt{font-size:42px;background:linear-gradient(90deg,#fff,#f3d77e);-webkit-background-clip:text;background-clip:text;color:transparent}
-/* tarjeta de cuotas de la app */
-#v-inicio>a.card:first-of-type{background:linear-gradient(135deg,rgba(239,90,67,.30),rgba(143,28,19,.35) 60%,rgba(216,178,74,.18));border-color:rgba(239,90,67,.45);box-shadow:0 20px 50px -20px rgba(239,90,67,.6)}
-/* portada */
-.hero{border-bottom:0}
-.hero svg.bg{opacity:.55}
-.hero img{filter:drop-shadow(0 0 40px rgba(239,90,67,.45)) drop-shadow(0 18px 30px rgba(0,0,0,.6));animation:float 6s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-8px)}}
-.hero h1{background:linear-gradient(180deg,#fff 30%,#f3d0c9);-webkit-background-clip:text;background-clip:text;color:transparent}
-.facts span{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(10px)}
-.door{min-height:140px}
-.door svg{color:#f3d77e}
-.door.main{background:var(--grad);border:0;position:relative;overflow:hidden;box-shadow:0 22px 50px -18px rgba(239,90,67,.75)}
-.door.main::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transform:translateX(-100%);animation:shine 4.5s ease-in-out infinite}
-@keyframes shine{60%,100%{transform:translateX(100%)}}
-.door.main b{font-size:22px}
-.sp a{border-radius:18px;box-shadow:0 10px 30px -14px rgba(0,0,0,.7)}
-.bar{background:rgba(11,13,16,.82)}.bar a.on svg{color:#ef5a43;filter:drop-shadow(0 0 6px rgba(239,90,67,.7))}
-/* el hueco para la barra inferior va al final para que no se anule */
+body{background:radial-gradient(900px 480px at 50% -200px,rgba(176,36,24,.12),transparent 65%),#fbf7f6}
+h1,h2,h3,.amt,.top b{font-family:"Outfit",Inter,sans-serif}
+h1{font-size:clamp(28px,6vw,38px);font-weight:800;letter-spacing:-.02em}
+.top{background:rgba(255,255,255,.9);border-bottom:1px solid var(--line);box-shadow:0 6px 24px -18px rgba(61,11,7,.35)}
+.tabs a{color:var(--soft)}.tabs a.on{background:var(--acc);color:#fff}
+.card{border-radius:18px;box-shadow:0 10px 28px -20px rgba(61,11,7,.45);transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-2px);box-shadow:0 16px 34px -18px rgba(61,11,7,.5)}
+.btn{border-radius:14px;background:linear-gradient(135deg,#c93a2c,#9e2015);box-shadow:0 12px 26px -12px rgba(176,36,24,.6)}
+.btn:hover{background:linear-gradient(135deg,#b8331f,#8a1a10)}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:none}
+.ico{background:#fbefed;border-radius:14px;font-size:20px}
+.pill{background:#f6eeec;color:var(--soft)}.pill.ok{background:#e4f3e6;color:#1f6b38}.pill.due{background:#fbf1d9;color:#7a5b0c}.pill.late{background:#fde4e1;color:#a3200f}
+.steps i{background:#ecdfdc}.steps i.on{background:var(--acc)}
+.opt input:checked+.card{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset;background:#fff7f6}
+input,select{background:#fff;border:1px solid #e3d6d3}
+input:focus,select:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px rgba(176,36,24,.15)}
+.amt{font-size:40px;color:var(--acc)}
+#v-inicio>a.card:first-of-type{background:linear-gradient(135deg,#b02418,#8f1c13);border:0;color:#fff;box-shadow:0 18px 40px -18px rgba(176,36,24,.7)}
+#v-inicio>a.card:first-of-type p{color:#ffe1dc}#v-inicio>a.card:first-of-type .chev{color:#fff}
+#v-inicio>a.card:first-of-type .pill{background:rgba(255,255,255,.18);color:#fff}
+.sp a{border:1px solid var(--line);min-height:120px;box-shadow:0 10px 26px -18px rgba(61,11,7,.45)}
+.sp img{max-height:58px}
+.bar{background:rgba(255,255,255,.95);border-top:1px solid var(--line)}.bar a{color:#8a7471}.bar a.on{color:var(--acc)}.bar a.on svg{color:var(--acc)}
 @media(max-width:700px){main{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}}
-@media (prefers-reduced-motion:reduce){.hero img,.door.main::after{animation:none!important}}
 </style>
 <script>
 {
