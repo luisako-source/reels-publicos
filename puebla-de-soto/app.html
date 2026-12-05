@@ -85,6 +85,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 4px;
 @media print{body{background:#fff}.top,.tabs,.bar,.noprint{display:none!important}.view{display:none!important}#v-ok{display:block!important}.ticket{border:1px solid #ccc}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .club-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.club-stats div{background:#fff;border:2px solid var(--ring,#e8b0a7);border-radius:18px;padding:12px 4px;text-align:center}.club-stats b{display:block;font-size:20px;font-weight:900;color:#4a0f0b}.club-stats span{font-size:12px;color:#6b5a57}
+.pay{border:0;padding:0;margin:14px 0 6px}.pay legend{font-weight:800;font-size:17px;margin-bottom:8px}.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--ring,#e8b0a7);border-radius:16px;padding:12px 14px;margin-bottom:8px;cursor:pointer}.opt input{margin-top:4px;accent-color:#4a0f0b;width:18px;height:18px}.opt b{display:block}.opt small{color:#6b5a57;font-size:14px}.opt:has(input:checked){border-color:#4a0f0b;background:#fff7f5}.sepa[hidden]{display:none}.mand{background:#f8f2f1;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:#3b2b29;margin:8px 0 12px}.mand p{margin:0 0 6px}.ida{font-style:italic}.firma{width:100%;height:140px;border:2px dashed var(--ring,#e8b0a7);border-radius:14px;background:#fff;touch-action:none;display:block}.lnk{background:none;border:0;color:#4a0f0b;font-weight:700;text-decoration:underline;font:inherit;cursor:pointer;padding:6px 0}
 </style>
 </head>
 <body>
@@ -265,6 +266,25 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 4px;
   <label class="f">Foto tipo carné<input type="file" accept="image/*" id="i-foto"></label>
   <label class="f">DNI o pasaporte del jugador (si lo tiene)<input type="file" accept="image/*,.pdf" id="i-dni"></label>
   <label class="f">DNI del tutor que firma<input type="file" accept="image/*,.pdf" id="i-dnit"></label>
+  <fieldset class="pay" id="i-pay"><legend>Forma de pago de las cuotas</legend>
+  <label class="opt"><input type="radio" name="i-fp" value="sepa" checked><span><b>Domiciliación bancaria</b><small>Recomendado. La cuota se carga sola cada mes; te avisamos antes de cada cargo.</small></span></label>
+  <label class="opt"><input type="radio" name="i-fp" value="tarjeta"><span><b>Tarjeta o Bizum</b><small>Pagas tú cada cuota desde la app.</small></span></label>
+  <div class="sepa" id="i-sepa">
+   <h3 style="margin:14px 0 4px">Orden de domiciliación SEPA</h3>
+   <label class="f">Titular de la cuenta<input id="i-tit" autocomplete="name" data-sepa></label>
+   <label class="f">Dirección del titular<input id="i-dir" autocomplete="street-address" placeholder="Calle, número, código postal y localidad" data-sepa></label>
+   <label class="f">IBAN<input id="i-iban" inputmode="text" autocomplete="off" placeholder="ES00 0000 0000 0000 0000 0000" data-sepa style="text-transform:uppercase;letter-spacing:.04em"></label>
+   <p class="pill late" id="i-iban-err" hidden style="white-space:normal">El IBAN no es correcto. Revisa los números.</p>
+   <div class="mand"><p><b>Acreedor:</b> Club Deportivo Puebla de Soto · CIF G30338461 · C/ Nuestra Señora de las Mercedes, 2, 2º · 30836 Puebla de Soto (Murcia) · Identificador de acreedor: <span class="ida">pendiente de asignar por el banco</span></p>
+   <p><b>Tipo de pago:</b> recurrente (cuotas de la temporada 2026-27).</p>
+   <p>Mediante la firma de esta orden de domiciliación, el deudor autoriza (A) al acreedor a enviar instrucciones a la entidad del deudor para adeudar su cuenta y (B) a la entidad para efectuar los adeudos en su cuenta siguiendo las instrucciones del acreedor. Como parte de sus derechos, el deudor está legitimado al reembolso por su entidad en los términos y condiciones del contrato suscrito con la misma. La solicitud de reembolso deberá efectuarse dentro de las ocho semanas que siguen a la fecha de adeudo en cuenta. Puede obtener información adicional sobre sus derechos en su entidad financiera.</p></div>
+   <label class="f" style="margin-bottom:4px">Firma del titular</label>
+   <canvas class="firma" id="i-firma" width="600" height="200" aria-label="Firma del titular"></canvas>
+   <div style="display:flex;justify-content:space-between;align-items:center"><small style="color:#6b5a57">Firma con el dedo o el ratón</small><button type="button" class="lnk" id="i-borrar">Borrar firma</button></div>
+   <p class="pill late" id="i-firma-err" hidden style="white-space:normal">Falta la firma del titular.</p>
+   <label class="chk"><input type="checkbox" id="i-acep" data-sepa><span>Soy el titular de la cuenta (o estoy autorizado) y firmo esta orden de domiciliación.</span></label>
+  </div>
+ </fieldset>
   <label class="chk"><input type="checkbox" required id="i-c1"><span>Autorizo al jugador a participar en las competiciones de la Federación de Fútbol de la Región de Murcia.</span></label>
   <label class="chk"><input type="checkbox" id="i-c2"><span>Autorizo la publicación de imágenes del jugador en las redes y la web del club, solo en el ámbito deportivo (opcional).</span></label>
   <label class="chk"><input type="checkbox" required id="i-c3"><span>Declaro que el jugador es apto para la práctica deportiva.</span></label>
@@ -281,6 +301,25 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 4px;
   <label class="f">Nombre y apellidos del jugador<input id="r-nombre" required autocomplete="off"></label>
   <label class="f">Categoría de esta temporada<select id="r-cat" required></select></label>
   <label class="f">Correo electrónico del tutor<input id="r-mail" type="email" required autocomplete="email"></label>
+  <fieldset class="pay" id="r-pay"><legend>Forma de pago de las cuotas</legend>
+  <label class="opt"><input type="radio" name="r-fp" value="sepa" checked><span><b>Domiciliación bancaria</b><small>Recomendado. La cuota se carga sola cada mes; te avisamos antes de cada cargo.</small></span></label>
+  <label class="opt"><input type="radio" name="r-fp" value="tarjeta"><span><b>Tarjeta o Bizum</b><small>Pagas tú cada cuota desde la app.</small></span></label>
+  <div class="sepa" id="r-sepa">
+   <h3 style="margin:14px 0 4px">Orden de domiciliación SEPA</h3>
+   <label class="f">Titular de la cuenta<input id="r-tit" autocomplete="name" data-sepa></label>
+   <label class="f">Dirección del titular<input id="r-dir" autocomplete="street-address" placeholder="Calle, número, código postal y localidad" data-sepa></label>
+   <label class="f">IBAN<input id="r-iban" inputmode="text" autocomplete="off" placeholder="ES00 0000 0000 0000 0000 0000" data-sepa style="text-transform:uppercase;letter-spacing:.04em"></label>
+   <p class="pill late" id="r-iban-err" hidden style="white-space:normal">El IBAN no es correcto. Revisa los números.</p>
+   <div class="mand"><p><b>Acreedor:</b> Club Deportivo Puebla de Soto · CIF G30338461 · C/ Nuestra Señora de las Mercedes, 2, 2º · 30836 Puebla de Soto (Murcia) · Identificador de acreedor: <span class="ida">pendiente de asignar por el banco</span></p>
+   <p><b>Tipo de pago:</b> recurrente (cuotas de la temporada 2026-27).</p>
+   <p>Mediante la firma de esta orden de domiciliación, el deudor autoriza (A) al acreedor a enviar instrucciones a la entidad del deudor para adeudar su cuenta y (B) a la entidad para efectuar los adeudos en su cuenta siguiendo las instrucciones del acreedor. Como parte de sus derechos, el deudor está legitimado al reembolso por su entidad en los términos y condiciones del contrato suscrito con la misma. La solicitud de reembolso deberá efectuarse dentro de las ocho semanas que siguen a la fecha de adeudo en cuenta. Puede obtener información adicional sobre sus derechos en su entidad financiera.</p></div>
+   <label class="f" style="margin-bottom:4px">Firma del titular</label>
+   <canvas class="firma" id="r-firma" width="600" height="200" aria-label="Firma del titular"></canvas>
+   <div style="display:flex;justify-content:space-between;align-items:center"><small style="color:#6b5a57">Firma con el dedo o el ratón</small><button type="button" class="lnk" id="r-borrar">Borrar firma</button></div>
+   <p class="pill late" id="r-firma-err" hidden style="white-space:normal">Falta la firma del titular.</p>
+   <label class="chk"><input type="checkbox" id="r-acep" data-sepa><span>Soy el titular de la cuenta (o estoy autorizado) y firmo esta orden de domiciliación.</span></label>
+  </div>
+ </fieldset>
   <label class="chk"><input type="checkbox" required id="r-c1"><span>Autorizo al jugador a participar en las competiciones de la Federación.</span></label>
   <label class="chk"><input type="checkbox" id="r-c2"><span>Autorizo la publicación de imágenes del jugador en el ámbito deportivo (opcional).</span></label>
   <label class="chk"><input type="checkbox" required id="r-c3"><span>Declaro que el jugador sigue siendo apto para la práctica deportiva.</span></label>
@@ -292,6 +331,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 4px;
 
 <section class="view" id="v-enviado">
  <div class="card"><span class="pill ok">Recibido</span><h2 style="margin-top:10px" id="env-t"></h2><p id="env-p"></p></div>
+ <div class="card" id="env-mand" hidden><h3>Orden de domiciliación firmada</h3><p>Guarda una copia. El club conserva el original y te avisará antes de cada cargo.</p><a class="btn full" id="env-mand-a" href="#">Descargar mandato (PDF)</a></div>
  <a class="btn full" href="#cuotas" id="env-pay">Pagar ahora la primera cuota</a>
  <a class="btn ghost full" href="./" style="margin-top:10px">Volver al inicio</a>
  <p class="sample">Demostración: los datos y archivos no se envían a ningún sitio.</p>
@@ -488,6 +528,50 @@ if(p&&p.catch){p.then(icono).catch(()=>{vd.muted=true;vd.play().catch(()=>{});ic
   const activar=()=>{if(!done&&vd.muted){vd.muted=false;vd.play().catch(()=>{});icono()}quitar()};
   ev.forEach(n=>document.addEventListener(n,activar,{capture:true,passive:true}));});} else icono();
 }}
+</script>
+
+<script src="jspdf.umd.min.js" defer></script>
+<script>
+(function(){
+const ibanOk=v=>{v=v.replace(/\s+/g,'').toUpperCase();if(!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(v))return false;if(v.startsWith('ES')&&v.length!==24)return false;const r=(v.slice(4)+v.slice(0,4)).replace(/[A-Z]/g,c=>c.charCodeAt(0)-55);let m=0;for(const d of r)m=(m*10+ +d)%97;return m===1};
+const fmtIban=v=>v.replace(/\s+/g,'').toUpperCase().replace(/(.{4})/g,'$1 ').trim();
+const pads={};
+function pad(p){const c=document.getElementById(p+'-firma');const x=c.getContext('2d');let dr=false,inked=false,last=null;
+ const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+ x.lineWidth=3.2;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#14213d';
+ c.addEventListener('pointerdown',e=>{dr=true;last=pos(e);c.setPointerCapture(e.pointerId)});
+ c.addEventListener('pointermove',e=>{if(!dr)return;const p2=pos(e);x.beginPath();x.moveTo(...last);x.lineTo(...p2);x.stroke();last=p2;inked=true});
+ ['pointerup','pointercancel','pointerleave'].forEach(t=>c.addEventListener(t,()=>dr=false));
+ document.getElementById(p+'-borrar').addEventListener('click',()=>{x.clearRect(0,0,c.width,c.height);inked=false});
+ pads[p]={c,isInked:()=>inked,clear:()=>{x.clearRect(0,0,c.width,c.height);inked=false}}}
+function setup(p,formId){const form=document.getElementById(formId);const box=document.getElementById(p+'-sepa');pad(p);
+ const sync=()=>{const sepa=form.querySelector(`input[name="${p}-fp"]:checked`).value==='sepa';box.hidden=!sepa;box.querySelectorAll('[data-sepa]').forEach(el=>el.required=sepa)};
+ form.querySelectorAll(`input[name="${p}-fp"]`).forEach(r=>r.addEventListener('change',sync));form.addEventListener('reset',()=>setTimeout(sync,0));sync();
+ const ib=document.getElementById(p+'-iban');ib.addEventListener('blur',()=>{if(ib.value)ib.value=fmtIban(ib.value)});ib.addEventListener('input',()=>document.getElementById(p+'-iban-err').hidden=true);
+ form.addEventListener('submit',e=>{const sepa=!box.hidden;window.__mandato=null;if(!sepa)return;
+  const okI=ibanOk(ib.value);document.getElementById(p+'-iban-err').hidden=okI;
+  const okF=pads[p].isInked();document.getElementById(p+'-firma-err').hidden=okF;
+  if(!okI||!okF||!form.checkValidity()){e.preventDefault();e.stopImmediatePropagation();document.getElementById(p+'-err').hidden=false;return}
+  window.__mandato=mandato(p);pads[p].clear()},true)}
+function mandato(p){const g=id=>document.getElementById(p+'-'+id).value.trim();
+ const ref='PDS-2627-'+Date.now().toString(36).toUpperCase();const hoy=new Date().toLocaleDateString('es-ES');
+ const d={ref,hoy,tit:g('tit'),dir:g('dir'),iban:fmtIban(g('iban')),jug:g('nombre'),cat:g('cat'),firma:pads[p].c.toDataURL('image/png')};
+ if(!window.jspdf)return {d,url:null};
+ const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});let y=20;const L=18,W=174;
+ const t=(s,o={})=>{doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||10.5);const lines=doc.splitTextToSize(s,W);doc.text(lines,L,y);y+=lines.length*(o.s?o.s*0.45:4.9)+(o.g||2)};
+ t('ORDEN DE DOMICILIACIÓN DE ADEUDO DIRECTO SEPA',{b:1,s:14,g:3});t('Referencia de la orden de domiciliación: '+ref,{g:5});
+ t('ACREEDOR',{b:1});t('Club Deportivo Puebla de Soto · CIF G30338461');t('C/ Nuestra Señora de las Mercedes, 2, 2º · 30836 Puebla de Soto (Murcia) · España');t('Identificador del acreedor: pendiente de asignar por la entidad bancaria',{g:5});
+ t('DEUDOR (TITULAR DE LA CUENTA)',{b:1});t('Nombre: '+d.tit);t('Dirección: '+d.dir);t('IBAN: '+d.iban,{g:5});
+ t('CONCEPTO',{b:1});t('Cuotas de la temporada 2026-27 del jugador/a '+d.jug+' ('+d.cat+').');t('Tipo de pago: recurrente.',{g:5});
+ t('Mediante la firma de esta orden de domiciliación, el deudor autoriza (A) al acreedor a enviar instrucciones a la entidad del deudor para adeudar su cuenta y (B) a la entidad para efectuar los adeudos en su cuenta siguiendo las instrucciones del acreedor. Como parte de sus derechos, el deudor está legitimado al reembolso por su entidad en los términos y condiciones del contrato suscrito con la misma. La solicitud de reembolso deberá efectuarse dentro de las ocho semanas que siguen a la fecha de adeudo en cuenta. Puede obtener información adicional sobre sus derechos en su entidad financiera.',{g:6});
+ t('Fecha y lugar de la firma: '+hoy+' · firmado electrónicamente en la web del club',{g:3});t('Firma del deudor:',{b:1,g:1});doc.addImage(d.firma,'PNG',L,y,70,23);y+=28;
+ doc.setFontSize(8.5);doc.setTextColor(110);doc.text(doc.splitTextToSize('Todos los campos han de ser cumplimentados obligatoriamente. Una vez firmada, esta orden de domiciliación queda en poder del acreedor para su custodia.',W),L,y);
+ const blob=doc.output('blob');return {d,url:URL.createObjectURL(blob),name:'Mandato SEPA '+d.jug+'.pdf'}}
+function done(){const m=window.__mandato;const box=document.getElementById('env-mand');if(!box)return;
+ if(m&&m.url){box.hidden=false;const a=document.getElementById('env-mand-a');a.href=m.url;a.download=m.name;document.getElementById('env-pay').hidden=true}else{box.hidden=true;document.getElementById('env-pay').hidden=false}}
+window.addEventListener('hashchange',()=>{if(location.hash==='#enviado')done()});
+setup('i','f-ins');setup('r','f-ren');
+})();
 </script>
 </body>
 </html>
