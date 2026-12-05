@@ -4,519 +4,131 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C.D. Puebla de Soto</title>
-<meta name="description" content="Club Deportivo Puebla de Soto: escuela de fútbol en Puebla de Soto (Murcia) desde 1989. Equipos, inscripciones, calendario y portal de familias para el pago de cuotas.">
+<meta name="description" content="Club Deportivo Puebla de Soto: escuela de fútbol base en Puebla de Soto (Murcia) desde 1989. Inscripciones, renovaciones, pago de cuotas y app del club.">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#121417">
 <link rel="icon" href="favicon.png">
-<meta name="theme-color" content="#b02418">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* COLOURS from the crest: cross red #e83323, Murcia crimson #b02418, crown gold #f4cc46, laurel green #3f8726
-   VOICE  occasion: club de barrio con ambición de primera; orgullo, cantera, familia
-   IDEA   la noche de partido en el campo: focos encendidos, césped rayado, marcador
-   PICTURE estadio nocturno ilustrado a sangre con jugadores, balón y focos
-   COLOUR verde césped profundo, blanco de cal, amarillo foco como acento
-   TYPE   Barlow Condensed (rótulo de marcador) + Barlow
-   LAYOUT escena a toda pantalla con el titular en su esquina; bandas a ancho completo */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#140806);--ink:light-dark(#1d0d0b,#f7eeec);--soft:light-dark(#6b5552,#c9b3af);
---pitch:#b02418;--pitch2:#8f1c13;--deep:#3d0b07;--cross:#e83323;--red-ink:light-dark(#a3200f,#ff9a8c);--laurel:#3f8726;--lime:light-dark(#fbefed,#2a0d0a);
---lamp:#f4cc46;--lamp-ink:#3a2a00;--line:light-dark(#efdedb,#45201b);--card:light-dark(#ffffff,#1f0b09);--alert:#e83323}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE  portada de club sobria: una tarjeta de visita con botones grandes
+   IDEA   el tablón de entrada del club: escudo, cuatro puertas y el contacto
+   PICTURE el escudo grande sobre un campo nocturno tenue
+   COLOUR grafito #121417, superficies #1a1d21, rojo del escudo apagado #c23b30 solo en el botón principal
+   TYPE   Inter
+   LAYOUT una columna centrada de 760px; botones en rejilla de 2 */
+:root{color-scheme:dark;--bg:#121417;--s1:#1a1d21;--s2:#22262b;--line:#2e333a;--ink:#eef1f4;--soft:#a5acb4;--acc:#c23b30;--acc2:#a7322a;--acc-ink:#f08a80;--gold:#d8b24a}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
-h2{font-size:clamp(36px,5vw,58px)}h3{font-size:26px}
-img{max-width:100%}a{color:inherit}
-.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.lead{font-size:19px;color:var(--soft);max-width:62ch}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid transparent;font:700 16px Barlow,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
-.b-lamp{background:var(--lamp);color:var(--lamp-ink)}.b-line{border-color:currentColor;background:transparent;color:inherit}.b-pitch{background:var(--pitch);color:#fff}
-.sample{font-size:13px;color:var(--soft);margin-top:14px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+h2{font-size:20px;margin:0 0 12px;font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(10px);color:#fff}
-.nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
-.crest{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px "Barlow Condensed",sans-serif;white-space:nowrap}
-.crest svg{width:42px;height:46px;flex:none}.crest .esc{width:52px;height:45px;object-fit:contain;flex:none;filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 0 2px rgba(255,255,255,.7))}
-.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
-.links a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
-.links a:hover{background:rgba(255,255,255,.1)}
-.links .btn{min-height:42px;padding:0 18px;margin-left:6px}
-.burger{display:none;margin-left:auto;background:none;border:0;color:#fff;width:44px;height:44px;font-size:26px;cursor:pointer}
-@media(max-width:980px){.burger{display:block}.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--deep);padding:10px 16px 18px}.links.open{display:flex}.links .btn{margin:8px 0 0;justify-content:center}}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;text-align:center;padding-top:42px;padding-bottom:34px}
+.hero img{width:min(190px,48vw);height:auto;filter:drop-shadow(0 14px 30px rgba(0,0,0,.6))}
+.hero p{color:var(--soft);margin:10px auto 0;max-width:46ch}
+.facts{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+.facts span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink)}
 </style>
-<header class="nav">
+<header class="hero">
+ <svg class="bg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><radialGradient id="g" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#2a3a30" stop-opacity=".9"/><stop offset="1" stop-color="#121417" stop-opacity="0"/></radialGradient></defs>
+  <rect width="800" height="400" fill="#121417"/><ellipse cx="400" cy="0" rx="520" ry="300" fill="url(#g)"/>
+  <path d="M-100 400 L250 250 L550 250 L900 400z" fill="#16201a"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="2"><path d="M250 250 L550 250 M400 250 V400"/><ellipse cx="400" cy="315" rx="90" ry="24"/></g>
+ </svg>
  <div class="wrap">
-  <a class="crest" href="#inicio" aria-label="C.D. Puebla de Soto, inicio">
-   <img class="esc" src="escudo.png" alt="" width="52" height="45">
-   <span>C.D. Puebla de Soto</span>
-  </a>
-  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
-  <nav class="links" id="links">
-   <a href="#club">El club</a><a href="#equipos">Equipos</a><a href="#calendario">Partidos</a><a href="#galeria">Galería</a><a href="#inscripcion">Inscripción</a><a href="#contacto">Contacto</a>
-   <a class="btn b-lamp" href="#pagar">Pagar cuotas</a>
-  </nav>
+  <img src="escudo.png" alt="Escudo del C.D. Puebla de Soto">
+  <h1>C.D. Puebla de Soto</h1>
+  <p>Club y escuela de fútbol base en Puebla de Soto (Murcia) desde 1989.</p>
+  <div class="facts"><span>+20 equipos</span><span>~300 licencias</span><span>Club conveniado Escoles VCF</span></div>
  </div>
 </header>
 
 <style>
-.hero{position:relative;color:#fff;background:var(--deep);overflow:hidden;min-height:min(88svh,820px);display:grid;align-items:end}
-.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
-.hero .copy{position:relative;padding:clamp(28px,5vw,72px) max(5vw,16px) clamp(36px,6vw,80px);max-width:820px}
-.kicker{display:inline-block;background:var(--lamp);color:var(--lamp-ink);font:800 16px "Barlow Condensed",sans-serif;padding:4px 12px;border-radius:4px;margin-bottom:16px}
-.hero h1{font-size:clamp(52px,8.5vw,108px);text-shadow:0 4px 30px rgba(0,0,0,.45)}
-.hero h1 em{font-style:italic;color:var(--lamp)}
-.hero p{font-size:clamp(18px,2vw,22px);max-width:40ch;margin:18px 0 26px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.score{position:absolute;top:clamp(18px,4vw,40px);right:max(5vw,16px);background:#1a0605;border:2px solid #5a1a14;border-radius:10px;padding:10px 16px;font-family:"Barlow Condensed",sans-serif;display:grid;grid-template-columns:auto auto auto;gap:4px 14px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.score small{grid-column:1/-1;font-size:14px;color:var(--lamp);font-weight:600}
-.score b{font-size:22px}.score .n{font-size:40px;color:var(--lamp);font-weight:800;letter-spacing:.02em}
-.flare{animation:flare 4s ease-in-out infinite alternate}@keyframes flare{from{opacity:.55}to{opacity:.9}}
-.ball{animation:bob 3.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}@keyframes bob{50%{transform:translateY(-14px) rotate(25deg)}}
-@media(max-width:640px){.score{position:relative;top:auto;right:auto;margin:16px 16px 0;justify-self:start}.hero{align-items:start;grid-template-rows:auto 1fr}.hero .copy{align-self:end}}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.door{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:132px;padding:18px;border-radius:16px;background:var(--s1);border:1px solid var(--line);text-decoration:none;transition:transform .15s,border-color .15s}
+.door:hover{transform:translateY(-2px);border-color:#4a4f57}
+.door b{font-size:19px;display:block}.door span{color:var(--soft);font-size:14px}
+.door svg{width:26px;height:26px;color:var(--acc-ink)}
+.door.main{grid-column:1/-1;background:var(--acc);border-color:var(--acc);min-height:110px;flex-direction:row;align-items:center}
+.door.main:hover{background:var(--acc2)}
+.door.main span{color:#ffe2de}.door.main svg{color:#fff;width:30px;height:30px}
+.door.main .go{margin-left:auto;font-size:26px}
+@media(max-width:420px){.doors{grid-template-columns:1fr}}
 </style>
-<main>
-<section class="hero" id="inicio">
- <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs>
-   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070405"/><stop offset=".55" stop-color="#1c0c0b"/><stop offset="1" stop-color="#2b1210"/></linearGradient>
-   <radialGradient id="glow" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff6c8" stop-opacity=".95"/><stop offset=".25" stop-color="#f4cc46" stop-opacity=".35"/><stop offset="1" stop-color="#f4cc46" stop-opacity="0"/></radialGradient>
-   <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0" stop-opacity=".45"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></linearGradient>
-   <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11602f"/><stop offset="1" stop-color="#0a3f20"/></linearGradient>
-   <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#3d0b07" stop-opacity="0"/><stop offset="1" stop-color="#3d0b07" stop-opacity=".93"/></linearGradient>
-   <g id="tower"><rect x="-6" y="0" width="12" height="330" fill="#140c0b"/><rect x="-48" y="-46" width="96" height="52" rx="4" fill="#231513"/><g fill="#fff8d6"><circle cx="-32" cy="-32" r="7"/><circle cx="-11" cy="-32" r="7"/><circle cx="11" cy="-32" r="7"/><circle cx="32" cy="-32" r="7"/><circle cx="-32" cy="-12" r="7"/><circle cx="-11" cy="-12" r="7"/><circle cx="11" cy="-12" r="7"/><circle cx="32" cy="-12" r="7"/></g></g>
-   <g id="player"><circle cx="0" cy="-118" r="14"/><path d="M-20-100h40l6 52h-14l-4 42 10 6h-18l-2-44-2 44h-18l10-6-4-42h-14z"/></g>
-  </defs>
-  <rect width="1600" height="900" fill="url(#sky)"/>
-  <g fill="#fff" opacity=".5"><circle cx="120" cy="80" r="1.5"/><circle cx="420" cy="140" r="1"/><circle cx="760" cy="60" r="1.5"/><circle cx="980" cy="120" r="1"/><circle cx="1240" cy="70" r="1.2"/><circle cx="1480" cy="150" r="1"/></g>
-  <!-- grada lejana -->
-  <path d="M0 470 L1600 470 L1600 520 L0 520z" fill="#1c100e"/>
-  <g fill="#2c1916" opacity=".9"><path d="M60 470 l40-40 60 0 40 40z"/><path d="M1380 470 l40-46 80 0 40 46z"/></g>
-  <!-- focos -->
-  <g class="flare"><ellipse cx="230" cy="190" rx="420" ry="300" fill="url(#glow)"/><ellipse cx="1370" cy="190" rx="420" ry="300" fill="url(#glow)"/></g>
-  <path d="M190 200 L-60 900 L620 900z" fill="url(#beam)" class="flare"/><path d="M1410 200 L980 900 L1660 900z" fill="url(#beam)" class="flare"/>
-  <use href="#tower" x="230" y="200"/><use href="#tower" x="1370" y="200"/>
-  <!-- césped en perspectiva -->
-  <path d="M-200 900 L380 500 L1220 500 L1800 900z" fill="url(#grass)"/>
-  <g fill="#0f6a33" opacity=".75"><path d="M380 500 L464 500 L-55 900 L-200 900z"/><path d="M548 500 L632 500 L235 900 L90 900z"/><path d="M716 500 L800 500 L525 900 L380 900z"/><path d="M884 500 L968 500 L815 900 L670 900z"/><path d="M1052 500 L1136 500 L1105 900 L960 900z"/><path d="M1220 500 L1220 500 L1395 900 L1250 900z"/></g>
-  <g fill="none" stroke="#e9fff0" stroke-opacity=".75" stroke-width="4"><path d="M380 500 L1220 500 L1800 900 M380 500 L-200 900"/><path d="M800 500 L800 900"/><ellipse cx="800" cy="640" rx="190" ry="58"/><path d="M640 500 l-12 46 h344 l-12-46"/></g>
-  <!-- portería -->
-  <g stroke="#fff" stroke-width="5" fill="none"><path d="M720 500 V452 H880 V500"/></g><path d="M724 456h152v42H724z" fill="#fff" opacity=".12"/>
-  <!-- jugadores -->
-  <g fill="#140605"><use href="#player" x="520" y="700" transform="scale(1)"/><use href="#player" x="1130" y="690"/><use href="#player" x="860" y="600" transform="translate(860 600) scale(.7) translate(-860 -600)"/><use href="#player" x="660" y="580" transform="translate(660 580) scale(.6) translate(-660 -580)"/></g>
-  <g fill="#b02418"><use href="#player" x="1290" y="830" transform="translate(1290 830) scale(1.5) translate(-1290 -830)"/></g>
-  <path d="M1265 698h50l9 78h-68z" fill="#fff"/><text x="1290" y="752" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="36" fill="#b02418">10</text>
-  <!-- balón -->
-  <g class="ball"><circle cx="1060" cy="800" r="44" fill="#fff"/><path d="M1060 778l16 12-6 19h-20l-6-19z" fill="#0b1f14"/><g stroke="#0b1f14" stroke-width="3"><path d="M1060 778v-22M1076 790l20-8M1070 809l12 16M1050 809l-12 16M1044 790l-20-8"/></g><ellipse cx="1060" cy="852" rx="46" ry="8" fill="#000" opacity=".35"/></g>
-  <rect width="1600" height="900" fill="url(#fade)"/>
- </svg>
- <div class="score" aria-label="Datos del club">
-  <small>Desde 1989 · Puebla de Soto, Murcia</small>
-  <b>Equipos</b><b>Licencias</b><b>Años</b>
-  <span class="n">+20</span><span class="n">~300</span><span class="n" id="years">37</span>
- </div>
- <div class="copy">
-  <span class="kicker">Escuela de fútbol · Club conveniado Escoles VCF</span>
-  <h1>Aquí empieza <em>tu</em> camino</h1>
-  <p>El fútbol de la pedanía desde 1989. Más de veinte equipos, cerca de trescientos jugadores y una sola camiseta.</p>
-  <div class="ctas"><a class="btn b-lamp" href="#inscripcion">Inscribe a tu hijo</a><a class="btn b-line" href="#pagar">Pagar cuotas</a></div>
- </div>
-</section>
+<main class="wrap">
+ <nav class="doors" aria-label="Accesos">
+  <a class="door main" href="app.html#cuotas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><div><b>Pago de cuotas</b><span>Tarjeta o Bizum, con justificante al momento</span></div><span class="go" aria-hidden="true">›</span></a>
+  <a class="door" href="app.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><div><b>Abrir la app</b><span>Equipos, horarios y avisos</span></div></a>
+  <a class="door" href="app.html#inscripcion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6M19 4v6M16 7h6"/></svg><div><b>Inscripciones</b><span>Jugadores nuevos</span></div></a>
+  <a class="door" href="app.html#renovacion" style="grid-column:1/-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><div><b>Renovaciones</b><span>Ya eres del club: confirma tu plaza para 2026-27</span></div></a>
+ </nav>
+</main>
 
 <style>
-.ticker{background:var(--lamp);color:var(--lamp-ink);overflow:hidden;white-space:nowrap;font:800 20px "Barlow Condensed",sans-serif}
-.ticker div{display:inline-block;padding:12px 0;animation:tick 40s linear infinite}
-.ticker span{margin:0 28px}
-@keyframes tick{to{transform:translateX(-50%)}}
-</style>
-<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
-
-<style>
-.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--pitch)}
-.quick a{display:flex;flex-direction:column;gap:4px;padding:22px max(2vw,16px);color:#fff;text-decoration:none;border-right:1px solid rgba(255,255,255,.15);transition:background .15s}
-.quick a:hover{background:var(--pitch2)}
-.quick b{font:800 26px/1 "Barlow Condensed",sans-serif}.quick span{font-size:15px;color:#f7ddd8}
-.quick a:first-child b{color:var(--lamp)}
-@media(max-width:760px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.quick a{border-bottom:1px solid rgba(255,255,255,.15)}}
-</style>
-<nav class="quick" aria-label="Accesos rápidos">
- <a href="#pagar"><b>Pagar cuotas</b><span>Acceso familias</span></a>
- <a href="#inscripcion" data-tipo="Nueva inscripción"><b>Inscripción</b><span>Jugadores nuevos</span></a>
- <a href="#inscripcion" data-tipo="Renovación"><b>Renovación</b><span>Ya sois del club</span></a>
- <a href="https://www.google.com/maps/search/?api=1&query=Puebla+de+Soto+Murcia+campo+de+f%C3%BAtbol"><b>Cómo llegar</b><span>Campo de Puebla de Soto</span></a>
-</nav>
-
-<style>
-.club{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
-.club h2{margin-bottom:18px}
-.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px;margin-top:26px}
-.pillar{background:var(--lime);border-radius:14px;padding:18px 20px}
-.pillar h3{font-size:22px;color:var(--red-ink)}:root[data-theme=dark] .pillar h3{color:#f3958a}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pillar h3{color:#f3958a}}
-.pillar p{margin:6px 0 0;font-size:16px}
-.timeline{position:relative;background:var(--pitch);color:#fff;border-radius:22px;padding:30px 28px;overflow:hidden}
-.timeline::after{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border:3px solid rgba(255,255,255,.15);border-radius:50%}
-.timeline h3{margin-bottom:12px}
-.tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:5.2em 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.18)}
-.tl b{font:800 26px "Barlow Condensed",sans-serif;color:var(--lamp)}
-@media(max-width:820px){.club{grid-template-columns:1fr}}
-</style>
-<section class="band" id="club"><div class="wrap club">
- <div>
-  <h2>Un club de pedanía con alma de grande</h2>
-  <p class="lead">El C.D. Puebla de Soto nació en 1989 en esta pedanía de Murcia y no ha dejado de crecer: hoy suma más de veinte equipos y cerca de trescientas licencias. Aquí se forman futbolistas, pero sobre todo se forman personas.</p>
-  <div class="pillars">
-   <div class="pillar"><h3>Formación</h3><p>Entrenadores con método y un plan de trabajo por edades, de debutantes a sénior.</p></div>
-   <div class="pillar"><h3>Valores</h3><p>Respeto al rival, al árbitro y al compañero. El esfuerzo se aplaude antes que el resultado.</p></div>
-   <div class="pillar"><h3>Familia</h3><p>Padres, abuelos y vecinos en la grada. El club es de todos los que lo empujan.</p></div>
-  </div>
- </div>
- <aside class="timeline" aria-label="Historia del club">
-  <img src="escudo.png" alt="Escudo del C.D. Puebla de Soto" style="float:right;width:120px;height:auto;margin:-6px -6px 10px 12px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))"><h3>Nuestra historia</h3>
-  <ul class="tl">
-   <li><b>1989</b><span>Fundación del club en Puebla de Soto.</span></li>
-   <li><b>1988-94</b><span>Primeras temporadas en Primera y Segunda Regional.</span></li>
-   <li><b>Hoy</b><span>Más de 20 equipos y cerca de 300 licencias.</span></li>
-   <li><b>2026</b><span>Entrada en el programa Escoles VCF del Valencia CF.</span></li>
-  </ul>
- </aside>
-</div></section>
-
-<style>
-.vcf{background:var(--deep);color:#fff}
-.vcf .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.vcf .lead{color:#f2ddd9}
-.badge{aspect-ratio:16/10;border-radius:22px;background:linear-gradient(135deg,#b02418,#3d0b07);display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid #5a1a14}
-.badge svg{width:86%;height:86%}
-.vcf ul{padding-left:20px;margin:18px 0 0}.vcf li{margin:6px 0}
-@media(max-width:820px){.vcf .wrap{grid-template-columns:1fr}}
-</style>
-<section class="band vcf" id="escoles"><div class="wrap">
- <div class="badge" aria-hidden="true">
-  <svg viewBox="0 0 400 250"><g fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="2"><rect x="10" y="10" width="380" height="230" rx="6"/><path d="M200 10v230"/><circle cx="200" cy="125" r="44"/><rect x="10" y="70" width="56" height="110"/><rect x="334" y="70" width="56" height="110"/></g>
-  <g font-family="Barlow Condensed" font-weight="800" text-anchor="middle"><image href="escudo.png" x="35" y="55" width="140" height="122"/><text x="200" y="135" font-size="34" fill="#f4cc46">+</text><text x="295" y="118" font-size="40" fill="#fff">ESCOLES</text><text x="295" y="152" font-size="40" fill="#fff">VCF</text></g></svg>
- </div>
- <div>
-  <h2>Club conveniado Escoles VCF</h2>
-  <p class="lead">En julio de 2026 el Valencia CF incorporó al C.D. Puebla de Soto a su programa Escoles VCF, una red de unos cincuenta clubes en la Comunitat Valenciana y la Región de Murcia.</p>
-  <ul><li>Metodología de trabajo compartida con la Academia.</li><li>Formación para nuestros entrenadores.</li><li>Seguimiento y oportunidades para los jugadores.</li></ul>
-  <p class="sample">Las ventajas concretas del convenio las confirma el club; aquí se indican de forma general.</p>
- </div>
-</div></section>
-
-<style>
-.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px;margin-top:32px}
-.team{position:relative;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
-.team .shirt{height:132px;background:var(--pitch);display:grid;place-items:center;position:relative}
-.team .shirt::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.06) 22px 44px)}
-.team .shirt svg{width:84px;height:84px;position:relative}
-.team .body{padding:16px 18px 20px}
-.team h3{font-size:28px}.team .age{font-weight:700;color:var(--red-ink)}
-.team p{margin:6px 0 0;font-size:15px;color:var(--soft)}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;font:600 15px Barlow,sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--pitch);border-color:var(--pitch);color:#fff}
-</style>
-<section class="band" id="equipos"><div class="wrap">
- <h2>Nuestros equipos</h2>
- <p class="lead">Del primer toque a la competición sénior. Cada edad tiene su equipo, su entrenador y su objetivo.</p>
- <div class="filters" role="group" aria-label="Filtrar equipos">
-  <button class="chip" aria-pressed="true" data-f="todos">Todos</button><button class="chip" aria-pressed="false" data-f="base">Fútbol base</button><button class="chip" aria-pressed="false" data-f="comp">Competición</button>
- </div>
- <div class="teams" id="teams"></div>
- <p class="sample">Edades orientativas por año de nacimiento; el club confirmará categorías y número de equipos de la temporada 2026-27.</p>
-</div></section>
-
-<style>
-.cal{background:var(--lime)}
-.cal .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
-.matches{display:grid;gap:12px}
-.match{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border-radius:14px;padding:14px 18px;border:1px solid var(--line)}
-.match .d{font:800 28px/1 "Barlow Condensed",sans-serif;color:var(--red-ink);white-space:nowrap}.match .d small{display:block;font:600 14px Barlow,sans-serif;color:var(--soft)}
-.match b{display:block;font-size:18px}.match span{font-size:15px;color:var(--soft)}
-.match .tag{font:700 13px Barlow,sans-serif;padding:6px 12px;border-radius:999px;background:var(--pitch);color:#fff;white-space:nowrap;border:2px solid var(--pitch)}.match .tag.out{background:transparent;border-color:var(--red-ink);color:var(--red-ink)}
-@media(max-width:820px){.cal .wrap{grid-template-columns:1fr}}
-@media(max-width:480px){.match{grid-template-columns:4.4em minmax(0,1fr)}.match .tag{grid-column:2;justify-self:start}}
-</style>
-<section class="band cal" id="calendario"><div class="wrap">
- <div>
-  <h2>Próximos partidos</h2>
-  <p class="lead">Todos los encuentros del fin de semana, con hora y campo. Ven a animar: el equipo juega mejor con su gente detrás.</p>
-  <a class="btn b-pitch" href="https://www.instagram.com/c.d.puebladesoto/">Resultados en Instagram</a>
- </div>
- <div>
-  <div class="matches" id="matches"></div>
-  <p class="sample">Partidos de ejemplo para ver el diseño; se cargarán desde el calendario de la Federación de Fútbol de la Región de Murcia.</p>
- </div>
-</div></section>
-
-<style>
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:180px;gap:12px;margin-top:30px}
-.ph{border-radius:14px;overflow:hidden;position:relative;background:var(--pitch2)}
-.ph:nth-child(1){grid-column:span 2;grid-row:span 2}.ph:nth-child(6){grid-column:span 2}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph svg{width:100%;height:100%;display:block}
-.ph figcaption{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:14px;padding:4px 10px;border-radius:6px}
-.drop{margin-top:16px;border:2px dashed var(--line);border-radius:14px;padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.drop.over{border-color:var(--lamp);background:color-mix(in srgb,var(--lamp) 12%,transparent)}
-.drop p{margin:0;font-size:15px;color:var(--soft);max-width:60ch}
-@media(max-width:720px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}.ph:nth-child(6){grid-column:span 2}}
-</style>
-<section class="band" id="galeria"><div class="wrap">
- <h2>La vida del club</h2>
- <p class="lead">Partidos, entrenamientos, torneos y celebraciones. La temporada contada en imágenes.</p>
- <div class="gal" id="gal"></div>
- <div class="drop" id="drop">
-  <p>Vista previa para el club: arrastra aquí fotos (o pulsa el botón) para ver cómo quedarían en la galería. Se quedan en tu navegador; no se sube nada.</p>
-  <label class="btn b-pitch" for="fotos">Elegir fotos</label><input type="file" id="fotos" accept="image/*" multiple hidden>
- </div>
-</div></section>
-
-<style>
-.fam{background:var(--deep);color:#fff}
-.fam .lead{color:#f2ddd9}
-.portal{margin-top:30px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);border-radius:22px;overflow:hidden;background:#2a0907;border:1px solid #5a1a14;box-shadow:0 30px 60px rgba(0,0,0,.35)}
-.side{padding:24px;background:#330b08;border-right:1px solid #5a1a14}
-.side h3{font-size:22px;margin-bottom:12px}
-.kid{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;border:2px solid transparent;background:transparent;color:#fff;text-align:left;cursor:pointer;font:inherit;margin-bottom:8px}
-.kid[aria-pressed=true]{background:#4a120d;border-color:var(--lamp)}
-.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 20px "Barlow Condensed",sans-serif;background:var(--lamp);color:var(--lamp-ink);flex:none}
-.kid small{display:block;color:#e3bdb7;font-size:14px}
-.total{margin-top:16px;padding:16px;border-radius:12px;background:#250705}
-.total .big{font:800 46px/1 "Barlow Condensed",sans-serif;color:var(--lamp);white-space:nowrap}
-.total p{margin:6px 0 12px;font-size:15px;color:#f2ddd9}
-.total .btn{width:100%;justify-content:center}
-.mandate{margin-top:12px;font-size:14px;color:#e3bdb7;display:flex;gap:8px;align-items:center}
-.dot{width:10px;height:10px;border-radius:50%;background:#9a7c77;flex:none}.dot.on{background:#46c477}
-.main{padding:24px}
-.main .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:14px}
-.months{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.m{border-radius:12px;padding:12px;background:#3a0d09;border:1px solid #5a1a14;min-height:104px;display:flex;flex-direction:column;justify-content:space-between}
-.m b{font:800 20px "Barlow Condensed",sans-serif}
-.m .amt{font-weight:700;white-space:nowrap}
-.st{font-size:13px;font-weight:700;padding:3px 8px;border-radius:999px;align-self:flex-start;white-space:nowrap}
-.st.ok{background:#2f6b1c;color:#fff}.st.due{background:var(--lamp);color:var(--lamp-ink)}.st.late{background:#c42414;color:#fff}.st.next{background:transparent;border:1px solid #7a3a32;color:#e3bdb7}
-.m.sel{outline:3px solid var(--lamp)}
-.m button{all:unset;cursor:pointer}
-.log{margin-top:18px;font-size:15px;color:#f2ddd9}
-.log table{width:100%;border-collapse:collapse}.log td,.log th{padding:8px 6px;border-bottom:1px solid #5a1a14;text-align:left}.log td:last-child,.log th:last-child{text-align:right;white-space:nowrap}
-.secure{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px;margin-top:22px}
-.secure div{border-left:3px solid var(--lamp);padding:4px 14px}
-.secure b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:22px}
-.secure span{font-size:15px;color:#f2ddd9}
-@media(max-width:900px){.portal{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid #5a1a14}}
-@media(max-width:560px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<style>
-#familias{display:none}
-body.pay #familias{display:block;min-height:calc(100svh - 66px)}
-body.pay main>*:not(#familias){display:none!important}
-.payhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}
-.go{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--lamp);color:var(--lamp-ink);border-radius:20px;padding:clamp(18px,3vw,28px)}
-.go h3{font-size:clamp(26px,3vw,34px)}.go p{margin:6px 0 0;font-size:16px}
-.go .btn{background:var(--deep);color:#fff;min-height:56px;font-size:18px;padding:0 28px;white-space:nowrap}
-@media(max-width:640px){.go{grid-template-columns:1fr}.go .btn{justify-content:center}}
-</style>
-<section class="band fam" id="familias" aria-labelledby="pay-go-t"><div class="wrap">
- <div class="payhead"><a class="btn b-line" href="#inicio">← Volver a la web</a></div>
- <div class="go">
-  <div><h3 id="pay-go-t">Plataforma de pagos del club</h3><p>Entra con tu correo y tu clave para pagar o domiciliar las cuotas de tus hijos. El pago se hace en la pasarela segura del proveedor.</p></div>
-  <a class="btn" id="paylink" href="plataforma.html">Ir a la plataforma de pagos →</a>
- </div>
- <p class="sample" style="color:#e3bdb7">Versión de demostración: cuando el club contrate el proveedor de pagos, este botón llevará a la plataforma real.</p>
-<div class="secure">
-  <div><b>Pasarela certificada</b><span>Los datos de la tarjeta o la cuenta nunca pasan por la web del club.</span></div>
-  <div><b>Mandato SEPA</b><span>La familia autoriza la domiciliación una vez y puede revocarla cuando quiera.</span></div>
-  <div><b>Recibo al instante</b><span>Cada pago genera su justificante por correo electrónico.</span></div>
-  <div><b>Datos protegidos</b><span>Acceso con clave personal y datos de menores reducidos al mínimo.</span></div>
- </div>
-</div></section>
-
-<style>
-.ins .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px)}
-.fees{list-style:none;padding:0;margin:20px 0 0}
-.fees li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.fees b{white-space:nowrap;font:800 24px "Barlow Condensed",sans-serif;color:var(--red-ink)}
-form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-form h3{grid-column:1/-1}
-label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
-.full{grid-column:1/-1}
-input,select{font:16px Barlow,sans-serif;min-height:48px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;grid-column:1/-1}
-.check input{width:22px;min-height:22px;height:22px;flex:none;margin-top:2px}
-.ok-msg{grid-column:1/-1;background:var(--lime);border-radius:12px;padding:14px;display:none}
-@media(max-width:820px){.ins .wrap{grid-template-columns:1fr}}
-@media(max-width:480px){form{grid-template-columns:1fr}}
-</style>
-<section class="band ins" id="inscripcion"><div class="wrap">
- <div>
-  <h2>Inscripciones temporada 2026-27</h2>
-  <p class="lead">Rellena la preinscripción y el club te llama para la prueba de nivel o para cerrar plaza en su equipo.</p>
-  <ul class="fees">
-   <li><span>Matrícula (equipación y seguro incluidos)</span><b>90 €</b></li>
-   <li><span>Cuota mensual, septiembre a junio</span><b>30 €</b></li>
-   <li><span>Segundo hermano</span><b>−20 %</b></li>
-   <li><span>Debutantes (2 días por semana)</span><b>22 €</b></li>
-  </ul>
-  <p class="sample">Importes de ejemplo; los fija la junta directiva del club.</p>
- </div>
- <form id="form" novalidate>
-  <h3>Preinscripción</h3>
-  <label class="f full">Tipo de solicitud<select id="f-tipo"><option>Nueva inscripción</option><option>Renovación</option></select></label>
-  <label class="f">Nombre del jugador<input id="f-nombre" required autocomplete="off"></label>
-  <label class="f">Año de nacimiento<select id="f-anio" required></select></label>
-  <label class="f">Madre, padre o tutor<input id="f-tutor" required autocomplete="name"></label>
-  <label class="f">Teléfono<input id="f-tel" type="tel" required autocomplete="tel"></label>
-  <label class="f full">Correo electrónico<input id="f-mail" type="email" required autocomplete="email"></label>
-  <label class="f full">Categoría que le corresponde<input id="f-cat" readonly placeholder="Se calcula con el año de nacimiento"></label>
-  <label class="check"><input type="checkbox" id="f-rgpd" required><span>Soy el padre, madre o tutor legal y he leído la <a href="#privacidad">política de privacidad</a>. Acepto que el club trate estos datos para gestionar la inscripción.</span></label>
-  <button class="btn b-pitch full" type="submit" style="justify-content:center">Enviar preinscripción</button>
-  <div class="ok-msg" id="okmsg" role="status"></div>
- </form>
-</div></section>
-
-<style>
-.spons{background:var(--bg);text-align:left;border-top:1px solid var(--line)}
-.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:14px;margin-top:26px}
-.logo{min-height:130px;border-radius:14px;background:#fff;color:#1d0d0b;border:1px solid #e6dcda;display:grid;place-items:center;font:800 26px "Barlow Condensed",sans-serif;text-align:center;padding:12px}
-a.logo{text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}a.logo:hover{transform:translateY(-3px);border-color:var(--pitch)}.logo .lk{color:#a3200f;font-weight:700}
-.slogo{max-width:170px;max-height:60px;width:auto;height:auto;display:block;margin:0 auto 4px;object-fit:contain}
-.logo small{display:block;font:600 14px Barlow,sans-serif;color:#6b5552;margin-top:4px}
-.logo.empty{border-style:dashed;color:#7a6461;background:transparent;font:600 16px Barlow,sans-serif}
-.main-spon{margin-top:26px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);border-radius:20px;overflow:hidden;text-decoration:none;color:#1d0d0b;background:#fff;border:1px solid #e6dcda;box-shadow:0 14px 34px rgba(29,13,11,.08);transition:transform .15s}
-.main-spon:hover{transform:translateY(-3px)}
-.ms-l{padding:26px 28px;display:grid;align-content:center;border-right:1px solid #eee4e2}
-.ms-l small{font-size:14px;color:#6b5552;font-weight:700}
-.ms-l b{font:800 clamp(56px,7vw,84px)/.95 "Barlow Condensed",sans-serif;letter-spacing:.02em}
-.ms-l span{font:600 20px "Barlow Condensed",sans-serif}
-.ms-logo{width:min(260px,100%);height:auto;margin-top:10px;display:block}
-.ms-r{padding:26px 28px;display:grid;gap:6px;align-content:center}
-.ms-r em{font:italic 800 clamp(28px,3vw,38px)/1 "Barlow Condensed",sans-serif;color:#1d0d0b}
-.ms-go{font-weight:700;margin-top:6px;color:#a3200f}.ms-r span{color:#4d3b38}
-@media(max-width:640px){.main-spon{grid-template-columns:1fr}.ms-l{border-right:0;border-bottom:1px solid #eee4e2}}
-</style>
-<section class="band spons" id="patrocinadores"><div class="wrap">
- <h2>Gracias a quienes nos empujan</h2>
- <p class="lead">Empresas de la zona que hacen posible que cada niño tenga equipación, campo y torneo.</p>
- <a class="main-spon" href="https://www.gadeasesores.com" rel="noopener">
-  <span class="ms-l"><small>Patrocinador principal</small><img class="ms-logo" referrerpolicy="no-referrer" src="https://www.gadeasesores.com/wp-content/themes/gade/assets/images/logo-gade-header.svg" alt="GADE Asesores y Abogados" onerror="this.outerHTML='<b>GADE</b><span>Asesores y Abogados</span>'"></span>
-  <span class="ms-r"><em>Contigo desde 1975</em><span>Asesoría fiscal, laboral y contable, seguros y abogados en Murcia</span><span class="ms-go">gadeasesores.com →</span></span>
- </a>
- <div class="logos"><a class="logo" href="https://clesol.es/" rel="noopener"><img class="slogo" referrerpolicy="no-referrer" src="https://clesol.es/wp-content/uploads/2025/11/Logo_V2_Clesol.png" alt="CLESOL" onerror="this.outerHTML='CLESOL'"><small>Limpieza y mantenimiento de placas solares</small><small class="lk">Visitar web →</small></a><a class="logo" href="https://wearejeff.com/es/mrjeff/store/santodomingo-seiquer/" rel="noopener"><img class="slogo" src="mrjeff.png" alt="Mr Jeff"><small>Lavandería · C/ Alejandro Séiquer, 26 · Murcia</small><small class="lk">Visitar web →</small></a><a class="logo" href="https://www.electrollorente.es/" rel="noopener"><img class="slogo" referrerpolicy="no-referrer" src="https://electrollorente.es/wp-content/uploads/2024/02/logo-letras-imagen.webp" alt="Electro Llorente" onerror="this.outerHTML='Electro Llorente'"><small>Reparación de electrodomésticos · Puebla de Soto</small><small class="lk">Visitar web →</small></a><div class="logo empty">Tu empresa aquí</div></div>
-</div></section>
-
-<style>
-.contact .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.contact h2{grid-column:1/-1}
-.ci{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.ci h3{font-size:22px;margin-bottom:8px}.ci p{margin:0;font-size:16px}
-.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.soc a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--lime);font-weight:700;text-decoration:none}
-@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
-</style>
-<section class="band contact" id="contacto"><div class="wrap">
- <h2>Ven a vernos</h2>
- <div class="ci"><h3>Domicilio social</h3><p>C/ Nuestra Señora de las Mercedes, 2, 2.º<br>30836 Puebla de Soto (Murcia)</p></div>
- <div class="ci"><h3>Síguenos</h3><div class="soc"><a href="https://www.instagram.com/c.d.puebladesoto/">Instagram</a><a href="https://www.facebook.com/CDPUEBLADESOTO/">Facebook</a><a href="https://x.com/cdpuebladesoto">X</a></div></div>
- <div class="ci"><h3>Horario de oficina</h3><p>Lunes a viernes, de 18:00 a 20:30, en el campo.</p><p class="sample">Horario de ejemplo; a confirmar por el club.</p></div>
-</div></section>
-
-<style>
-footer{background:#1a0504;color:#f2ddd9;padding:36px max(5vw,16px);font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+.sec{margin-top:30px}
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cats span{padding:8px 14px;border-radius:999px;background:var(--s1);border:1px solid var(--line);font-weight:600;font-size:14px}
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.contact a{display:grid;justify-items:center;gap:6px;padding:16px 8px;border-radius:14px;background:var(--s1);border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;text-align:center}
+.contact svg{width:24px;height:24px;color:var(--acc-ink)}
+.addr{color:var(--soft);font-size:14px;margin:12px 2px 0}
+.sp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sp a{background:#fff;color:#1d1d1d;border-radius:12px;min-height:84px;display:grid;place-items:center;text-align:center;padding:10px;text-decoration:none;font-weight:800;font-size:14px}
+.sp img{max-width:120px;max-height:44px;object-fit:contain}
+@media(max-width:600px){.sp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:22px 16px 30px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 footer a{text-decoration:none}footer a:hover{text-decoration:underline}
-dialog{border:0;border-radius:20px;padding:0;max-width:440px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5)}
-dialog::backdrop{background:rgba(2,12,6,.7)}
-.dh{background:var(--pitch);color:#fff;padding:18px 22px}.dh h3{font-size:26px}
-.db{padding:20px 22px;display:grid;gap:12px}
-.pm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pm button{min-height:48px;border-radius:10px;border:2px solid var(--line);background:transparent;color:inherit;font:700 15px Barlow,sans-serif;cursor:pointer}
-.pm button[aria-pressed=true]{border-color:var(--pitch);background:var(--lime)}
-.note{font-size:14px;color:var(--soft);margin:0}
+.legal{max-width:760px;margin:0 auto;padding:0 16px}
+.legal details{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:10px;color:var(--soft);font-size:14px}
+.legal summary{cursor:pointer;color:var(--ink);font-weight:600}
 </style>
-</main>
-<footer id="privacidad"><div class="wrap">
- <span>© <span id="yr">2026</span> Club Deportivo Puebla de Soto</span>
- <nav><a href="#privacidad">Aviso legal</a><a href="#privacidad">Política de privacidad</a><a href="#privacidad">Cookies</a><a href="#pagar">Pagar cuotas</a></nav>
-</div></footer>
+<div class="wrap">
+ <section class="sec">
+  <h2>Escuelas deportivas y categorías</h2>
+  <div class="cats"><span>Escuela</span><span>Prebenjamín</span><span>Benjamín</span><span>Alevín</span><span>Infantil</span><span>Cadete</span><span>Juvenil</span><span>Sénior</span></div>
+ </section>
 
+ <section class="sec">
+  <h2>Contacto</h2>
+  <div class="contact">
+   <a href="https://www.instagram.com/c.d.puebladesoto/" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>Instagram</a>
+   <a href="https://www.facebook.com/CDPUEBLADESOTO/" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>Facebook</a>
+   <a href="https://www.google.com/maps/search/?api=1&query=Puebla+de+Soto+Murcia+campo+de+f%C3%BAtbol" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Cómo llegar</a>
+  </div>
+  <p class="addr">Domicilio social: C/ Nuestra Señora de las Mercedes, 2, 2.º · 30836 Puebla de Soto (Murcia). Teléfono y correo del club, pendientes de confirmar.</p>
+ </section>
 
-<script>
-{
-const $=s=>document.querySelector(s);
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const now=new Date();
-/* Pon aquí la dirección de la plataforma de pagos cuando el club la contrate */
-const PAY_URL='plataforma.html';
-if(PAY_URL){const a=$('#paylink');a.href=PAY_URL;a.rel='noopener'}
-const view=()=>{const pay=location.hash==='#pagar';document.body.classList.toggle('pay',pay);if(pay)window.scrollTo(0,0)};
-window.addEventListener('hashchange',view);view();
-$('#years').textContent=now.getFullYear()-1989;$('#yr').textContent=now.getFullYear();
+ <section class="sec">
+  <h2>Patrocinadores</h2>
+  <div class="sp">
+   <a href="https://www.gadeasesores.com/" rel="noopener"><img referrerpolicy="no-referrer" src="https://www.gadeasesores.com/wp-content/themes/gade/assets/images/logo-gade-header.svg" alt="GADE Asesores y Abogados" onerror="this.outerHTML='GADE'"></a>
+   <a href="https://clesol.es/" rel="noopener"><img referrerpolicy="no-referrer" src="https://clesol.es/wp-content/uploads/2025/11/Logo_V2_Clesol.png" alt="CLESOL" onerror="this.outerHTML='CLESOL'"></a>
+   <a href="https://wearejeff.com/es/mrjeff/store/santodomingo-seiquer/" rel="noopener"><img src="mrjeff.png" alt="Mr Jeff"></a>
+   <a href="https://www.electrollorente.es/" rel="noopener"><img referrerpolicy="no-referrer" src="https://electrollorente.es/wp-content/uploads/2024/02/logo-letras-imagen.webp" alt="Electro Llorente" onerror="this.outerHTML='Electro Llorente'"></a>
+  </div>
+ </section>
+</div>
 
-/* menú móvil */
-const links=$('#links'),burger=$('#burger');
-burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
-links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');burger.setAttribute('aria-expanded',false)}});
+<div class="legal" id="privacidad">
+ <details><summary>Aviso legal</summary><p>Titular: Club Deportivo Puebla de Soto, con domicilio social en C/ Nuestra Señora de las Mercedes, 2, 2.º, 30836 Puebla de Soto (Murcia). Texto provisional pendiente de completar con los datos registrales del club.</p></details>
+ <details><summary>Política de privacidad</summary><p>Texto provisional. El club tratará los datos de jugadores y familias para gestionar inscripciones, licencias federativas y cuotas. Se completará antes de publicar la web.</p></details>
+ <details><summary>Cookies</summary><p>Esta web no usa cookies propias de análisis ni de publicidad.</p></details>
+</div>
 
-/* ticker */
-const tk=['Inscripciones 2026-27 abiertas','Club conveniado Escoles VCF','Más de 20 equipos','Desde 1989 en Puebla de Soto','Paga tus cuotas desde el móvil'];
-$('#tick').innerHTML=[...tk,...tk].map(t=>`<span>${esc(t)}</span><span>●</span>`).join('');
-
-/* equipos: año base = temporada que empieza en septiembre */
-const season=now.getMonth()>=6?now.getFullYear():now.getFullYear()-1;
-const cats=[
- ['Debutantes',[5,6],'base','Primer contacto con el balón, juego y coordinación.'],
- ['Prebenjamín',[7,8],'base','Fútbol 8: técnica básica y diversión.'],
- ['Benjamín',[9,10],'base','Fútbol 8: primeras nociones de equipo.'],
- ['Alevín',[11,12],'base','Fútbol 8: táctica sencilla y posiciones.'],
- ['Infantil',[13,14],'comp','Paso al fútbol 11 y competición regional.'],
- ['Cadete',[15,16],'comp','Competición y exigencia física.'],
- ['Juvenil',[17,19],'comp','Puerta del primer equipo.'],
- ['Sénior',[20,40],'comp','El primer equipo del pueblo.']];
-const yearsOf=a=>a[1]>30?`nacidos en ${season-19} o antes`:`nacidos en ${season-a[1]+1}${a[0]===a[1]?'':' y '+(season-a[0]+1)}`;
-const shirt=n=>`<svg viewBox="0 0 84 84" aria-hidden="true"><defs><clipPath id="sh"><path d="M26 10 12 18 4 34l12 6 6-8v44h40V32l6 8 12-6-8-16-14-8c-2 6-8 10-16 10S28 16 26 10z"/></clipPath></defs><g clip-path="url(#sh)"><rect width="84" height="84" fill="#fff"/><rect x="28" width="9" height="84" fill="#e83323"/><rect x="47" width="9" height="84" fill="#e83323"/></g><path d="M26 10c2 6 8 10 16 10s14-4 16-10" fill="none" stroke="#b02418" stroke-width="3"/><circle cx="42" cy="52" r="12" fill="#fff"/><text x="42" y="60" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="22" fill="#b02418">${n}</text></svg>`;
-const drawTeams=f=>{$('#teams').innerHTML=cats.filter(c=>f==='todos'||c[2]===f).map((c,i)=>`<article class="team"><div class="shirt">${shirt(c[1][0]>30?'1º':c[1][0])}</div><div class="body"><h3>${c[0]}</h3><div class="age">${c[1][1]>30?'Mayores de 19 años':c[1][0]+' a '+c[1][1]+' años'}</div><p>${esc(c[3])}</p><p>${esc(c[1][1]>30?'Primer equipo':yearsOf(c[1]))}</p></div></article>`).join('')};
-drawTeams('todos');
-document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTeams(b.dataset.f)}));
-
-/* partidos de ejemplo: próximos sábados y domingos */
-const sat=new Date(now);sat.setDate(now.getDate()+((6-now.getDay()+7)%7||7));
-const dd=(d,o)=>{const x=new Date(d);x.setDate(x.getDate()+o);return x};
-const fmt=d=>({d:d.getDate(),m:d.toLocaleDateString('es-ES',{month:'short'}).replace('.',''),w:d.toLocaleDateString('es-ES',{weekday:'long'})});
-const mt=[[0,'10:00','Benjamín A','Puebla de Soto – U.D. Javalí Nuevo','Casa'],[0,'12:00','Infantil','La Alberca F.C. – Puebla de Soto','Fuera'],[0,'18:30','Puebla de Soto B','Puebla de Soto B – Moratalla F.B.','Casa'],[1,'11:00','Cadete','A.D. Rincón de Seca – Puebla de Soto','Fuera'],[1,'17:00','Sénior','Puebla de Soto – Alcantarilla F.C.','Casa']];
-$('#matches').innerHTML=mt.map(m=>{const f=fmt(dd(sat,m[0]));return `<div class="match"><div class="d">${f.d} ${f.m}<small>${f.w} · ${m[1]}</small></div><div><b>${esc(m[3])}</b><span>${esc(m[2])}</span></div><span class="tag ${m[4]==='Fuera'?'out':''}">${m[4]}</span></div>`}).join('');
-
-/* galería */
-const scenes=[['Celebración del título',0],['Entrenamiento de alevines',1],['Torneo de verano',2],['Debutantes',3],['Grada en día de partido',4],['Foto de equipo',5]];
-const scene=(k)=>{const h=[150,160,140,130,155,145][k];return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="hsl(${h} 70% 18%)"/><path d="M-20 300 L120 170 L280 170 L420 300z" fill="hsl(${h} 60% 26%)"/><g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"><path d="M120 170 L280 170"/><ellipse cx="200" cy="225" rx="70" ry="22"/></g><circle cx="${90+k*40}" cy="120" r="${40+k*6}" fill="#f4cc46" opacity=".12"/><g fill="#140605">${[0,1,2,3].map(i=>`<circle cx="${110+i*60}" cy="${180-(i%2)*14}" r="10"/><path d="M${98+i*60} ${192-(i%2)*14}h24l4 40h-32z"/>`).join('')}</g><circle cx="${300-k*20}" cy="250" r="14" fill="#fff"/></svg>`};
-const gal=$('#gal');
-gal.innerHTML=scenes.map(s=>`<figure class="ph" style="margin:0">${scene(s[1])}<figcaption>${esc(s[0])}</figcaption></figure>`).join('');
-let slot=0;
-const addPhotos=files=>{[...files].filter(f=>f.type.startsWith('image/')).forEach(f=>{const fig=gal.children[slot%gal.children.length];slot++;const img=new Image();img.alt='Foto del club';img.src=URL.createObjectURL(f);const svg=fig.querySelector('svg,img');svg.replaceWith(img)})};
-$('#fotos').addEventListener('change',e=>addPhotos(e.target.files));
-const drop=$('#drop');
-['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
-['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
-drop.addEventListener('drop',e=>addPhotos(e.dataTransfer.files));
-
-/* preinscripción */
-const sel=$('#f-anio');for(let y=season-4;y>=season-40;y--)sel.insertAdjacentHTML('beforeend',`<option>${y}</option>`);
-const catOf=y=>{const age=season-y+1;const c=cats.find(c=>age>=c[1][0]&&age<=c[1][1]);return c?c[0]:age>40?'Sénior':'Debutantes'};
-const setCat=()=>{$('#f-cat').value=catOf(+sel.value)};sel.addEventListener('change',setCat);sel.value=season-9;setCat();
-document.querySelectorAll('.quick a[data-tipo]').forEach(a=>a.addEventListener('click',()=>{$('#f-tipo').value=a.dataset.tipo}));
-$('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const ok=f.checkValidity();const msg=$('#okmsg');msg.style.display='block';msg.textContent=ok?`Gracias. Hemos recibido la preinscripción de ${$('#f-nombre').value} (${$('#f-cat').value}). El club os llamará en unos días. (Demostración: no se ha enviado nada.)`:'Revisa los campos: faltan datos o no has aceptado la política de privacidad.'});
-}
-</script>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Club Deportivo Puebla de Soto</span><nav><a href="#privacidad">Aviso legal</a><a href="#privacidad">Privacidad</a><a href="#privacidad">Cookies</a><a href="app.html">App del club</a></nav></div></footer>
+<script>{document.getElementById('yr').textContent=new Date().getFullYear()}</script>
 </body>
 </html>

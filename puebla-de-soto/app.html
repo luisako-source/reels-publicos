@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App C.D. Puebla de Soto</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121417">
+<link rel="icon" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  app del club: sobria, oscura, rápida; como una app bancaria pero de fútbol base
+   IDEA   la carpeta del club en el móvil: avisos, equipos, cuotas y papeles en tarjetas
+   PICTURE el escudo arriba y el estado de cuotas como tarjeta principal
+   COLOUR grafito #121417, superficies #1a1d21, rojo del escudo apagado #c23b30 solo para acciones, dorado mínimo
+   TYPE   Inter
+   LAYOUT cabecera, contenido en columna de 760px, barra inferior de pestañas en móvil y superior en escritorio */
+:root{color-scheme:dark;--bg:#121417;--s1:#1a1d21;--s2:#22262b;--line:#2e333a;--ink:#eef1f4;--soft:#a5acb4;--acc:#c23b30;--acc2:#a7322a;--acc-ink:#f08a80;--gold:#d8b24a;--ok:#3f9a5c;--warn:#d8b24a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:26px;font-weight:800}h2{font-size:21px;font-weight:700}h3{font-size:17px;font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:20;background:rgba(18,20,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:62px}
+.top img{width:40px;height:auto}
+.top b{font-size:16px}.top small{display:block;color:var(--soft);font-size:13px}
+.top .web{margin-left:auto;font-size:14px;color:var(--soft);text-decoration:none;padding:10px}
+.tabs{display:flex;gap:4px;max-width:760px;margin:0 auto;padding:0 12px 8px;overflow-x:auto}
+.tabs a{flex:none;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--soft);font-weight:600;font-size:14px}
+.tabs a.on{background:var(--s2);color:var(--ink)}
+.bar{display:none}
+@media(max-width:700px){.tabs{display:none}.bar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(18,20,23,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bar a{display:grid;justify-items:center;gap:2px;text-decoration:none;color:var(--soft);font-size:11px;font-weight:600;padding:4px 0;min-height:48px}.bar a.on{color:var(--ink)}.bar svg{width:22px;height:22px}.bar a.on svg{color:var(--acc-ink)}
+main{padding-bottom:90px}}
+main{padding-top:18px;padding-bottom:40px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
+.card p{margin:6px 0 0;color:var(--soft)}
+.row{display:flex;align-items:center;gap:12px}
+.chev{margin-left:auto;color:var(--soft)}
+.list a.card{display:flex;align-items:center;gap:14px;text-decoration:none}
+.ico{width:42px;height:42px;border-radius:12px;background:var(--s2);display:grid;place-items:center;flex:none}
+.ico svg{width:22px;height:22px;color:var(--acc-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid transparent;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;background:var(--acc);color:#fff}
+.btn:hover{background:var(--acc2)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}.btn.ghost:hover{background:var(--s2)}
+.btn.full{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--s2);color:var(--soft);white-space:nowrap}
+.pill.ok{background:#1f3a29;color:#9be0b2}.pill.due{background:#3a3220;color:#f0d68a}.pill.late{background:#44201d;color:#ffb3ab}
+.sample{font-size:13px;color:var(--soft);margin:8px 2px 14px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--soft);text-decoration:none;font-weight:600;margin-bottom:12px;min-height:44px}
+label.f{display:grid;gap:6px;font-weight:600;font-size:14px;margin-bottom:12px}
+input,select{font:16px Inter,sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input[type=file]{padding:10px;min-height:auto}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--soft);margin:10px 0}
+.chk input{width:20px;min-height:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--acc)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:480px){.grid2{grid-template-columns:1fr}}
+.opt{display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .card{margin:0;transition:border-color .15s}
+.opt input:checked+.card{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.opt input:focus-visible+.card{outline:3px solid var(--gold)}
+.amt{font-size:34px;font-weight:800;white-space:nowrap;letter-spacing:-.02em}
+.steps{display:flex;gap:6px;margin:4px 0 16px}
+.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}.steps i.on{background:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 4px;border-bottom:1px solid var(--line);text-align:left}td:last-child,th:last-child{text-align:right;white-space:nowrap}
+.sp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sp a{background:#fff;color:#1d1d1d;border-radius:14px;min-height:96px;display:grid;place-items:center;text-align:center;padding:12px;text-decoration:none;font-weight:800}
+.sp img{max-width:150px;max-height:52px;object-fit:contain}
+.sp small{display:block;font-weight:600;font-size:12px;color:#666;margin-top:4px}
+.gw{background:#f6f7f9;color:#16181b;border-radius:16px;padding:20px}
+.gw input{background:#fff;color:#16181b;border-color:#cfd4da}
+.gw .lock{font-size:13px;color:#5b636c}
+.ticket{background:#fff;color:#16181b;border-radius:16px;padding:22px}
+.ticket td{border-color:#e3e6ea}
+@media print{body{background:#fff}.top,.tabs,.bar,.noprint{display:none!important}.view{display:none!important}#v-ok{display:block!important}.ticket{border:1px solid #ccc}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <img src="escudo.png" alt="Escudo del C.D. Puebla de Soto">
+  <div><b>C.D. Puebla de Soto</b><small>App del club</small></div>
+  <a class="web" href="./">Web</a>
+ </div>
+ <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main class="wrap">
+
+<!-- INICIO -->
+<section class="view" id="v-inicio">
+ <h1>Hola, familia</h1>
+ <p class="sample" style="margin-top:4px">Todo lo del club en un sitio: avisos, equipos, cuotas e inscripciones.</p>
+ <a class="card row" href="#cuotas" style="text-decoration:none;border-color:#4a2a27;background:linear-gradient(180deg,#221a1a,#1a1d21)">
+  <div><span class="pill due">Temporada 2026-27</span><h2 style="margin-top:8px">Pago de cuotas</h2><p>Paga con tarjeta o Bizum en un minuto y recibe tu justificante.</p></div><span class="chev">›</span>
+ </a>
+ <h3 style="margin:18px 2px 10px">Avisos</h3>
+ <div id="avisos"></div>
+ <p class="sample">Avisos de ejemplo; los publicará el club.</p>
+ <h3 style="margin:18px 2px 10px">Accesos</h3>
+ <div class="list" id="accesos"></div>
+</section>
+
+<!-- TEMPORADA -->
+<section class="view" id="v-temporada">
+ <h1>Temporada 2026-27</h1>
+ <div class="list" style="margin-top:14px">
+  <a class="card" href="#equipos"><span class="ico">⚽</span><div><h3>Equipos</h3><p>Categorías y año de nacimiento</p></div><span class="chev">›</span></a>
+  <a class="card" href="#entrenamientos"><span class="ico">🕒</span><div><h3>Entrenamientos</h3><p>Días y horas por equipo</p></div><span class="chev">›</span></a>
+  <a class="card" href="#equipacion"><span class="ico">👕</span><div><h3>Equipación</h3><p>Qué incluye el pack del jugador</p></div><span class="chev">›</span></a>
+  <a class="card" href="#patrocinadores"><span class="ico">🤝</span><div><h3>Patrocinadores</h3><p>Empresas que apoyan al club</p></div><span class="chev">›</span></a>
+  <a class="card" href="https://www.ffrm.es/" rel="noopener"><span class="ico">📅</span><div><h3>Calendarios y resultados</h3><p>En la web de la Federación de Fútbol de la Región de Murcia</p></div><span class="chev">↗</span></a>
+ </div>
+</section>
+
+<section class="view" id="v-equipos">
+ <a class="back" href="#temporada">‹ Temporada</a>
+ <h1>Equipos</h1>
+ <div id="equipos" style="margin-top:14px"></div>
+ <p class="sample">Edades orientativas; el club confirmará los equipos de la temporada.</p>
+</section>
+
+<section class="view" id="v-entrenamientos">
+ <a class="back" href="#temporada">‹ Temporada</a>
+ <h1>Entrenamientos</h1>
+ <div class="card" style="margin-top:14px;padding:6px 14px"><table><thead><tr><th>Equipo</th><th>Días</th><th>Hora</th></tr></thead><tbody id="entrenos"></tbody></table></div>
+ <p class="sample">Horario de ejemplo; a confirmar por el club.</p>
+</section>
+
+<section class="view" id="v-equipacion">
+ <a class="back" href="#temporada">‹ Temporada</a>
+ <h1>Equipación</h1>
+ <div class="card" style="margin-top:14px"><h3>Pack del jugador</h3><p>Camiseta y pantalón de juego, medias, chándal de paseo, sudadera y bolsa. Se entrega al formalizar la inscripción.</p></div>
+ <div class="card"><h3>Reposiciones</h3><p>Las prendas sueltas se piden en la oficina del club.</p></div>
+ <p class="sample">Contenido de ejemplo; el club indicará el pack y su proveedor.</p>
+</section>
+
+<section class="view" id="v-patrocinadores">
+ <a class="back" href="#temporada">‹ Temporada</a>
+ <h1>Patrocinadores</h1>
+ <div class="sp" style="margin-top:14px">
+  <a href="https://www.gadeasesores.com/" rel="noopener" style="grid-column:1/-1"><span><img referrerpolicy="no-referrer" src="https://www.gadeasesores.com/wp-content/themes/gade/assets/images/logo-gade-header.svg" alt="GADE Asesores y Abogados" onerror="this.outerHTML='GADE Asesores y Abogados'"><small>Patrocinador principal · Contigo desde 1975</small></span></a>
+  <a href="https://clesol.es/" rel="noopener"><span><img referrerpolicy="no-referrer" src="https://clesol.es/wp-content/uploads/2025/11/Logo_V2_Clesol.png" alt="CLESOL" onerror="this.outerHTML='CLESOL'"><small>Limpieza de placas solares</small></span></a>
+  <a href="https://wearejeff.com/es/mrjeff/store/santodomingo-seiquer/" rel="noopener"><span><img src="mrjeff.png" alt="Mr Jeff"><small>Lavandería · Murcia</small></span></a>
+  <a href="https://www.electrollorente.es/" rel="noopener"><span><img referrerpolicy="no-referrer" src="https://electrollorente.es/wp-content/uploads/2024/02/logo-letras-imagen.webp" alt="Electro Llorente" onerror="this.outerHTML='Electro Llorente'"><small>Electrodomésticos · Puebla de Soto</small></span></a>
+ </div>
+</section>
+
+<!-- CUOTAS: flujo completo -->
+<section class="view" id="v-cuotas">
+ <h1>Pago de cuotas</h1>
+ <div class="steps" id="steps"><i></i><i></i><i></i><i></i></div>
+
+ <div id="c1">
+  <h2>¿Qué quieres pagar?</h2>
+  <div class="grid2" style="margin-top:12px" id="conceptos"></div>
+  <div class="card" style="margin-top:12px"><h3>Cuotas de la temporada</h3><table id="tarifas" style="margin-top:6px"></table><p style="font-size:14px">Segundo hermano o más: precio reducido. Pago con tarjeta o Bizum aquí, o con tarjeta en la oficina del club.</p></div>
+  <p class="sample">Importes y plazos de ejemplo; los fija la junta directiva.</p>
+ </div>
+
+ <form id="c2" hidden novalidate>
+  <a class="back" href="#cuotas" data-step="1">‹ Cambiar concepto</a>
+  <h2>Datos del jugador</h2>
+  <div class="card" style="margin-top:12px">
+   <label class="f">Nombre y apellidos del jugador<input id="p-nombre" autocomplete="off" required></label>
+   <label class="f">Categoría<select id="p-cat" required></select></label>
+   <label class="f">Correo de la madre, padre o tutor (para el justificante)<input id="p-mail" type="email" autocomplete="email" required></label>
+   <label class="chk"><input type="checkbox" id="p-herm"><span>Tiene un hermano o hermana que también juega en el club</span></label>
+   <p class="pill late" id="p-err" hidden style="white-space:normal">Rellena el nombre, la categoría y un correo válido.</p>
+  </div>
+  <button class="btn full" type="submit">Continuar</button>
+ </form>
+
+ <div id="c3" hidden>
+  <a class="back" href="#cuotas" data-step="2">‹ Datos del jugador</a>
+  <h2>Importe y forma de pago</h2>
+  <div class="card" style="margin-top:12px" id="plazos"></div>
+  <div class="card">
+   <div class="row"><div><p style="margin:0">Total a pagar</p><div class="amt" id="total">0 €</div></div><span class="pill" id="resumen" style="margin-left:auto;white-space:normal;text-align:right"></span></div>
+  </div>
+  <h3 style="margin:16px 2px 10px">Forma de pago</h3>
+  <div class="grid2" id="metodos"></div>
+  <button class="btn full" id="ir-pago" style="margin-top:14px">Pagar</button>
+  <p class="sample">El pago se hace en la pasarela segura del banco. Los datos de la tarjeta no pasan por la web del club.</p>
+ </div>
+
+ <div id="c4" hidden>
+  <div class="gw">
+   <div class="row"><b>Pasarela de pago segura</b><span class="lock" style="margin-left:auto">🔒 Conexión cifrada</span></div>
+   <p class="lock" style="margin:6px 0 14px">Demostración: aquí aparecería la página del banco del club. No introduzcas datos reales; no se cobra nada.</p>
+   <div class="row" style="margin-bottom:12px"><span>Comercio</span><b style="margin-left:auto">C.D. Puebla de Soto</b></div>
+   <div class="row" style="margin-bottom:14px"><span>Importe</span><b style="margin-left:auto" id="gw-amt"></b></div>
+   <div id="gw-card"><label class="f">Número de tarjeta<input value="4548 8120 4940 0004" readonly></label><div class="grid2"><label class="f">Caducidad<input value="12/34" readonly></label><label class="f">CVV<input value="123" readonly></label></div></div>
+   <div id="gw-bizum" hidden><label class="f">Móvil asociado a Bizum<input value="600 000 000" readonly></label><p class="lock">Recibirías una notificación en la app de tu banco para confirmar.</p></div>
+   <button class="btn full" id="gw-ok">Confirmar pago (simulado)</button>
+   <button class="btn ghost full" id="gw-x" style="margin-top:8px;color:#16181b;border-color:#cfd4da">Cancelar y volver</button>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-ok">
+ <div class="ticket" id="ticket"></div>
+ <div class="noprint" style="display:grid;gap:10px;margin-top:14px">
+  <button class="btn" id="print">Guardar justificante (PDF)</button>
+  <a class="btn ghost" href="#inicio">Volver al inicio</a>
+ </div>
+ <p class="sample noprint">Justificante de demostración. En la versión real se envía también por correo.</p>
+</section>
+
+<section class="view" id="v-oficina">
+ <div class="card"><span class="pill due">Pago en oficina</span><h2 style="margin-top:10px">Te esperamos en la oficina del club</h2><p>Lleva este resumen y paga con tarjeta en horario de oficina. El club te dará el justificante en el momento.</p><table id="ofi" style="margin-top:12px"></table></div>
+ <a class="btn ghost full" href="#inicio">Volver al inicio</a>
+ <p class="sample">Horario y dirección de la oficina pendientes de confirmar por el club.</p>
+</section>
+
+<!-- INSCRIPCIÓN -->
+<section class="view" id="v-inscripcion">
+ <h1>Inscripción 2026-27</h1>
+ <p class="sample" style="margin-top:4px">Para jugadores nuevos. Si ya eres del club, usa <a href="#renovacion">Renovaciones</a>.</p>
+ <form class="card" id="f-ins" novalidate>
+  <label class="f">Nombre y apellidos del jugador<input id="i-nombre" required autocomplete="off"></label>
+  <label class="f">Categoría<select id="i-cat" required></select></label>
+  <div class="grid2">
+   <label class="f">Madre, padre o tutor<input id="i-tutor" required autocomplete="name"></label>
+   <label class="f">Teléfono<input id="i-tel" type="tel" required autocomplete="tel"></label>
+  </div>
+  <label class="f">Correo electrónico<input id="i-mail" type="email" required autocomplete="email"></label>
+  <label class="f">Foto tipo carné<input type="file" accept="image/*" id="i-foto"></label>
+  <label class="f">DNI o pasaporte del jugador (si lo tiene)<input type="file" accept="image/*,.pdf" id="i-dni"></label>
+  <label class="f">DNI del tutor que firma<input type="file" accept="image/*,.pdf" id="i-dnit"></label>
+  <label class="chk"><input type="checkbox" required id="i-c1"><span>Autorizo al jugador a participar en las competiciones de la Federación de Fútbol de la Región de Murcia.</span></label>
+  <label class="chk"><input type="checkbox" id="i-c2"><span>Autorizo la publicación de imágenes del jugador en las redes y la web del club, solo en el ámbito deportivo (opcional).</span></label>
+  <label class="chk"><input type="checkbox" required id="i-c3"><span>Declaro que el jugador es apto para la práctica deportiva.</span></label>
+  <label class="chk"><input type="checkbox" required id="i-c4"><span>He leído la <a href="./#privacidad">política de privacidad</a> y las condiciones generales.</span></label>
+  <p class="pill late" id="i-err" hidden style="white-space:normal">Faltan datos obligatorios o alguna casilla obligatoria.</p>
+  <button class="btn full" type="submit">Enviar inscripción</button>
+ </form>
+</section>
+
+<section class="view" id="v-renovacion">
+ <h1>Renovación 2026-27</h1>
+ <p class="sample" style="margin-top:4px">Para jugadores que ya estaban en el club.</p>
+ <form class="card" id="f-ren" novalidate>
+  <label class="f">Nombre y apellidos del jugador<input id="r-nombre" required autocomplete="off"></label>
+  <label class="f">Categoría de esta temporada<select id="r-cat" required></select></label>
+  <label class="f">Correo electrónico del tutor<input id="r-mail" type="email" required autocomplete="email"></label>
+  <label class="chk"><input type="checkbox" required id="r-c1"><span>Autorizo al jugador a participar en las competiciones de la Federación.</span></label>
+  <label class="chk"><input type="checkbox" id="r-c2"><span>Autorizo la publicación de imágenes del jugador en el ámbito deportivo (opcional).</span></label>
+  <label class="chk"><input type="checkbox" required id="r-c3"><span>Declaro que el jugador sigue siendo apto para la práctica deportiva.</span></label>
+  <label class="chk"><input type="checkbox" required id="r-c4"><span>He leído la <a href="./#privacidad">política de privacidad</a> y las condiciones generales.</span></label>
+  <p class="pill late" id="r-err" hidden style="white-space:normal">Faltan datos obligatorios o alguna casilla obligatoria.</p>
+  <button class="btn full" type="submit">Enviar renovación</button>
+ </form>
+</section>
+
+<section class="view" id="v-enviado">
+ <div class="card"><span class="pill ok">Recibido</span><h2 style="margin-top:10px" id="env-t"></h2><p id="env-p"></p></div>
+ <a class="btn full" href="#cuotas" id="env-pay">Pagar ahora la primera cuota</a>
+ <a class="btn ghost full" href="#inicio" style="margin-top:10px">Volver al inicio</a>
+ <p class="sample">Demostración: los datos y archivos no se envían a ningún sitio.</p>
+</section>
+
+<!-- CONTACTO -->
+<section class="view" id="v-contacto">
+ <h1>Contacto</h1>
+ <div class="list" style="margin-top:14px">
+  <a class="card" href="https://www.instagram.com/c.d.puebladesoto/" rel="noopener"><span class="ico">📷</span><div><h3>Instagram</h3><p>@c.d.puebladesoto</p></div><span class="chev">↗</span></a>
+  <a class="card" href="https://www.facebook.com/CDPUEBLADESOTO/" rel="noopener"><span class="ico">👍</span><div><h3>Facebook</h3><p>CDPUEBLADESOTO</p></div><span class="chev">↗</span></a>
+  <a class="card" href="https://www.google.com/maps/search/?api=1&query=Puebla+de+Soto+Murcia+campo+de+f%C3%BAtbol" rel="noopener"><span class="ico">📍</span><div><h3>Cómo llegar</h3><p>Campo de fútbol de Puebla de Soto</p></div><span class="chev">↗</span></a>
+  <div class="card"><span class="ico">🏢</span><h3 style="margin-top:10px">Domicilio social</h3><p>C/ Nuestra Señora de las Mercedes, 2, 2.º · 30836 Puebla de Soto (Murcia)</p></div>
+ </div>
+ <p class="sample">Teléfono, WhatsApp y correo del club: pendientes de que el club los facilite.</p>
+</section>
+
+</main>
+
+<nav class="bar" id="bar"></nav>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur=v=>v.toLocaleString('es-ES',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+' €';
+const now=new Date();
+const season=now.getMonth()>=6?now.getFullYear():now.getFullYear()-1;
+
+/* iconos */
+const I={home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',ball:'<circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 5h-5L8 10z"/>',card:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+const nav=[['inicio','Inicio','home'],['temporada','Temporada','ball'],['cuotas','Cuotas','card'],['inscripcion','Inscribirse','pen'],['contacto','Contacto','more']];
+$('#bar').innerHTML=nav.map(n=>`<a href="#${n[0]}" data-v="${n[0]}">${svg(n[2])}<span>${n[1]}</span></a>`).join('');
+$('#tabs').innerHTML=[...nav.slice(0,4),['renovacion','Renovaciones'],nav[4]].map(n=>`<a href="#${n[0]}" data-v="${n[0]}">${n[1]}</a>`).join('');
+
+/* datos */
+const cats=[['Escuela (debutantes)',5,6],['Prebenjamín',7,8],['Benjamín',9,10],['Alevín',11,12],['Infantil',13,14],['Cadete',15,16],['Juvenil',17,19],['Sénior',20,40]];
+const born=c=>c[2]>30?`nacidos en ${season-19} o antes`:`nacidos en ${season-c[2]+1} y ${season-c[1]+1}`;
+$('#equipos').innerHTML=cats.map(c=>`<div class="card row"><div><h3>${c[0]}</h3><p>${c[2]>30?'Mayores de 19 años':c[1]+' a '+c[2]+' años'} · ${born(c)}</p></div></div>`).join('');
+const opts=cats.map(c=>`<option>${c[0]}</option>`).join('');
+['#p-cat','#i-cat','#r-cat'].forEach(id=>$(id).innerHTML='<option value="">Elige la categoría</option>'+opts);
+const ent=[['Escuela','L y X','17:30 – 18:30'],['Prebenjamín','L y X','17:30 – 18:45'],['Benjamín','M y J','17:30 – 19:00'],['Alevín','M y J','18:00 – 19:30'],['Infantil','L, X y V','18:30 – 20:00'],['Cadete','L, X y V','19:00 – 20:30'],['Juvenil','M, J y V','19:30 – 21:00'],['Sénior','M y J','21:00 – 22:30']];
+$('#entrenos').innerHTML=ent.map(e=>`<tr><td>${e[0]}</td><td>${e[1]}</td><td>${e[2]}</td></tr>`).join('');
+const avisos=[['Abierta la inscripción 2026-27','Jugadores nuevos: rellena el formulario de inscripción desde la app.','inscripcion'],['Renovaciones','Si ya eres del club, confirma tu plaza para la temporada.','renovacion'],['Cuotas de la temporada','Consulta importes y plazos y paga con tarjeta o Bizum.','cuotas']];
+$('#avisos').innerHTML=avisos.map(a=>`<a class="card row" href="#${a[2]}" style="text-decoration:none"><div><h3>${a[0]}</h3><p>${a[1]}</p></div><span class="chev">›</span></a>`).join('');
+const acc=[['inscripcion','Inscripciones','Jugadores nuevos','pen'],['renovacion','Renovaciones','Ya eres del club','pen'],['cuotas','Pago de cuotas','Tarjeta, Bizum u oficina','card'],['temporada','Equipos y entrenamientos','Temporada 2026-27','ball']];
+$('#accesos').innerHTML=acc.map(a=>`<a class="card" href="#${a[0]}"><span class="ico">${svg(a[3])}</span><div><h3>${a[1]}</h3><p>${a[2]}</p></div><span class="chev">›</span></a>`).join('');
+
+/* tarifas (ejemplo) */
+const plazosFed=[['1.er plazo',`15 de septiembre de ${season}`,new Date(season,8,15)],['2.º plazo',`15 de diciembre de ${season}`,new Date(season,11,15)],['3.er plazo',`15 de marzo de ${season+1}`,new Date(season+1,2,15)]];
+const T={fed:{t:'Jugador federado',d:'Cuota de la temporada en 3 plazos',full:330,herm:300},esc:{t:'Escuela deportiva',d:'Cuota mensual (el primer mes incluye el seguro)',mes:28,primero:45,herm:24},mat:{t:'Equipación',d:'Pack del jugador nuevo',full:60,herm:60}};
+$('#tarifas').innerHTML=`<tr><td>Federados, temporada</td><td>${eur(T.fed.full)}</td></tr><tr><td>Federados, segundo hermano</td><td>${eur(T.fed.herm)}</td></tr><tr><td>Escuela, cada mes</td><td>${eur(T.esc.mes)}</td></tr><tr><td>Escuela, primer mes con seguro</td><td>${eur(T.esc.primero)}</td></tr><tr><td>Pack de equipación (nuevos)</td><td>${eur(T.mat.full)}</td></tr>`;
+$('#conceptos').innerHTML=Object.entries(T).map(([k,v],i)=>`<label class="opt"><input type="radio" name="concepto" value="${k}"><div class="card"><h3>${v.t}</h3><p>${v.d}</p><p style="color:var(--ink);font-weight:700;margin-top:8px">${k==='esc'?eur(v.mes)+' al mes':eur(v.full)}</p></div></label>`).join('');
+
+/* estado del flujo */
+const S={c:null,nombre:'',cat:'',mail:'',herm:false,sel:[],met:'Tarjeta',total:0,lines:[]};
+const step=n=>{['#c1','#c2','#c3','#c4'].forEach((id,i)=>$(id).hidden=i!==n-1);document.querySelectorAll('#steps i').forEach((x,i)=>x.classList.toggle('on',i<n));window.scrollTo(0,0)};
+document.querySelectorAll('#conceptos input').forEach(r=>r.addEventListener('change',()=>{S.c=r.value;step(2);$('#p-nombre').focus()}));
+document.querySelectorAll('[data-step]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();step(+a.dataset.step)}));
+$('#c2').addEventListener('submit',e=>{e.preventDefault();S.nombre=$('#p-nombre').value.trim();S.cat=$('#p-cat').value;S.mail=$('#p-mail').value.trim();S.herm=$('#p-herm').checked;
+ const ok=S.nombre&&S.cat&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.mail);$('#p-err').hidden=ok;if(!ok)return;buildPlazos();step(3)});
+
+const mesesEsc=()=>{const out=[];for(let i=0;i<10;i++){const d=new Date(season,8+i,5);out.push([d.toLocaleDateString('es-ES',{month:'long',year:'numeric'}),d])}return out};
+const buildPlazos=()=>{
+ const v=T[S.c];let rows=[];
+ if(S.c==='fed'){const tot=S.herm?v.herm:v.full;const p=Math.round(tot/3*100)/100;rows=plazosFed.map((x,i)=>({id:'f'+i,t:x[0],sub:'antes del '+x[1],a:i<2?p:Math.round((tot-2*p)*100)/100,st:x[2]<now?'late':'due'}))}
+ else if(S.c==='esc'){rows=mesesEsc().map((x,i)=>({id:'e'+i,t:x[0][0].toUpperCase()+x[0].slice(1),sub:i===0?'incluye el seguro':'cuota mensual',a:i===0?v.primero:(S.herm?v.herm:v.mes),st:x[1]<now?'late':'due'})).filter((r,i,arr)=>{const d=mesesEsc()[i][1];return d<new Date(now.getFullYear(),now.getMonth()+2,1)})}
+ else rows=[{id:'m0',t:'Pack de equipación',sub:'jugador nuevo',a:v.full,st:'due'}];
+ S.rows=rows;
+ $('#plazos').innerHTML=`<h3>${esc(v.t)} · ${esc(S.nombre)}</h3><p>${esc(S.cat)}${S.herm?' · precio de hermano':''}</p>`+rows.map((r,i)=>`<label class="chk" style="color:var(--ink);align-items:center;border-top:1px solid var(--line);padding-top:10px"><input type="checkbox" data-r="${i}" ${r.st==='late'||rows.length===1||i===0?'checked':''}><span style="flex:1"><b>${esc(r.t)}</b><br><span style="color:var(--soft)">${esc(r.sub)}</span></span><span class="pill ${r.st==='late'?'late':'due'}">${r.st==='late'?'Vencido':'Pendiente'}</span><b style="white-space:nowrap;margin-left:8px">${eur(r.a)}</b></label>`).join('');
+ $('#plazos').querySelectorAll('input').forEach(c=>c.addEventListener('change',calc));calc()};
+const calc=()=>{S.lines=[...$('#plazos').querySelectorAll('input:checked')].map(c=>S.rows[+c.dataset.r]);S.total=S.lines.reduce((a,r)=>a+r.a,0);$('#total').textContent=eur(S.total);$('#resumen').textContent=S.lines.length?S.lines.length+(S.lines.length>1?' conceptos':' concepto'):'Marca al menos uno';$('#ir-pago').disabled=!S.total};
+const mets=[['Tarjeta','Débito o crédito'],['Bizum','Con tu móvil'],['Oficina','Tarjeta en la oficina del club']];
+$('#metodos').innerHTML=mets.map((m,i)=>`<label class="opt"><input type="radio" name="met" value="${m[0]}" ${i===0?'checked':''}><div class="card"><h3>${m[0]}</h3><p>${m[1]}</p></div></label>`).join('');
+$('#metodos').addEventListener('change',e=>{S.met=e.target.value;$('#ir-pago').textContent=S.met==='Oficina'?'Ver resumen para la oficina':'Pagar '+eur(S.total)});
+$('#ir-pago').addEventListener('click',()=>{if(!S.total)return;
+ if(S.met==='Oficina'){$('#ofi').innerHTML=lineRows()+`<tr><th>Total</th><th>${eur(S.total)}</th></tr>`;location.hash='oficina';return}
+ $('#gw-amt').textContent=eur(S.total);$('#gw-card').hidden=S.met!=='Tarjeta';$('#gw-bizum').hidden=S.met!=='Bizum';step(4)});
+const lineRows=()=>S.lines.map(l=>`<tr><td>${esc(S.nombre)} · ${esc(l.t)}</td><td>${eur(l.a)}</td></tr>`).join('');
+$('#gw-x').addEventListener('click',()=>step(3));
+$('#gw-ok').addEventListener('click',()=>{
+ const op='PS'+String(Date.now()).slice(-8);const d=new Date();
+ $('#ticket').innerHTML=`<div class="row"><img src="escudo.png" alt="" style="width:56px"><div><b>C.D. Puebla de Soto</b><div style="font-size:13px;color:#5b636c">Justificante de pago</div></div><span class="pill ok" style="margin-left:auto;background:#e3f4e8;color:#1f6b38">Pagado</span></div>
+ <table style="margin-top:14px"><tr><td>Operación</td><td>${op}</td></tr><tr><td>Fecha</td><td>${d.toLocaleDateString('es-ES')} ${d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}</td></tr><tr><td>Jugador</td><td>${esc(S.nombre)}</td></tr><tr><td>Categoría</td><td>${esc(S.cat)}</td></tr><tr><td>Forma de pago</td><td>${esc(S.met)}</td></tr>${lineRows()}<tr><th>Total pagado</th><th>${eur(S.total)}</th></tr></table>
+ <p style="font-size:13px;color:#5b636c;margin-top:12px">Copia enviada a ${esc(S.mail)}. Documento de demostración sin validez.</p>`;
+ location.hash='ok';step(1);document.querySelectorAll('#conceptos input').forEach(r=>r.checked=false)});
+$('#print').addEventListener('click',()=>{try{window.print()}catch(e){}});
+
+/* formularios */
+const sendForm=(f,pref,title,text)=>$(f).addEventListener('submit',e=>{e.preventDefault();const form=e.target;const ok=form.checkValidity();$(pref+'-err').hidden=ok;if(!ok)return;
+ $('#env-t').textContent=title;$('#env-p').textContent=text.replace('%n',$(pref+'-nombre').value.trim()).replace('%c',$(pref+'-cat').value);form.reset();location.hash='enviado'});
+sendForm('#f-ins','#i','Inscripción recibida','Hemos recibido la inscripción de %n (%c). El club revisará la documentación y os escribirá. Ya podéis pagar la equipación o la primera cuota.');
+sendForm('#f-ren','#r','Renovación recibida','%n queda renovado para la temporada en %c. Puedes pagar ya el primer plazo.');
+
+/* rutas */
+const parent={equipos:'temporada',entrenamientos:'temporada',equipacion:'temporada',patrocinadores:'temporada',ok:'cuotas',oficina:'cuotas',enviado:'inicio'};
+const route=()=>{let v=location.hash.slice(1)||'inicio';if(!document.getElementById('v-'+v))v='inicio';
+ document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+ const p=parent[v]||v;document.querySelectorAll('#bar a,#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===p));
+ if(v==='cuotas'&&$('#c4').hidden&&$('#c3').hidden&&$('#c2').hidden)step(1);window.scrollTo(0,0)};
+window.addEventListener('hashchange',route);step(1);route();
+}
+</script>
+</body>
+</html>
