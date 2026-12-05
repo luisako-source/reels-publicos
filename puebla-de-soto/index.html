@@ -2,6 +2,7 @@
 <html lang="es" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C.D. Puebla de Soto</title>
 <meta name="description" content="Club Deportivo Puebla de Soto: escuela de fútbol en Puebla de Soto (Murcia) desde 1989. Equipos, inscripciones, calendario y portal de familias para el pago de cuotas.">
@@ -544,10 +545,14 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;con
 {const bl=[...document.querySelectorAll('.bbar a[href^="#"]')];const secs=bl.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){bl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(x=>io.observe(x))}
 {const bt=document.getElementById('snd'),vd=document.querySelector('.vid video');if(bt&&vd){
-// el vídeo se ve una sola vez al cargar la página; el sonido se activa sin reiniciarlo
-vd.loop=false;
-bt.addEventListener('click',()=>{vd.muted=!vd.muted;bt.textContent=vd.muted?'🔊 Activar sonido':'🔇 Silenciar'});
-vd.addEventListener('ended',()=>{bt.hidden=true;vd.muted=true});}}
+// el vídeo se ve una sola vez al cargar; al acabar queda la foto fija del escudo
+vd.loop=false;vd.removeAttribute('loop');
+let done=false;
+const fijar=()=>{if(done)return;done=true;const im=new Image();im.src='escudo-poster-v3.jpg';im.alt='Escudo del C.D. Puebla de Soto';im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';try{vd.pause()}catch(e){};vd.replaceWith(im);bt.remove()};
+vd.addEventListener('ended',fijar);
+vd.addEventListener('timeupdate',()=>{if(vd.duration&&vd.currentTime>=vd.duration-0.08)fijar()});
+setTimeout(fijar,15000);   // por si el móvil no reproduce el vídeo
+bt.addEventListener('click',()=>{vd.muted=!vd.muted;bt.textContent=vd.muted?'🔊 Activar sonido':'🔇 Silenciar'});}}
 </script>
 </body>
 </html>
