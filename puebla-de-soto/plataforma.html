@@ -21,7 +21,7 @@
    LAYOUT escena a toda pantalla con el titular en su esquina; bandas a ancho completo */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#140806);--ink:light-dark(#1d0d0b,#f7eeec);--soft:light-dark(#6b5552,#c9b3af);
---pitch:#b02418;--pitch2:#8f1c13;--deep:#3d0b07;--cross:#e83323;--laurel:#3f8726;--lime:light-dark(#fbefed,#2a0d0a);
+--pitch:#b02418;--pitch2:#8f1c13;--deep:#3d0b07;--cross:#e83323;--red-ink:light-dark(#a3200f,#ff9a8c);--laurel:#3f8726;--lime:light-dark(#fbefed,#2a0d0a);
 --lamp:#f4cc46;--lamp-ink:#3a2a00;--line:light-dark(#efdedb,#45201b);--card:light-dark(#ffffff,#1f0b09);--alert:#e83323}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -90,7 +90,7 @@ img{max-width:100%}a{color:inherit}
 .m b{font:800 20px "Barlow Condensed",sans-serif}
 .m .amt{font-weight:700;white-space:nowrap}
 .st{font-size:13px;font-weight:700;padding:3px 8px;border-radius:999px;align-self:flex-start;white-space:nowrap}
-.st.ok{background:#3f8726;color:#efffe6}.st.due{background:var(--lamp);color:var(--lamp-ink)}.st.late{background:var(--alert);color:#fff}.st.next{background:transparent;border:1px solid #7a3a32;color:#e3bdb7}
+.st.ok{background:#2f6b1c;color:#fff}.st.due{background:var(--lamp);color:var(--lamp-ink)}.st.late{background:#c42414;color:#fff}.st.next{background:transparent;border:1px solid #7a3a32;color:#e3bdb7}
 .m.sel{outline:3px solid var(--lamp)}
 .m button{all:unset;cursor:pointer}
 .log{margin-top:18px;font-size:15px;color:#f2ddd9}
@@ -123,7 +123,7 @@ dialog::backdrop{background:rgba(2,12,6,.7)}
 .login label{display:grid;gap:6px;font-weight:600;font-size:15px}
 .login input{font:16px Barlow,sans-serif;min-height:50px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 .login .esc{width:min(260px,60%);filter:drop-shadow(0 12px 24px rgba(0,0,0,.45))}
-.login .err{color:var(--cross);font-size:15px;min-height:1.2em;margin:0}
+.login .err{color:var(--red-ink);font-size:15px;min-height:1.2em;margin:0}
 #portalwrap[hidden]{display:none}
 .who{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:10px}
 @media(max-width:820px){.login{grid-template-columns:1fr}.login .esc{width:150px}}
