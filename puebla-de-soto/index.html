@@ -327,35 +327,14 @@ body.pay main>*:not(#familias){display:none!important}
 .go .btn{background:var(--deep);color:#fff;min-height:56px;font-size:18px;padding:0 28px;white-space:nowrap}
 @media(max-width:640px){.go{grid-template-columns:1fr}.go .btn{justify-content:center}}
 </style>
-<section class="band fam" id="familias" aria-labelledby="pay-t"><div class="wrap">
+<section class="band fam" id="familias" aria-labelledby="pay-go-t"><div class="wrap">
  <div class="payhead"><a class="btn b-line" href="#inicio">← Volver a la web</a></div>
  <div class="go">
   <div><h3 id="pay-go-t">Plataforma de pagos del club</h3><p>Entra con tu correo y tu clave para pagar o domiciliar las cuotas de tus hijos. El pago se hace en la pasarela segura del proveedor.</p></div>
-  <a class="btn" id="paylink" href="#pagar">Ir a la plataforma de pagos →</a>
+  <a class="btn" id="paylink" href="plataforma.html">Ir a la plataforma de pagos →</a>
  </div>
- <p class="sample" style="color:#e3bdb7">El enlace se activará cuando el club contrate la plataforma. Debajo, una demostración de lo que verán las familias.</p>
- <h2 id="pay-t" style="margin-top:40px">Así funciona el portal de familias</h2>
- <p class="lead">Cada familia ve las cuotas de sus hijos mes a mes y paga en un clic: domiciliación bancaria, tarjeta o Bizum. Sin efectivo, sin perseguir a nadie en la banda.</p>
- <div class="portal" aria-label="Demostración del portal de familias">
-  <div class="side">
-   <h3>Familia García López</h3>
-   <div id="kids"></div>
-   <div class="total">
-    <div class="big" id="pend">0 €</div>
-    <p id="pendtxt">pendiente esta temporada</p>
-    <button class="btn b-lamp" id="payall">Pagar lo pendiente</button>
-    <div class="mandate"><span class="dot"></span><span id="mand">Sin domiciliación activa</span></div>
-    <button class="btn b-line" id="sepa" style="width:100%;justify-content:center;margin-top:10px">Domiciliar las cuotas</button>
-   </div>
-  </div>
-  <div class="main">
-   <div class="top"><h3 id="kidname">Temporada 2026-27</h3><span style="color:#e3bdb7;font-size:15px">Pulsa un mes pendiente para pagarlo</span></div>
-   <div class="months" id="months"></div>
-   <div class="log"><table><thead><tr><th>Fecha</th><th>Concepto</th><th>Importe</th></tr></thead><tbody id="log"></tbody></table></div>
-  </div>
- </div>
- <p class="sample" style="color:#e3bdb7">Demostración con familia, jugadores e importes ficticios: no se cobra nada. En la versión real el pago se hace en la pasarela segura del proveedor elegido.</p>
- <div class="secure">
+ <p class="sample" style="color:#e3bdb7">Versión de demostración: cuando el club contrate el proveedor de pagos, este botón llevará a la plataforma real.</p>
+<div class="secure">
   <div><b>Pasarela certificada</b><span>Los datos de la tarjeta o la cuenta nunca pasan por la web del club.</span></div>
   <div><b>Mandato SEPA</b><span>La familia autoriza la domiciliación una vez y puede revocarla cuando quiera.</span></div>
   <div><b>Recibo al instante</b><span>Cada pago genera su justificante por correo electrónico.</span></div>
@@ -411,11 +390,25 @@ input,select{font:16px Barlow,sans-serif;min-height:48px;padding:0 14px;border-r
 .logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:14px;margin-top:26px}
 .logo{min-height:110px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font:800 26px "Barlow Condensed",sans-serif;text-align:center;padding:12px}
 .logo.empty{border-style:dashed;color:var(--soft);font:600 16px Barlow,sans-serif}
+.main-spon{margin-top:26px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);border-radius:20px;overflow:hidden;text-decoration:none;color:#fff;background:var(--deep);box-shadow:0 20px 40px rgba(61,11,7,.25);transition:transform .15s}
+.main-spon:hover{transform:translateY(-3px)}
+.ms-l{background:var(--pitch);padding:26px 28px;display:grid;align-content:center}
+.ms-l small{font-size:14px;color:var(--lamp);font-weight:700}
+.ms-l b{font:800 clamp(56px,7vw,84px)/.95 "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.ms-l span{font:600 20px "Barlow Condensed",sans-serif}
+.ms-r{padding:26px 28px;display:grid;gap:6px;align-content:center}
+.ms-r em{font:italic 800 clamp(28px,3vw,38px)/1 "Barlow Condensed",sans-serif;color:var(--lamp)}
+.ms-go{font-weight:700;margin-top:6px}
+@media(max-width:640px){.main-spon{grid-template-columns:1fr}}
 </style>
 <section class="band spons" id="patrocinadores"><div class="wrap">
  <h2>Gracias a quienes nos empujan</h2>
  <p class="lead">Empresas de la zona que hacen posible que cada niño tenga equipación, campo y torneo.</p>
- <div class="logos"><div class="logo">Electro Llorente</div><div class="logo empty">Tu empresa aquí</div><div class="logo empty">Tu empresa aquí</div><div class="logo empty">Tu empresa aquí</div></div>
+ <a class="main-spon" href="https://www.gadeasesores.com" rel="noopener">
+  <span class="ms-l"><small>Patrocinador principal</small><b>GADE</b><span>Asesores y Abogados</span></span>
+  <span class="ms-r"><em>Contigo desde 1975</em><span>Asesoría fiscal, laboral y contable, seguros y abogados en Murcia</span><span class="ms-go">gadeasesores.com →</span></span>
+ </a>
+ <div class="logos"><div class="logo">Electro Llorente</div><div class="logo empty">Tu empresa aquí</div><div class="logo empty">Tu empresa aquí</div></div>
 </div></section>
 
 <style>
@@ -454,15 +447,6 @@ dialog::backdrop{background:rgba(2,12,6,.7)}
  <nav><a href="#privacidad">Aviso legal</a><a href="#privacidad">Política de privacidad</a><a href="#privacidad">Cookies</a><a href="#pagar">Pagar cuotas</a></nav>
 </div></footer>
 
-<dialog id="dlg" aria-labelledby="dlg-t">
- <div class="dh"><h3 id="dlg-t">Pagar cuota</h3><div id="dlg-sub"></div></div>
- <div class="db">
-  <div class="pm" role="group" aria-label="Método de pago"><button aria-pressed="true" data-m="Tarjeta">Tarjeta</button><button aria-pressed="false" data-m="Bizum">Bizum</button><button aria-pressed="false" data-m="SEPA">Cuenta</button></div>
-  <p class="note" id="dlg-note">Al continuar irías a la pasarela segura del proveedor (Stripe, Redsys o GoCardless). La web del club no ve ni guarda los datos de pago.</p>
-  <button class="btn b-pitch" id="dlg-ok" style="justify-content:center">Simular pago</button>
-  <button class="btn b-line" id="dlg-x" style="justify-content:center">Cancelar</button>
- </div>
-</dialog>
 
 <script>
 {
@@ -470,7 +454,7 @@ const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const now=new Date();
 /* Pon aquí la dirección de la plataforma de pagos cuando el club la contrate */
-const PAY_URL='';
+const PAY_URL='plataforma.html';
 if(PAY_URL){const a=$('#paylink');a.href=PAY_URL;a.rel='noopener'}
 const view=()=>{const pay=location.hash==='#pagar';document.body.classList.toggle('pay',pay);if(pay)window.scrollTo(0,0)};
 window.addEventListener('hashchange',view);view();
@@ -521,37 +505,6 @@ const drop=$('#drop');
 ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
 drop.addEventListener('drop',e=>addPhotos(e.dataTransfer.files));
-
-/* portal de familias (demostración) */
-const MES=['Sep','Oct','Nov','Dic','Ene','Feb','Mar','Abr','May','Jun'];
-const cur=(()=>{const m=now.getMonth();return m>=8?m-8:m<=5?m+4:9})();
-const mk=(fee,paidUpTo)=>MES.map((m,i)=>({m,fee,st:i<paidUpTo?'ok':i<cur?'late':i===cur?'due':'next'}));
-const kids=[{n:'Hugo',c:'Alevín',fee:30,ms:mk(30,cur-1)},{n:'Lucía',c:'Benjamín',fee:24,ms:mk(24,cur)}];
-const log=[];
-let k=0,sepa=false,payTarget=null,method='Tarjeta';
-const eur=v=>v.toLocaleString('es-ES',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+' €';
-const lbl={ok:'Pagado',late:'Vencido',due:'Este mes',next:'Próximo'};
-const render=()=>{
- $('#kids').innerHTML=kids.map((x,i)=>{const p=x.ms.filter(m=>m.st==='late'||m.st==='due').length;return `<button class="kid" aria-pressed="${i===k}" data-i="${i}"><span class="av">${esc(x.n[0])}</span><span><b>${esc(x.n)}</b><small>${esc(x.c)} · ${eur(x.fee)}/mes · ${p?p+' pendiente'+(p>1?'s':''):'al día'}</small></span></button>`}).join('');
- const kid=kids[k];$('#kidname').textContent=`${kid.n} · ${kid.c} · Temporada ${season}-${String(season+1).slice(2)}`;
- $('#months').innerHTML=kid.ms.map((m,i)=>`<div class="m"><b>${m.m}</b><span class="amt">${eur(m.fee)}</span>${m.st==='late'||m.st==='due'?`<button data-m="${i}" aria-label="Pagar ${m.m}"><span class="st ${m.st}">${lbl[m.st]} · Pagar</span></button>`:`<span class="st ${m.st}">${sepa&&m.st==='next'?'Se domicilia':lbl[m.st]}</span>`}</div>`).join('');
- const pend=kids.reduce((s,x)=>s+x.ms.filter(m=>m.st==='late'||m.st==='due').reduce((a,m)=>a+m.fee,0),0);
- $('#pend').textContent=eur(pend);$('#pendtxt').textContent=pend?'pendiente entre todos tus hijos':'¡Todo al día! Gracias';$('#payall').disabled=!pend;$('#payall').style.opacity=pend?1:.5;
- document.querySelector('.dot').classList.toggle('on',sepa);$('#mand').textContent=sepa?'Domiciliación SEPA activa: se cobra el día 5 de cada mes':'Sin domiciliación activa';
- $('#sepa').textContent=sepa?'Revocar domiciliación':'Domiciliar las cuotas';
- $('#log').innerHTML=log.length?log.slice(-4).reverse().map(l=>`<tr><td>${l.d}</td><td>${esc(l.c)}</td><td>${eur(l.a)}</td></tr>`).join(''):'<tr><td colspan="3">Aún no hay pagos en esta sesión de prueba.</td></tr>';
-};
-$('#kids').addEventListener('click',e=>{const b=e.target.closest('.kid');if(b){k=+b.dataset.i;render()}});
-const dlg=$('#dlg');
-const open=(t)=>{payTarget=t;const tot=t.reduce((a,x)=>a+kids[x[0]].ms[x[1]].fee,0);$('#dlg-sub').textContent=`${t.length===1?kids[t[0][0]].n+' · '+kids[t[0][0]].ms[t[0][1]].m:t.length+' cuotas'} · ${eur(tot)}`;dlg.showModal?dlg.showModal():dlg.setAttribute('open','')};
-$('#months').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b)open([[k,+b.dataset.m]])});
-$('#payall').addEventListener('click',()=>{const t=[];kids.forEach((x,i)=>x.ms.forEach((m,j)=>{if(m.st==='late'||m.st==='due')t.push([i,j])}));if(t.length)open(t)});
-document.querySelectorAll('.pm button').forEach(b=>b.addEventListener('click',()=>{method=b.dataset.m;document.querySelectorAll('.pm button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#dlg-note').textContent=method==='Bizum'?'Irías a la pasarela del banco del club (Redsys) para confirmar con tu móvil.':method==='SEPA'?'Se cargaría en tu cuenta con un mandato SEPA que firmas una sola vez.':'Al continuar irías a la pasarela segura del proveedor (Stripe, Redsys o GoCardless). La web del club no ve ni guarda los datos de pago.'}));
-const close=()=>dlg.close?dlg.close():dlg.removeAttribute('open');
-$('#dlg-x').addEventListener('click',close);
-$('#dlg-ok').addEventListener('click',()=>{const d=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'short'});payTarget.forEach(([i,j])=>{const m=kids[i].ms[j];m.st='ok';log.push({d,c:`${kids[i].n} · cuota ${m.m} · ${method}`,a:m.fee})});close();render()});
-$('#sepa').addEventListener('click',()=>{sepa=!sepa;log.push({d:new Date().toLocaleDateString('es-ES',{day:'numeric',month:'short'}),c:sepa?'Mandato SEPA firmado':'Mandato SEPA revocado',a:0});render()});
-render();
 
 /* preinscripción */
 const sel=$('#f-anio');for(let y=season-4;y>=season-40;y--)sel.insertAdjacentHTML('beforeend',`<option>${y}</option>`);
