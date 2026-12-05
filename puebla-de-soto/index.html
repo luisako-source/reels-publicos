@@ -44,7 +44,7 @@ img{max-width:100%}a{color:inherit}
 
 <header class="ch"><div class="in"><img src="escudo.png" alt="Escudo del C.D. Puebla de Soto"><div style="flex:1"><div class="t1">Club Deportivo</div><div class="t2">Puebla de Soto</div><div class="t3">…tu club de la pedanía</div></div></div></header>
 <section id="inicio" style="max-width:760px;margin:0 auto;padding:22px 16px 10px">
- <div class="vid"><video src="escudo-animado.mp4" poster="escudo-poster.jpg" autoplay muted playsinline aria-label="Escudo del club animado"></video><button class="snd" id="snd">🔊 Activar sonido</button></div>
+ <div class="vid"><video src="escudo-v3.mp4" poster="escudo-poster-v3.jpg" autoplay muted playsinline aria-label="Escudo del club animado"></video><button class="snd" id="snd">🔊 Activar sonido</button></div>
  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px">
   <a class="rc fill" href="app.html#inscripcion"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21c1-4 3.5-6 7-6s6 2 7 6M19 4v6M16 7h6"/></svg><div><b>Inscripciones</b><span>Nuevo jugador/a</span></div></a>
   <a class="rc" href="app.html#renovacion"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><div><b>Renovaciones</b><span>Ya eres del club</span></div></a>
@@ -544,9 +544,10 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;con
 {const bl=[...document.querySelectorAll('.bbar a[href^="#"]')];const secs=bl.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){bl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(x=>io.observe(x))}
 {const bt=document.getElementById('snd'),vd=document.querySelector('.vid video');if(bt&&vd){
-const label=()=>{bt.textContent=vd.ended?(vd.muted?'🔊 Ver de nuevo con sonido':'↻ Ver de nuevo'):(vd.muted?'🔊 Activar sonido':'🔇 Silenciar')};
-vd.addEventListener('ended',label);
-bt.addEventListener('click',()=>{if(vd.ended||vd.muted){vd.muted=false;vd.currentTime=0;vd.play().catch(()=>{})}else{vd.muted=true}label()})}}
+// el vídeo se ve una sola vez al cargar la página; el sonido se activa sin reiniciarlo
+vd.loop=false;
+bt.addEventListener('click',()=>{vd.muted=!vd.muted;bt.textContent=vd.muted?'🔊 Activar sonido':'🔇 Silenciar'});
+vd.addEventListener('ended',()=>{bt.hidden=true;vd.muted=true});}}
 </script>
 </body>
 </html>
