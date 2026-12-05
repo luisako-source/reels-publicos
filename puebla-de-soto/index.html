@@ -6,10 +6,10 @@
 <title>C.D. Puebla de Soto</title>
 <meta name="description" content="Club Deportivo Puebla de Soto: escuela de fútbol base en Puebla de Soto (Murcia) desde 1989. Inscripciones, renovaciones, pago de cuotas y app del club.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#121417">
+<meta name="theme-color" content="#0b0d10">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE  portada de club sobria: una tarjeta de visita con botones grandes
    IDEA   el tablón de entrada del club: escudo, cuatro puertas y el contacto
@@ -129,6 +129,50 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 </div>
 
 <footer><div class="wrap"><span>© <span id="yr">2026</span> Club Deportivo Puebla de Soto</span><nav><a href="#privacidad">Aviso legal</a><a href="#privacidad">Privacidad</a><a href="#privacidad">Cookies</a><a href="app.html">App del club</a></nav></div></footer>
+<style id="modern">
+/* capa moderna: brillo vino y dorado, cristal, degradados y tipografía con carácter */
+[hidden]{display:none!important}
+:root{--glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.08);--edge:rgba(255,255,255,.10);--grad:linear-gradient(135deg,#ef5a43 0%,#c62f22 55%,#8f1c13 100%)}
+body{background:radial-gradient(900px 520px at 50% -160px,rgba(198,47,34,.42),transparent 62%),radial-gradient(700px 420px at 105% 8%,rgba(216,178,74,.13),transparent 60%),radial-gradient(600px 400px at -10% 40%,rgba(63,135,38,.10),transparent 60%),#0b0d10;background-attachment:fixed}
+h1,h2,h3,.amt,.door b,.top b{font-family:"Outfit",Inter,sans-serif}
+h1{font-size:clamp(30px,6vw,44px);font-weight:800;letter-spacing:-.025em}
+h2{font-weight:700}
+.card,.door,.contact a,.cats span,.legal details{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:20px}
+.card{transition:transform .18s,border-color .18s,background .18s}
+a.card:hover,.door:hover,.contact a:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.22);background:var(--glass2)}
+.btn{background:var(--grad);border:0;border-radius:16px;font-weight:700;box-shadow:0 12px 30px -8px rgba(239,90,67,.55),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn:hover{background:var(--grad);filter:brightness(1.08)}
+.btn.ghost{background:var(--glass);border:1px solid var(--edge);box-shadow:none}
+.ico{background:linear-gradient(135deg,rgba(239,90,67,.22),rgba(216,178,74,.14));border:1px solid var(--edge);border-radius:14px;font-size:20px}
+.pill.due{background:rgba(216,178,74,.16);color:#f3d77e}.pill.ok{background:rgba(70,196,119,.16);color:#8ee6ad}.pill.late{background:rgba(239,90,67,.18);color:#ffb0a6}
+.steps i{height:5px}.steps i.on{background:var(--grad);box-shadow:0 0 12px rgba(239,90,67,.6)}
+.opt input:checked+.card{border-color:#ef5a43;box-shadow:0 0 0 1px #ef5a43 inset,0 10px 30px -12px rgba(239,90,67,.6);background:rgba(239,90,67,.08)}
+input,select{background:rgba(0,0,0,.28);border:1px solid var(--edge);border-radius:14px}
+input:focus,select:focus{border-color:#ef5a43;outline:none;box-shadow:0 0 0 3px rgba(239,90,67,.25)}
+.top{background:rgba(11,13,16,.72);border-bottom:1px solid var(--edge)}
+.tabs a.on{background:var(--grad);color:#fff;box-shadow:0 6px 18px -6px rgba(239,90,67,.6)}
+.amt{font-size:42px;background:linear-gradient(90deg,#fff,#f3d77e);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* tarjeta de cuotas de la app */
+#v-inicio>a.card:first-of-type{background:linear-gradient(135deg,rgba(239,90,67,.30),rgba(143,28,19,.35) 60%,rgba(216,178,74,.18));border-color:rgba(239,90,67,.45);box-shadow:0 20px 50px -20px rgba(239,90,67,.6)}
+/* portada */
+.hero{border-bottom:0}
+.hero svg.bg{opacity:.55}
+.hero img{filter:drop-shadow(0 0 40px rgba(239,90,67,.45)) drop-shadow(0 18px 30px rgba(0,0,0,.6));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.hero h1{background:linear-gradient(180deg,#fff 30%,#f3d0c9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.facts span{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(10px)}
+.door{min-height:140px}
+.door svg{color:#f3d77e}
+.door.main{background:var(--grad);border:0;position:relative;overflow:hidden;box-shadow:0 22px 50px -18px rgba(239,90,67,.75)}
+.door.main::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transform:translateX(-100%);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
+.door.main b{font-size:22px}
+.sp a{border-radius:18px;box-shadow:0 10px 30px -14px rgba(0,0,0,.7)}
+.bar{background:rgba(11,13,16,.82)}.bar a.on svg{color:#ef5a43;filter:drop-shadow(0 0 6px rgba(239,90,67,.7))}
+/* el hueco para la barra inferior va al final para que no se anule */
+@media(max-width:700px){main{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}}
+@media (prefers-reduced-motion:reduce){.hero img,.door.main::after{animation:none!important}}
+</style>
 <script>{document.getElementById('yr').textContent=new Date().getFullYear()}</script>
 </body>
 </html>
