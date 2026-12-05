@@ -335,6 +335,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 @media(min-width:900px){.bbar{left:50%;right:auto;transform:translateX(-50%);bottom:14px;width:min(640px,92vw);border-radius:22px;padding-bottom:8px}body{padding-bottom:110px}}
 @media (prefers-reduced-motion:reduce){.rc.dark::after{animation:none}}
 @media(max-width:560px){.rc:not(.dark){flex-direction:column;align-items:flex-start;gap:10px;padding:18px 16px}.rc:not(.dark) b{font-size:19px}.rc:not(.dark) span{font-size:15px}}
+.rep{width:44px;height:44px;padding:0!important;display:grid;place-items:center;font-size:22px!important;line-height:1;opacity:.85}.rep:hover{opacity:1}
 .snd{position:absolute;right:14px;bottom:14px;border:2px solid var(--ring);background:var(--dk);color:#fff;border-radius:999px;padding:10px 18px;font:700 15px Figtree,sans-serif;cursor:pointer}
 </style>
 <style id="app-rincon">
@@ -441,7 +442,7 @@ vd.loop=false;vd.removeAttribute('loop');
 const etiqueta=()=>{bt.textContent=vd.muted?'🔊 Activar sonido':'🔇 Silenciar'};
 let done=false;
 const box=vd.parentElement;const im=new Image();im.src='escudo-poster-v3.jpg';im.alt='Escudo del C.D. Puebla de Soto';im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';
-const rep=document.createElement('button');rep.className='snd';rep.textContent='↻ Ver otra vez';rep.hidden=true;box.appendChild(rep);
+const rep=document.createElement('button');rep.className='snd rep';rep.textContent='↻';rep.setAttribute('aria-label','Ver otra vez la animación');rep.title='Ver otra vez';rep.hidden=true;box.appendChild(rep);
 let tmr;
 const fijar=()=>{if(done)return;done=true;clearTimeout(tmr);try{vd.pause()}catch(e){};vd.replaceWith(im);bt.hidden=true;rep.hidden=false};
 rep.addEventListener('click',e=>{e.stopPropagation();done=false;im.replaceWith(vd);vd.currentTime=0;vd.muted=false;vd.play().catch(()=>{vd.muted=true;vd.play().catch(()=>{})});rep.hidden=true;bt.hidden=false;etiqueta();tmr=setTimeout(fijar,15000)});
