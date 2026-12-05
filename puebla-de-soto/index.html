@@ -386,33 +386,33 @@ input,select{font:16px Barlow,sans-serif;min-height:48px;padding:0 14px;border-r
 </div></section>
 
 <style>
-.spons{background:var(--lime);text-align:left}
+.spons{background:var(--bg);text-align:left;border-top:1px solid var(--line)}
 .logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:14px;margin-top:26px}
-.logo{min-height:110px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font:800 26px "Barlow Condensed",sans-serif;text-align:center;padding:12px}
-a.logo{text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}a.logo:hover{transform:translateY(-3px);border-color:var(--pitch)}.logo .lk{color:var(--red-ink);font-weight:700}
+.logo{min-height:130px;border-radius:14px;background:#fff;color:#1d0d0b;border:1px solid #e6dcda;display:grid;place-items:center;font:800 26px "Barlow Condensed",sans-serif;text-align:center;padding:12px}
+a.logo{text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}a.logo:hover{transform:translateY(-3px);border-color:var(--pitch)}.logo .lk{color:#a3200f;font-weight:700}
 .slogo{max-width:170px;max-height:60px;width:auto;height:auto;display:block;margin:0 auto 4px;object-fit:contain}
-.logo small{display:block;font:600 14px Barlow,sans-serif;color:var(--soft);margin-top:4px}
-.logo.empty{border-style:dashed;color:var(--soft);font:600 16px Barlow,sans-serif}
-.main-spon{margin-top:26px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);border-radius:20px;overflow:hidden;text-decoration:none;color:#fff;background:var(--deep);box-shadow:0 20px 40px rgba(61,11,7,.25);transition:transform .15s}
+.logo small{display:block;font:600 14px Barlow,sans-serif;color:#6b5552;margin-top:4px}
+.logo.empty{border-style:dashed;color:#7a6461;background:transparent;font:600 16px Barlow,sans-serif}
+.main-spon{margin-top:26px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);border-radius:20px;overflow:hidden;text-decoration:none;color:#1d0d0b;background:#fff;border:1px solid #e6dcda;box-shadow:0 14px 34px rgba(29,13,11,.08);transition:transform .15s}
 .main-spon:hover{transform:translateY(-3px)}
-.ms-l{background:var(--pitch);padding:26px 28px;display:grid;align-content:center}
-.ms-l small{font-size:14px;color:var(--lamp);font-weight:700}
+.ms-l{padding:26px 28px;display:grid;align-content:center;border-right:1px solid #eee4e2}
+.ms-l small{font-size:14px;color:#6b5552;font-weight:700}
 .ms-l b{font:800 clamp(56px,7vw,84px)/.95 "Barlow Condensed",sans-serif;letter-spacing:.02em}
 .ms-l span{font:600 20px "Barlow Condensed",sans-serif}
 .ms-logo{width:min(260px,100%);height:auto;margin-top:10px;display:block}
 .ms-r{padding:26px 28px;display:grid;gap:6px;align-content:center}
-.ms-r em{font:italic 800 clamp(28px,3vw,38px)/1 "Barlow Condensed",sans-serif;color:var(--lamp)}
-.ms-go{font-weight:700;margin-top:6px}
-@media(max-width:640px){.main-spon{grid-template-columns:1fr}}
+.ms-r em{font:italic 800 clamp(28px,3vw,38px)/1 "Barlow Condensed",sans-serif;color:#1d0d0b}
+.ms-go{font-weight:700;margin-top:6px;color:#a3200f}.ms-r span{color:#4d3b38}
+@media(max-width:640px){.main-spon{grid-template-columns:1fr}.ms-l{border-right:0;border-bottom:1px solid #eee4e2}}
 </style>
 <section class="band spons" id="patrocinadores"><div class="wrap">
  <h2>Gracias a quienes nos empujan</h2>
  <p class="lead">Empresas de la zona que hacen posible que cada niño tenga equipación, campo y torneo.</p>
  <a class="main-spon" href="https://www.gadeasesores.com" rel="noopener">
-  <span class="ms-l"><small>Patrocinador principal</small><img class="ms-logo" src="https://www.gadeasesores.com/wp-content/themes/gade/assets/images/logo-gade-blanco.svg" alt="GADE Asesores y Abogados" onerror="this.outerHTML='<b>GADE</b><span>Asesores y Abogados</span>'"></span>
+  <span class="ms-l"><small>Patrocinador principal</small><img class="ms-logo" referrerpolicy="no-referrer" src="https://www.gadeasesores.com/wp-content/themes/gade/assets/images/logo-gade-header.svg" alt="GADE Asesores y Abogados" onerror="this.outerHTML='<b>GADE</b><span>Asesores y Abogados</span>'"></span>
   <span class="ms-r"><em>Contigo desde 1975</em><span>Asesoría fiscal, laboral y contable, seguros y abogados en Murcia</span><span class="ms-go">gadeasesores.com →</span></span>
  </a>
- <div class="logos"><a class="logo" href="https://clesol.es/" rel="noopener"><img class="slogo" src="https://clesol.es/wp-content/uploads/2025/11/Logo_V2_Clesol.png" alt="CLESOL" onerror="this.outerHTML='CLESOL'"><small>Limpieza y mantenimiento de placas solares</small><small class="lk">Visitar web →</small></a><a class="logo" href="https://wearejeff.com/es/mrjeff/store/santodomingo-seiquer/" rel="noopener">Mr Jeff<small>Lavandería · C/ Alejandro Séiquer, 26 · Murcia</small><small class="lk">Visitar web →</small></a><div class="logo">Electro Llorente</div><div class="logo empty">Tu empresa aquí</div></div>
+ <div class="logos"><a class="logo" href="https://clesol.es/" rel="noopener"><img class="slogo" referrerpolicy="no-referrer" src="https://clesol.es/wp-content/uploads/2025/11/Logo_V2_Clesol.png" alt="CLESOL" onerror="this.outerHTML='CLESOL'"><small>Limpieza y mantenimiento de placas solares</small><small class="lk">Visitar web →</small></a><a class="logo" href="https://wearejeff.com/es/mrjeff/store/santodomingo-seiquer/" rel="noopener">Mr Jeff<small>Lavandería · C/ Alejandro Séiquer, 26 · Murcia</small><small class="lk">Visitar web →</small></a><a class="logo" href="https://www.electrollorente.es/" rel="noopener"><img class="slogo" referrerpolicy="no-referrer" src="https://electrollorente.es/wp-content/uploads/2024/02/logo-letras-imagen.webp" alt="Electro Llorente" onerror="this.outerHTML='Electro Llorente'"><small>Reparación de electrodomésticos · Puebla de Soto</small><small class="lk">Visitar web →</small></a><div class="logo empty">Tu empresa aquí</div></div>
 </div></section>
 
 <style>
