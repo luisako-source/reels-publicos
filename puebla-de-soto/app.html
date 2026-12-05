@@ -104,6 +104,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 4px;
  <a class="rc dark" href="#cuotas" style="margin-top:20px"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><div><b>Pago de cuotas</b><span>Paga la cuota de la temporada</span></div></a>
  <a class="rc" href="#resultados" style="margin-top:20px"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>Calendarios y resultados</b><span>Partidos de nuestros equipos</span></div></a>
  <div class="stats" style="margin-top:20px"><div><b>19</b><span>Equipos</span></div><div><b>~300</b><span>Licencias</span></div><div><b>1989</b><span>Fundación</span></div></div>
+ <h3 style="margin:24px 2px 10px">Más del club</h3>
+ <div class="masg"><a href="#familias"><span>👨‍👩‍👧</span><div>Área de familias<small>Cuotas y recibos</small></div></a><a href="#tienda"><span>🛍️</span><div>Tienda<small>Ropa y equipación</small></div></a><a href="#campus"><span>☀️</span><div>Campus<small>Navidad y verano</small></div></a><a class="live" href="https://baseados.tv/" target="_blank" rel="noopener"><span>🎥</span><div><i class="dotlive"></i>En directo<small>Partidos en Baseados</small></div></a></div>
+ <a class="card" href="https://apps.apple.com/es/app/ffrm-app/id6504283503" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;text-decoration:none;margin-top:12px"><span class="ico">📲</span><div><h3>FFRM-APP</h3><p>Resultados y avisos oficiales de tus equipos</p></div><span class="chev">↗</span></a>
  <h3 style="margin:24px 2px 10px">Avisos</h3>
  <div id="avisos"></div>
  <p class="sample">Avisos de ejemplo; los publicará el club.</p>
@@ -366,8 +369,173 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 4px;
  <p class="sample">El club atiende por WhatsApp en el 644 797 032 (no recibe llamadas en ese número).</p>
 </section>
 
+
+<!-- MÁS DEL CLUB -->
+<section class="view" id="v-mas">
+ <h1>Más del club</h1>
+ <div class="list" style="margin-top:14px">
+  <a class="card" href="#familias"><span class="ico">👨‍👩‍👧</span><div><h3>Área de familias</h3><p>Cuotas, recibos y datos de tus hijos</p></div><span class="chev">›</span></a>
+  <a class="card" href="#tienda"><span class="ico">🛍️</span><div><h3>Tienda del club</h3><p>Equipación, ropa de paseo y regalos</p></div><span class="chev">›</span></a>
+  <a class="card" href="#campus"><span class="ico">☀️</span><div><h3>Campus</h3><p>Navidad, Semana Santa y verano</p></div><span class="chev">›</span></a>
+  <a class="card" href="https://baseados.tv/" target="_blank" rel="noopener"><span class="ico">🎥</span><div><h3>Partidos en directo</h3><p>Retransmisiones de fútbol base en Baseados</p></div><span class="chev">↗</span></a>
+  <a class="card" href="https://apps.apple.com/es/app/ffrm-app/id6504283503" target="_blank" rel="noopener"><span class="ico">📲</span><div><h3>FFRM-APP</h3><p>App oficial de la Federación: resultados y avisos de tus equipos</p></div><span class="chev">↗</span></a>
+ </div>
+ <p class="sample">En Android, busca «FFRM-APP» en <a href="https://play.google.com/store/search?q=FFRM-APP&amp;c=apps" target="_blank" rel="noopener">Google Play</a>.</p>
+</section>
+
+<!-- ÁREA DE FAMILIAS -->
+<section class="view" id="v-familias">
+ <div id="fa-login">
+  <h1>Área de familias</h1>
+  <p style="color:var(--soft);margin:6px 0 14px">Entra con el correo que diste al inscribir a tu hijo o hija para ver sus cuotas, descargar los recibos y mantener sus datos al día.</p>
+  <form class="card" id="fa-form" novalidate>
+   <label class="f">Correo electrónico<input id="fa-mail" type="email" autocomplete="email" placeholder="familia@ejemplo.com"></label>
+   <label class="f">Clave<input id="fa-pass" type="password" autocomplete="current-password" placeholder="Tu clave"></label>
+   <button class="btn full" type="submit">Entrar</button>
+   <p style="font-size:14px;margin-top:12px"><a href="#" id="fa-olv">He olvidado mi clave</a> · <a href="#inscripcion">Aún no somos del club</a></p>
+  </form>
+  <p class="sample">Demostración: entra con cualquier correo y clave para ver una familia de ejemplo.</p>
+ </div>
+ <div id="fa-app" hidden>
+  <div class="row" style="margin-bottom:12px"><div><h1>Hola, familia</h1><p style="margin:2px 0 0;color:var(--soft)" id="fa-who"></p></div><button class="btn ghost" id="fa-out" style="margin-left:auto;min-height:40px">Salir</button></div>
+  <div class="fa-kids" id="fa-kids" role="tablist" aria-label="Jugadores"></div>
+  <div class="card fa-sum" id="fa-sum"></div>
+  <h3 style="margin:18px 2px 10px">Cuotas de la temporada</h3>
+  <div class="card" style="padding:8px 16px"><table id="fa-cuotas"></table></div>
+  <h3 style="margin:18px 2px 10px">Esta semana</h3>
+  <div class="card" id="fa-semana"></div>
+  <h3 style="margin:18px 2px 10px">Documentos</h3>
+  <div class="list" id="fa-docs"></div>
+  <h3 style="margin:18px 2px 10px">Autorizaciones</h3>
+  <div class="card" id="fa-aut"></div>
+  <p class="sample">Datos de ejemplo. En la versión real cada familia solo ve a sus hijos, con acceso por clave personal.</p>
+ </div>
+</section>
+
+<!-- PANEL DEL CLUB -->
+<section class="view" id="v-panel">
+ <div id="pa-login">
+  <h1>Panel del club</h1>
+  <p style="color:var(--soft);margin:6px 0 14px">Acceso para la junta directiva y la oficina: cobros, inscripciones, remesas y avisos.</p>
+  <form class="card" id="pa-form" novalidate>
+   <label class="f">Usuario<input id="pa-user" autocomplete="username" placeholder="oficina"></label>
+   <label class="f">Clave<input id="pa-pass" type="password" autocomplete="current-password"></label>
+   <button class="btn full" type="submit">Entrar al panel</button>
+  </form>
+  <p class="sample">Demostración: entra con cualquier usuario y clave.</p>
+ </div>
+ <div id="pa-app" hidden>
+  <div class="row" style="margin-bottom:12px"><h1>Panel del club</h1><button class="btn ghost" id="pa-out" style="margin-left:auto;min-height:40px">Salir</button></div>
+  <div class="kpis" id="pa-kpis"></div>
+  <h3 style="margin:18px 2px 10px">Cobros por categoría</h3>
+  <div class="card" style="padding:8px 16px"><table id="pa-cats"></table></div>
+  <h3 style="margin:18px 2px 10px">Recibos pendientes</h3>
+  <div class="card" style="padding:8px 16px"><table id="pa-pend"></table></div>
+  <div class="grid2" style="margin-top:12px">
+   <button class="btn" id="pa-remesa">Descargar remesa SEPA</button>
+   <button class="btn ghost" id="pa-lista">Descargar listado de jugadores</button>
+  </div>
+  <p class="sample">La remesa sale como hoja de cálculo para revisarla; en la versión real se genera el fichero del banco (norma SEPA, formato XML).</p>
+  <h3 style="margin:18px 2px 10px">Inscripciones nuevas</h3>
+  <div class="card" style="padding:8px 16px"><table id="pa-ins"></table></div>
+  <h3 style="margin:18px 2px 10px">Publicar un aviso</h3>
+  <form class="card" id="pa-aviso" novalidate>
+   <label class="f">Título<input id="pa-at" maxlength="60" placeholder="Ej.: Suspendidos los entrenamientos del jueves"></label>
+   <label class="f">Texto<input id="pa-ax" maxlength="140" placeholder="Ej.: Por lluvia. Se recuperan el viernes a la misma hora."></label>
+   <button class="btn full" type="submit">Publicar en la app</button>
+   <p class="pill ok" id="pa-aok" hidden style="white-space:normal;margin-top:10px">Aviso publicado. Ya aparece en la portada de la web.</p>
+  </form>
+  <p class="sample">Datos de ejemplo. Los avisos de esta demostración solo se guardan en este navegador.</p>
+ </div>
+</section>
+
+<!-- TIENDA -->
+<section class="view" id="v-tienda">
+ <a class="back" href="#mas">‹ Más del club</a>
+ <h1>Tienda del club</h1>
+ <p style="color:var(--soft);margin:6px 0 14px">Haz el pedido desde aquí y recógelo en la oficina del club. Lo que se recauda ayuda a pagar material y desplazamientos.</p>
+ <div class="shop" id="shop"></div>
+ <div class="card cart" id="cart" hidden>
+  <h3>Tu pedido</h3>
+  <table id="cart-t" style="margin-top:6px"></table>
+  <h3 style="margin:16px 0 8px">Forma de pago</h3>
+  <div class="grid2" id="cart-met"></div>
+  <button class="btn full" id="cart-go" style="margin-top:12px">Confirmar pedido</button>
+ </div>
+ <div class="card" id="cart-ok" hidden><span class="pill ok">Pedido recibido</span><h2 style="margin-top:10px" id="cart-ok-t"></h2><p id="cart-ok-p"></p><a class="btn ghost full" href="#tienda" id="cart-new" style="margin-top:12px">Hacer otro pedido</a></div>
+ <p class="sample">Productos y precios de ejemplo; el club fijará el catálogo con su proveedor.</p>
+</section>
+
+<!-- CAMPUS -->
+<section class="view" id="v-campus">
+ <a class="back" href="#mas">‹ Más del club</a>
+ <h1>Campus del C.D. Puebla de Soto</h1>
+ <p style="color:var(--soft);margin:6px 0 14px">Fútbol, juegos y amigos en las vacaciones escolares, con los entrenadores del club y la metodología de Escoles VCF. Abiertos también a niños y niñas que no juegan en el club.</p>
+ <div class="list" id="campus-l"></div>
+ <div class="card"><h3>Qué incluye</h3><p>Entrenamientos por edades, sesión de tecnificación con ProFútbolBase, camiseta del campus, almuerzo a media mañana, seguro deportivo y diploma el último día.</p></div>
+ <div class="card"><h3>Horario</h3><p>De 9:00 a 13:30, con servicio de acogida desde las 8:00 para familias que lo necesiten.</p></div>
+ <p class="sample">Fechas, plazas y precios de ejemplo; el club publicará cada campus.</p>
+</section>
+
+<!-- TEXTOS LEGALES -->
+<section class="view legal" id="v-aviso-legal">
+ <a class="back" href="./">‹ Inicio</a>
+ <h1>Aviso legal</h1>
+ <p class="draft">Borrador pendiente de revisión y aprobación por la junta directiva. Los datos entre corchetes los completará el club.</p>
+ <h3>Titular de la web</h3>
+ <p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI), se informa de que esta web y su aplicación pertenecen al <b>Club Deportivo Puebla de Soto</b>, con CIF G30338461 y domicilio social en C/ Nuestra Señora de las Mercedes, 2, 2.º, 30836 Puebla de Soto (Murcia), inscrito en el Registro de Entidades Deportivas de la Región de Murcia con el número [pendiente]. Contacto: [correo del club] y WhatsApp 644 797 032.</p>
+ <h3>Objeto y uso</h3>
+ <p>La web informa sobre la actividad del club y permite a las familias tramitar inscripciones, renovaciones y el pago de cuotas. Quien la usa se compromete a hacerlo de buena fe y a no introducir datos de terceros sin su autorización.</p>
+ <h3>Propiedad intelectual</h3>
+ <p>El escudo, los textos y las imágenes del club pertenecen al Club Deportivo Puebla de Soto o se usan con permiso de sus titulares. Las marcas y logotipos de patrocinadores y entidades colaboradoras pertenecen a cada una de ellas y aparecen solo para identificarlas.</p>
+ <h3>Enlaces</h3>
+ <p>La web enlaza con páginas de terceros, como la Federación de Fútbol de la Región de Murcia, el Valencia CF o los patrocinadores. El club no responde de sus contenidos ni de su política de privacidad.</p>
+ <h3>Pagos</h3>
+ <p>Los pagos con tarjeta o Bizum se hacen en la pasarela segura de la entidad bancaria del club. La web no ve ni guarda los datos de la tarjeta.</p>
+ <h3>Legislación</h3>
+ <p>Este aviso se rige por la legislación española.</p>
+</section>
+
+<section class="view legal" id="v-privacidad">
+ <a class="back" href="./">‹ Inicio</a>
+ <h1>Política de privacidad</h1>
+ <p class="draft">Borrador pendiente de revisión y aprobación por la junta directiva. Los datos entre corchetes los completará el club.</p>
+ <h3>Responsable del tratamiento</h3>
+ <p>Club Deportivo Puebla de Soto, CIF G30338461, C/ Nuestra Señora de las Mercedes, 2, 2.º, 30836 Puebla de Soto (Murcia). Contacto para protección de datos: [correo del club].</p>
+ <h3>Qué datos tratamos y para qué</h3>
+ <table class="lt"><thead><tr><th>Finalidad</th><th>Base jurídica</th></tr></thead><tbody>
+  <tr><td>Inscribir al jugador, tramitar su licencia federativa y organizar equipos, entrenamientos y partidos.</td><td>Ejecución de la relación con el club (art. 6.1.b RGPD).</td></tr>
+  <tr><td>Cobrar las cuotas, por tarjeta, Bizum o domiciliación bancaria, y emitir los recibos.</td><td>Ejecución de la relación con el club y obligaciones contables y fiscales (art. 6.1.b y c RGPD).</td></tr>
+  <tr><td>Enviar a las familias avisos sobre horarios, partidos y actividades del club.</td><td>Interés legítimo del club en organizar su actividad (art. 6.1.f RGPD).</td></tr>
+  <tr><td>Publicar fotos y vídeos de los jugadores en la web y en las redes del club.</td><td>Consentimiento, que puede retirarse en cualquier momento (art. 6.1.a RGPD).</td></tr>
+  <tr><td>Atender consultas por WhatsApp, redes sociales o el formulario.</td><td>Consentimiento de quien escribe (art. 6.1.a RGPD).</td></tr>
+ </tbody></table>
+ <h3>Menores de edad</h3>
+ <p>Los datos de los jugadores menores de catorce años los facilita y autoriza su madre, padre o tutor (art. 7 de la Ley Orgánica 3/2018). Pedimos solo los datos necesarios y no publicamos imágenes de ningún menor sin autorización.</p>
+ <h3>A quién se comunican</h3>
+ <p>A la Federación de Fútbol de la Región de Murcia, para la licencia federativa; a la mutualidad o aseguradora deportiva; a la entidad bancaria y la pasarela de pago, para los cobros; y a las administraciones públicas cuando lo exija la ley. El proveedor de la web y de la plataforma de pagos trata los datos por cuenta del club y con contrato de encargo de tratamiento.</p>
+ <h3>Cuánto tiempo los guardamos</h3>
+ <p>Mientras el jugador pertenezca al club. Después, los datos de cobros se conservan bloqueados durante los plazos que exigen las normas contables y fiscales, y el resto se suprime. Las fotos publicadas se retiran cuando se revoca la autorización.</p>
+ <h3>Tus derechos</h3>
+ <p>Puedes pedir el acceso, la rectificación, la supresión, la oposición, la limitación del tratamiento y la portabilidad de tus datos escribiendo a [correo del club] o en el domicilio del club, con una copia de tu documento de identidad. Si no te atendemos como corresponde, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>).</p>
+</section>
+
+<section class="view legal" id="v-cookies">
+ <a class="back" href="./">‹ Inicio</a>
+ <h1>Política de cookies</h1>
+ <p class="draft">Borrador pendiente de revisión y aprobación por la junta directiva.</p>
+ <h3>Qué usa esta web</h3>
+ <p>La web del club no usa cookies publicitarias ni de análisis. Solo guarda en tu navegador, sin cookies, alguna preferencia técnica necesaria para que funcione, como la sesión del área de familias. Este almacenamiento técnico no requiere consentimiento (art. 22.2 LSSI).</p>
+ <h3>Servicios de terceros</h3>
+ <p>Para mostrar el tipo de letra, la web carga las fuentes de Google Fonts, y algunas imágenes se sirven desde otros sitios, lo que permite a esos proveedores conocer la dirección IP de tu conexión. Los enlaces a WhatsApp, Instagram, Facebook, la Federación o Baseados te llevan a sus propias webs, que tienen sus propias políticas de cookies.</p>
+ <h3>Cómo borrarlas</h3>
+ <p>Puedes borrar en cualquier momento los datos que la web guarda en tu navegador desde la configuración de privacidad del propio navegador.</p>
+</section>
+
 </main>
 
+<footer class="afoot"><a href="#aviso-legal">Aviso legal</a> · <a href="#privacidad">Privacidad</a> · <a href="#cookies">Cookies</a> · <a href="#panel">Acceso club</a></footer>
+<style>.afoot{max-width:760px;margin:0 auto;padding:10px 16px 30px;text-align:center;font-size:13.5px;color:#6b5a57}.afoot a{color:inherit}</style>
 <a class="wa-float" href="https://wa.me/34644797032?text=Hola%2C%20escribo%20desde%20la%20web%20del%20C.D.%20Puebla%20de%20Soto" target="_blank" rel="noopener" aria-label="Escribir al club por WhatsApp"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg></a>
 <nav class="bbar" aria-label="Navegación principal"><a href="./" data-v="inicio" class=""><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span>Inicio</span></a><a href="#temporada" data-v="temporada" class=""><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Temporada</span></a><a href="#cuotas" data-v="cuotas" class="pay"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><span>Cuotas</span></a><a href="#club" data-v="club" class=""><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><span>El club</span></a><a href="#contacto" data-v="contacto" class=""><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contacto</span></a></nav>
 
@@ -516,7 +684,7 @@ sendForm('#f-ins','#i','Inscripción recibida','Hemos recibido la inscripción d
 sendForm('#f-ren','#r','Renovación recibida','%n queda renovado para la temporada en %c. Puedes pagar ya el primer plazo.');
 
 /* rutas */
-const parent={equipos:'temporada',entrenamientos:'temporada',equipacion:'temporada',patrocinadores:'temporada',ok:'cuotas',oficina:'cuotas',enviado:'inicio'};
+const parent={equipos:'temporada',entrenamientos:'temporada',equipacion:'temporada',patrocinadores:'temporada',ok:'cuotas',oficina:'cuotas',enviado:'inicio',mas:'inicio',familias:'inicio',tienda:'inicio',campus:'inicio',panel:'inicio','aviso-legal':'inicio',privacidad:'inicio',cookies:'inicio'};
 const route=()=>{let v=location.hash.slice(1)||'inicio';if(v==='inicio'){location.replace('./');return;}if(!document.getElementById('v-'+v))v='inicio';
  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
  const p=parent[v]||v;document.querySelectorAll('.bbar a,#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===p));
@@ -596,5 +764,136 @@ document.getElementById('ir-pago').addEventListener('click',e=>{const S=window.S
 setup('i','f-ins');setup('r','f-ren');
 })();
 </script>
+
+<style id="mejoras">
+.fa-kids{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto}
+.fa-kids button{flex:none;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;border:3px solid var(--ring,#e8b0a7);background:#fff;font:700 15px Figtree,sans-serif;color:#2a0b08;cursor:pointer}
+.fa-kids button[aria-selected=true]{background:#4a0f0b;border-color:#4a0f0b;color:#fff}
+.fa-kids i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#f2c3bb;color:#4a0f0b;font-style:normal;font-weight:900}
+.fa-sum{background:#4a0f0b!important;border-color:#4a0f0b!important;color:#fff}.fa-sum p{color:#f6d8d2!important}
+.fa-sum .amt{color:#f2c3bb}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpis div{background:#fff;border:3px solid var(--ring,#e8b0a7);border-radius:20px;padding:14px}
+.kpis b{display:block;font-size:26px;font-weight:900;color:#4a0f0b;line-height:1.1}.kpis span{font-size:13.5px;color:#6b5a57}
+.kpis div:first-child{background:#4a0f0b;border-color:#4a0f0b}.kpis div:first-child b{color:#f2c3bb}.kpis div:first-child span{color:#f6d8d2}
+@media(min-width:620px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bar2{height:8px;border-radius:8px;background:#f2e4e1;overflow:hidden;margin-top:4px}.bar2 i{display:block;height:100%;background:#4a0f0b;border-radius:8px}
+.shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.prod{background:#fff;border:3px solid var(--ring,#e8b0a7);border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.prod .pic{aspect-ratio:1;border-radius:14px;background:#f8f2f1;display:grid;place-items:center}
+.prod .pic svg{width:78%;height:78%}
+.prod h3{font-size:16px}.prod .pr{font-weight:900;font-size:18px;color:#4a0f0b}
+.prod select{min-height:40px;font-size:14px;padding:0 10px}
+.prod button{min-height:42px;font-size:15px;padding:0 10px}
+@media(min-width:620px){.shop{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cart{margin-top:14px;border-color:#4a0f0b!important}
+.opt{position:relative}
+#pa-ins .pill{white-space:normal;text-align:center}#pa-ins td,#pa-ins th{font-size:14px}
+.legal h3{margin:20px 0 4px;font-size:18px}.legal p{color:#3b2b29;line-height:1.6;margin:6px 0}
+.draft{background:#fff6e6;border:2px solid #f0c66a;border-radius:14px;padding:10px 14px;font-size:14px}
+.lt{font-size:14px;margin-top:8px}.lt td,.lt th{vertical-align:top;text-align:left!important;white-space:normal!important}.lt td:first-child{width:58%}
+.masg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.masg a{display:flex;align-items:center;gap:10px;padding:14px;border-radius:22px;border:3px solid var(--ring,#e8b0a7);background:#fff;text-decoration:none;color:#2a0b08;font-weight:800;font-size:15.5px;line-height:1.15}
+.masg a span{font-size:24px}.masg a small{display:block;font-weight:500;font-size:13px;color:#6b5a57}
+.masg a.live{background:#111;border-color:#111;color:#fff}.masg a.live small{color:#ccc}
+.dotlive{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b30;margin-right:4px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+</style>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur=v=>v.toLocaleString('es-ES',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+' €';
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const now=new Date();const season=now.getMonth()>=6?now.getFullYear():now.getFullYear()-1;
+const dl=(name,rows)=>{const csv='﻿'+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove()};
+
+/* avisos publicados desde el panel: aparecen arriba en la portada de la app */
+const pintaAvisos=()=>{const box=$('#avisos');if(!box)return;box.querySelectorAll('.pub').forEach(x=>x.remove());(ls.get('pds-avisos')||[]).slice().reverse().forEach(a=>box.insertAdjacentHTML('afterbegin',`<div class="card pub" style="border-color:#4a0f0b"><span class="pill due">Nuevo</span><h3 style="margin-top:6px">${esc(a.t)}</h3><p>${esc(a.x)}</p></div>`))};
+pintaAvisos();
+
+/* ---------- ÁREA DE FAMILIAS ---------- */
+const meses=['Sep','Oct','Nov','Dic','Ene','Feb','Mar','Abr','May','Jun'];
+const mesHoy=(now.getMonth()+4)%12; // 0 = septiembre
+const kids=[
+ {n:'Hugo',ap:'García Sánchez',cat:'Benjamín A',tipo:'esc',ent:'Martes y jueves, 17:30 – 19:00',par:'Sábado 10:00 · Puebla de Soto – U.D. Javalí Nuevo (casa)',img:true},
+ {n:'Lucía',ap:'García Sánchez',cat:'Infantil',tipo:'fed',ent:'Lunes, miércoles y viernes, 18:30 – 20:00',par:'Sábado 12:00 · La Alberca F.C. – Puebla de Soto (fuera)',img:false}];
+const recibos=k=>k.tipo==='esc'
+ ? meses.map((m,i)=>({c:'Cuota '+m,imp:i===0?45:28,st:i<mesHoy?'ok':i===mesHoy?'due':'next',via:'Domiciliación'}))
+ : [['1.er plazo','Sep',0],['2.º plazo','Dic',3],['3.er plazo','Mar',6]].map(p=>({c:p[0]+' ('+p[1]+')',imp:100,st:p[2]<mesHoy?'ok':p[2]===mesHoy?'due':'next',via:'Tarjeta o Bizum'}));
+const stTxt={ok:'Pagado',due:'Este mes',late:'Pendiente',next:'Próximo'};
+let kid=0;
+const pintaFam=()=>{
+ $('#fa-kids').innerHTML=kids.map((k,i)=>`<button role="tab" aria-selected="${i===kid}" data-k="${i}"><i>${k.n[0]}</i>${esc(k.n)}<small style="font-weight:500;opacity:.8">· ${esc(k.cat)}</small></button>`).join('');
+ const k=kids[kid],r=recibos(k),pend=r.filter(x=>x.st==='late'||x.st==='due'),pag=r.filter(x=>x.st==='ok');
+ const tot=pend.reduce((s,x)=>s+x.imp,0);
+ $('#fa-sum').innerHTML=`<div class="row"><div><p style="margin:0">${tot?'Pendiente de pago':'Todo al día'}</p><div class="amt">${eur(tot)}</div><p>${esc(k.n+' '+k.ap)} · ${esc(k.cat)} · ${k.tipo==='esc'?'cuota mensual domiciliada':'cuota de temporada en 3 plazos'}</p></div></div>${tot&&k.tipo!=='esc'?'<a class="btn full" href="#cuotas" style="margin-top:12px">Pagar ahora</a>':tot?'<p style="margin-top:10px">Se cargará en tu cuenta a primeros de mes. No tienes que hacer nada.</p>':''}`;
+ $('#fa-cuotas').innerHTML=`<tr><th>Concepto</th><th>Estado</th><th>Importe</th></tr>`+r.map(x=>`<tr><td>${esc(x.c)}<br><small style="color:#6b5a57">${x.via}</small></td><td><span class="pill ${x.st==='next'?'':x.st}">${stTxt[x.st]}</span></td><td>${eur(x.imp)}</td></tr>`).join('');
+ $('#fa-semana').innerHTML=`<p style="margin:0"><b>Entrenamientos:</b> ${esc(k.ent)}</p><p><b>Próximo partido:</b> ${esc(k.par)}</p><p><a href="https://www.ffrm.es/pnfg/NPcd/NFG_VerClub?cod_primaria=3001859&codigo_club=1122" target="_blank" rel="noopener">Calendario oficial en la FFRM ↗</a></p>`;
+ const docs=[...pag.slice(-2).map(x=>['🧾','Recibo · '+x.c,eur(x.imp)+' · pagado']),...(k.tipo==='esc'?[['🏦','Orden de domiciliación SEPA','Firmada al inscribir']]:[]),['🪪','Licencia federativa '+season+'-'+String(season+1).slice(2),'Tramitada por el club']];
+ $('#fa-docs').innerHTML=docs.map(d=>`<a class="card" href="#" data-doc="${esc(d[1])}"><span class="ico">${d[0]}</span><div><h3>${esc(d[1])}</h3><p>${esc(d[2])}</p></div><span class="chev">↓</span></a>`).join('');
+ $('#fa-aut').innerHTML=`<label class="chk" style="margin:0"><input type="checkbox" id="fa-img" ${k.img?'checked':''}><span><b style="color:#2a0b08">Fotos y vídeos en la web y redes del club</b><br>Puedes cambiarlo cuando quieras.</span></label><label class="chk"><input type="checkbox" checked disabled><span><b style="color:#2a0b08">Avisos del club por WhatsApp</b><br>Horarios, partidos y cambios de última hora.</span></label>`;
+};
+const famIn=mail=>{$('#fa-login').hidden=true;$('#fa-app').hidden=false;$('#fa-who').textContent=mail;pintaFam()};
+const famOut=()=>{ls.del('pds-fam');$('#fa-login').hidden=false;$('#fa-app').hidden=true};
+$('#fa-form').addEventListener('submit',e=>{e.preventDefault();const m=$('#fa-mail').value.trim()||'familia@ejemplo.com';ls.set('pds-fam',m);famIn(m)});
+$('#fa-out').addEventListener('click',famOut);
+$('#fa-olv').addEventListener('click',e=>{e.preventDefault();alertBox('Te enviaríamos un enlace al correo para crear una clave nueva. (Demostración: no se envía nada.)')});
+$('#fa-kids').addEventListener('click',e=>{const b=e.target.closest('button');if(b){kid=+b.dataset.k;pintaFam()}});
+$('#fa-docs').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();alertBox('Aquí se descargaría «'+a.dataset.doc+'» en PDF. (Demostración.)')});
+$('#fa-aut').addEventListener('change',e=>{if(e.target.id==='fa-img'){kids[kid].img=e.target.checked}});
+if(ls.get('pds-fam'))famIn(ls.get('pds-fam'));
+
+/* aviso discreto en lugar de alert() */
+function alertBox(t){let d=document.getElementById('toast');if(!d){d=document.createElement('div');d.id='toast';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom));z-index:99;background:#2a0b08;color:#fff;padding:12px 18px;border-radius:14px;max-width:min(92vw,460px);font-size:14.5px;box-shadow:0 12px 30px rgba(0,0,0,.3)';document.body.appendChild(d)}d.textContent=t;d.hidden=false;clearTimeout(d._t);d._t=setTimeout(()=>d.hidden=true,4200)}
+
+/* ---------- PANEL DEL CLUB ---------- */
+const nombres=['Hugo','Lucía','Pablo','Martina','Alejandro','Sofía','Daniel','Valeria','Mario','Carmen','Adrián','Paula','Álvaro','Julia','Iker','Noa','Marcos','Lola'];
+const apell=['García','Martínez','López','Sánchez','Pérez','Gómez','Navarro','Hernández','Ruiz','Moreno'];
+const catsP=[['Debutantes',22,'esc'],['Prebenjamín',36,'esc'],['Benjamín',44,'esc'],['Alevín',48,'fed'],['Infantil',40,'fed'],['Cadete',34,'fed'],['Juvenil',38,'fed'],['Sénior',30,'fed']];
+let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+const jug=[];catsP.forEach(c=>{for(let i=0;i<c[1];i++){const esc_=c[2]==='esc';const debe=rnd()<.09;jug.push({n:nombres[Math.floor(rnd()*nombres.length)]+' '+apell[Math.floor(rnd()*10)]+' '+apell[Math.floor(rnd()*10)],cat:c[0],t:c[2],cobr:esc_?45+28*Math.max(0,mesHoy-1)+(mesHoy>0?28:0):(mesHoy>=7?300:mesHoy>=4?200:100),debe:debe?(esc_?28:100):0,iban:'ES'+String(Math.floor(10+rnd()*89))+' **** **** **** '+String(Math.floor(1000+rnd()*8999))})}});
+const pintaPanel=()=>{
+ const cob=jug.reduce((s,j)=>s+j.cobr-j.debe,0),pen=jug.filter(j=>j.debe),penT=pen.reduce((s,j)=>s+j.debe,0);
+ $('#pa-kpis').innerHTML=`<div><b>${eur(cob)}</b><span>Cobrado esta temporada</span></div><div><b>${eur(penT)}</b><span>Pendiente (${pen.length} recibos)</span></div><div><b>${jug.length}</b><span>Jugadores</span></div><div><b>6</b><span>Inscripciones por revisar</span></div>`;
+ $('#pa-cats').innerHTML='<tr><th>Categoría</th><th>Al día</th><th>Jugadores</th></tr>'+catsP.map(c=>{const js=jug.filter(j=>j.cat===c[0]),ok=js.filter(j=>!j.debe).length,p=Math.round(ok/js.length*100);return `<tr><td>${c[0]}<div class="bar2"><i style="width:${p}%"></i></div></td><td>${p} %</td><td>${js.length}</td></tr>`}).join('');
+ $('#pa-pend').innerHTML='<tr><th>Jugador</th><th>Categoría</th><th>Importe</th></tr>'+pen.slice(0,8).map(j=>`<tr><td>${esc(j.n)}</td><td>${j.cat}</td><td>${eur(j.debe)}</td></tr>`).join('')+(pen.length>8?`<tr><td colspan="3" style="text-align:left;color:#6b5a57">y ${pen.length-8} más en el listado completo</td></tr>`:'');
+ const ins=[['Mateo R. L.','Debutantes','Pendiente de foto'],['Elena M. P.','Prebenjamín','Completa'],['Thiago S. G.','Benjamín','Pendiente de DNI del tutor'],['Aitana P. N.','Alevín','Completa'],['Bruno H. M.','Infantil','Completa'],['Iván G. R.','Cadete','Pendiente de mandato SEPA']];
+ $('#pa-ins').innerHTML='<tr><th>Jugador</th><th>Categoría</th><th>Estado</th></tr>'+ins.map(i=>`<tr><td>${i[0]}</td><td>${i[1]}</td><td><span class="pill ${i[2]==='Completa'?'ok':'due'}">${i[2]}</span></td></tr>`).join('');
+};
+const paIn=()=>{$('#pa-login').hidden=true;$('#pa-app').hidden=false;pintaPanel()};
+$('#pa-form').addEventListener('submit',e=>{e.preventDefault();ls.set('pds-panel',1);paIn()});
+$('#pa-out').addEventListener('click',()=>{ls.del('pds-panel');$('#pa-login').hidden=false;$('#pa-app').hidden=true});
+$('#pa-remesa').addEventListener('click',()=>{const d=new Date(now.getFullYear(),now.getMonth()+1,5).toLocaleDateString('es-ES');dl('remesa-sepa-demo.csv',[['Fecha de cargo','Jugador','Categoría','Concepto','IBAN','Importe'],...jug.filter(j=>j.t==='esc').map(j=>[d,j.n,j.cat,'Cuota '+meses[(mesHoy+1)%10],j.iban,'28,00'])])});
+$('#pa-lista').addEventListener('click',()=>dl('jugadores-demo.csv',[['Jugador','Categoría','Modalidad','Cobrado','Pendiente'],...jug.map(j=>[j.n,j.cat,j.t==='esc'?'Escuela':'Federado',String(j.cobr-j.debe).replace('.',','),String(j.debe)])]));
+$('#pa-aviso').addEventListener('submit',e=>{e.preventDefault();const t=$('#pa-at').value.trim(),x=$('#pa-ax').value.trim();if(!t){$('#pa-at').focus();return}const l=ls.get('pds-avisos')||[];l.push({t,x});ls.set('pds-avisos',l.slice(-3));e.target.reset();$('#pa-aok').hidden=false;setTimeout(()=>$('#pa-aok').hidden=true,4000);pintaAvisos()});
+if(ls.get('pds-panel'))paIn();
+
+/* ---------- TIENDA ---------- */
+const tee=(c1,c2,txt)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 14 14 24 6 42l14 6 6-8v50h48V40l6 8 14-6-8-18-16-10c-3 7-10 11-20 11S33 21 30 14z" fill="${c1}" stroke="#4a0f0b" stroke-width="2"/>${c2?`<rect x="38" y="20" width="7" height="70" fill="${c2}"/><rect x="55" y="20" width="7" height="70" fill="${c2}"/>`:''}${txt?`<text x="50" y="64" text-anchor="middle" font-family="Figtree" font-weight="900" font-size="14" fill="#fff">${txt}</text>`:''}</svg>`;
+const prods=[
+ {id:'cam',n:'Camiseta oficial',p:25,t:['6','8','10','12','14','S','M','L','XL'],pic:tee('#fff','#e83323')},
+ {id:'cha',n:'Chándal de paseo',p:42,t:['6','8','10','12','14','S','M','L','XL'],pic:tee('#4a0f0b','','PDS')},
+ {id:'sud',n:'Sudadera con capucha',p:30,t:['6','8','10','12','14','S','M','L','XL'],pic:tee('#b02418','','CLUB')},
+ {id:'mo',n:'Mochila del club',p:18,t:['Única'],pic:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="24" y="24" width="52" height="64" rx="14" fill="#4a0f0b"/><rect x="34" y="52" width="32" height="24" rx="6" fill="#b02418"/><path d="M38 24c0-10 24-10 24 0" fill="none" stroke="#4a0f0b" stroke-width="6"/></svg>'},
+ {id:'buf',n:'Bufanda',p:12,t:['Única'],pic:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 40h80v20H10z" fill="#b02418"/><path d="M22 40h8v20h-8zM46 40h8v20h-8zM70 40h8v20h-8z" fill="#fff"/><path d="M14 60v14M20 60v14M80 60v14M86 60v14" stroke="#b02418" stroke-width="3"/></svg>'},
+ {id:'bal',n:'Balón talla 4',p:20,t:['Única'],pic:'<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="#fff" stroke="#4a0f0b" stroke-width="3"/><path d="m50 34 13 9-5 15H42l-5-15z" fill="#4a0f0b"/></svg>'}];
+const cart=[];let metT='Tarjeta';
+$('#shop').innerHTML=prods.map(p=>`<div class="prod"><div class="pic">${p.pic}</div><h3>${p.n}</h3><div class="pr">${eur(p.p)}</div>${p.t.length>1?`<select aria-label="Talla de ${p.n}" data-t="${p.id}">${p.t.map(t=>`<option>${t}</option>`).join('')}</select>`:''}<button class="btn" data-add="${p.id}">Añadir</button></div>`).join('');
+const pintaCart=()=>{const c=$('#cart');c.hidden=!cart.length;$('#cart-ok').hidden=true;const tot=cart.reduce((s,x)=>s+x.p*x.q,0);
+ $('#cart-t').innerHTML=cart.map((x,i)=>`<tr><td>${esc(x.n)}${x.t!=='Única'?' · talla '+esc(x.t):''}<br><button class="lnk" data-del="${i}" style="all:unset;cursor:pointer;color:#a3200f;font-size:13px;font-weight:700">Quitar</button></td><td>× ${x.q}</td><td>${eur(x.p*x.q)}</td></tr>`).join('')+`<tr><th>Total</th><th></th><th>${eur(tot)}</th></tr>`;
+ $('#cart-met').innerHTML=['Tarjeta','Bizum','En la oficina'].map(m=>`<label class="opt"><input type="radio" name="cm" value="${m}" ${m===metT?'checked':''}><div class="card"><h3>${m}</h3><p>${m==='En la oficina'?'Pagas al recoger':'Pago seguro del banco'}</p></div></label>`).join('')};
+$('#shop').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const p=prods.find(x=>x.id===b.dataset.add),sel=document.querySelector(`[data-t="${p.id}"]`),t=sel?sel.value:'Única';const ya=cart.find(x=>x.id===p.id&&x.t===t);ya?ya.q++:cart.push({id:p.id,n:p.n,p:p.p,t,q:1});pintaCart();alertBox(p.n+' añadido al pedido.')});
+$('#cart').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){cart.splice(+d.dataset.del,1);pintaCart()}});
+$('#cart').addEventListener('change',e=>{if(e.target.name==='cm')metT=e.target.value});
+$('#cart-go').addEventListener('click',()=>{const tot=cart.reduce((s,x)=>s+x.p*x.q,0),num='T-'+String(Date.now()).slice(-5);$('#cart').hidden=true;$('#cart-ok').hidden=false;$('#cart-ok-t').textContent='Pedido '+num+' · '+eur(tot);$('#cart-ok-p').textContent=(metT==='En la oficina'?'Págalo al recogerlo en la oficina del club.':'Pago con '+metT.toLowerCase()+' completado (simulado).')+' Te avisaremos por WhatsApp cuando esté listo para recoger. (Demostración: no se ha enviado nada.)';cart.length=0});
+$('#cart-new').addEventListener('click',e=>{e.preventDefault();$('#cart-ok').hidden=true;window.scrollTo(0,0)});
+
+/* ---------- CAMPUS ---------- */
+const campus=[['Campus de Navidad','22, 23, 29 y 30 de diciembre','5 a 14 años','60 €','Quedan 14 plazas'],['Campus de Semana Santa','Del 30 de marzo al 1 de abril','5 a 14 años','45 €','Inscripción en marzo'],['Campus de verano','Julio, por semanas','5 a 16 años','85 € por semana','Inscripción en mayo']];
+$('#campus-l').innerHTML=campus.map((c,i)=>`<div class="card"><div class="row"><h3>${c[0]}</h3><span class="pill ${i?'':'ok'}" style="margin-left:auto">${c[4]}</span></div><p>${c[1]} · ${c[2]}</p><p><b style="color:#2a0b08">${c[3]}</b> · 10 % de descuento a jugadores del club y hermanos</p>${i?'':'<a class="btn full" href="https://wa.me/34644797032?text=Hola%2C%20quiero%20apuntar%20a%20mi%20hijo%2Fa%20al%20Campus%20de%20Navidad" target="_blank" rel="noopener" style="margin-top:12px">Reservar plaza por WhatsApp</a>'}</div>`).join('');
+}
+</script>
+
 </body>
 </html>
