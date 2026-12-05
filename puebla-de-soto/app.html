@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Kaushan+Script&display=swap" rel="stylesheet">
 <style>
 /* VOICE  app del club: sobria, oscura, rápida; como una app bancaria pero de fútbol base
    IDEA   la carpeta del club en el móvil: avisos, equipos, cuotas y papeles en tarjetas
@@ -86,29 +86,32 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 4px;
 </style>
 </head>
 <body>
-<header class="top">
- <div class="wrap">
-  <img src="escudo.png" alt="Escudo del C.D. Puebla de Soto">
-  <div><b>C.D. Puebla de Soto</b><small>App del club</small></div>
-  <a class="web" href="./">Web</a>
- </div>
- <nav class="tabs" id="tabs"></nav>
-</header>
+<header class="ch" id="top"><div class="in"><img src="escudo.png" alt="Escudo del C.D. Puebla de Soto"><div style="flex:1"><div class="t1">Club Deportivo</div><div class="t2">Puebla de Soto</div><div class="t3">…tu club de la pedanía</div></div></div></header>
+<nav class="tabs" id="tabs" hidden></nav>
 
 <main class="wrap">
 
 <!-- INICIO -->
 <section class="view" id="v-inicio">
- <h1>Hola, familia</h1>
- <p class="sample" style="margin-top:4px">Todo lo del club en un sitio: avisos, equipos, cuotas e inscripciones.</p>
- <a class="card row" href="#cuotas" style="text-decoration:none;padding:22px">
-  <div><span class="pill due">Temporada 2026-27</span><h2 style="margin-top:8px">Pago de cuotas</h2><p>Paga con tarjeta o Bizum en un minuto y recibe tu justificante.</p></div><span class="chev">›</span>
- </a>
- <h3 style="margin:18px 2px 10px">Avisos</h3>
+ <div class="vid"><video src="escudo-animado.mp4" poster="escudo-poster.jpg" autoplay muted loop playsinline aria-label="Escudo del club animado"></video><audio id="musica" src="musica.mp3" preload="none" loop></audio><button class="snd" id="snd" hidden>Activar sonido</button></div>
+ <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px">
+  <a class="rc fill" href="#inscripcion"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21c1-4 3.5-6 7-6s6 2 7 6M19 4v6M16 7h6"/></svg><div><b>Inscripciones</b><span>Nuevo jugador/a</span></div></a>
+  <a class="rc" href="#renovacion"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><div><b>Renovaciones</b><span>Ya eres del club</span></div></a>
+ </div>
+ <a class="rc dark" href="#cuotas" style="margin-top:20px"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><div><b>Pago de cuotas</b><span>Paga la cuota de la temporada</span></div></a>
+ <a class="rc" href="https://www.ffrm.es/" rel="noopener" style="margin-top:20px"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>Calendarios y resultados</b><span>Federación de Fútbol (FFRM)</span></div></a>
+ <div class="stats" style="margin-top:20px"><div><b>+20</b><span>Equipos</span></div><div><b>~300</b><span>Licencias</span></div><div><b>1989</b><span>Fundación</span></div></div>
+ <h3 style="margin:24px 2px 10px">Avisos</h3>
  <div id="avisos"></div>
  <p class="sample">Avisos de ejemplo; los publicará el club.</p>
- <h3 style="margin:18px 2px 10px">Accesos</h3>
- <div class="list" id="accesos"></div>
+ <div class="list" id="accesos" hidden></div>
+</section>
+<section class="view" id="v-club">
+ <h1>El club</h1>
+ <div class="card" style="margin-top:14px"><h3>Desde 1989</h3><p>El C.D. Puebla de Soto nació en 1989 en esta pedanía de Murcia. Hoy suma más de veinte equipos y cerca de trescientas licencias.</p></div>
+ <div class="card"><h3>Club conveniado Escoles VCF</h3><p>Desde julio de 2026 formamos parte del programa de clubes del Valencia CF en la Región de Murcia.</p></div>
+ <div class="card"><h3>Nuestros valores</h3><p>Formación, respeto y familia. El esfuerzo se aplaude antes que el resultado.</p></div>
+ <a class="btn full" href="./">Ver la web del club</a>
 </section>
 
 <!-- TEMPORADA -->
@@ -284,40 +287,70 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 4px;
 
 </main>
 
-<nav class="bar" id="bar"></nav>
+<nav class="bbar" aria-label="Navegación principal"><a href="#inicio" data-v="inicio" class=""><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span>Inicio</span></a><a href="#temporada" data-v="temporada" class=""><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Temporada</span></a><a href="#cuotas" data-v="cuotas" class="pay"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><span>Cuotas</span></a><a href="#club" data-v="club" class=""><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><span>El club</span></a><a href="#contacto" data-v="contacto" class=""><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contacto</span></a></nav>
 
-<style id="light">
-[hidden]{display:none!important}
-body{background:radial-gradient(900px 480px at 50% -200px,rgba(176,36,24,.12),transparent 65%),#fbf7f6}
-h1,h2,h3,.amt,.top b{font-family:"Playfair Display",Georgia,serif}
-h1{font-size:clamp(28px,6vw,38px);font-weight:800;letter-spacing:-.02em}
-.top{background:rgba(255,255,255,.9);border-bottom:1px solid var(--line);box-shadow:0 6px 24px -18px rgba(61,11,7,.35)}
-.tabs a{color:var(--soft)}.tabs a.on{background:var(--acc);color:#fff}
-.card{border-radius:18px;box-shadow:0 10px 28px -20px rgba(61,11,7,.45);transition:transform .15s,box-shadow .15s}
-a.card:hover{transform:translateY(-2px);box-shadow:0 16px 34px -18px rgba(61,11,7,.5)}
-.btn{border-radius:14px;background:linear-gradient(135deg,#c93a2c,#9e2015);box-shadow:0 12px 26px -12px rgba(176,36,24,.6)}
-.btn:hover{background:linear-gradient(135deg,#b8331f,#8a1a10)}
-.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:none}
-.ico{background:#fbefed;border-radius:14px;font-size:20px}
-.pill{background:#f6eeec;color:var(--soft)}.pill.ok{background:#e4f3e6;color:#1f6b38}.pill.due{background:#fbf1d9;color:#7a5b0c}.pill.late{background:#fde4e1;color:#a3200f}
-.steps i{background:#ecdfdc}.steps i.on{background:var(--acc)}
-.opt input:checked+.card{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset;background:#fff7f6}
-input,select{background:#fff;border:1px solid #e3d6d3}
-input:focus,select:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px rgba(176,36,24,.15)}
-.amt{font-size:40px;color:var(--acc)}
-#v-inicio>a.card:first-of-type{background:linear-gradient(135deg,#b02418,#8f1c13);border:0;color:#fff;box-shadow:0 18px 40px -18px rgba(176,36,24,.7)}
-#v-inicio>a.card:first-of-type p{color:#ffe1dc}#v-inicio>a.card:first-of-type .chev{color:#fff}
-#v-inicio>a.card:first-of-type .pill{background:rgba(255,255,255,.18);color:#fff}
-.sp a{border:1px solid var(--line);min-height:120px;box-shadow:0 10px 26px -18px rgba(61,11,7,.45)}
-.sp img{max-height:58px}
-.bar{background:rgba(255,255,255,.95);border-top:1px solid var(--line)}.bar a{color:#8a7471}.bar a.on{color:var(--acc)}.bar a.on svg{color:var(--acc)}
-@media(max-width:700px){main{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}}
-</style>
+
 <style id="shine">
 .btn:not(.ghost),#v-inicio>a.card:first-of-type{position:relative;overflow:hidden;background:linear-gradient(135deg,#ef5a43 0%,#c62f22 55%,#8f1c13 100%)!important;box-shadow:0 14px 34px -12px rgba(239,90,67,.7),inset 0 1px 0 rgba(255,255,255,.3)}
 .btn:not(.ghost)::after,#v-inicio>a.card:first-of-type::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.8s ease-in-out infinite;pointer-events:none}
 @keyframes shine{55%,100%{transform:translateX(120%)}}
 @media (prefers-reduced-motion:reduce){.btn::after,#v-inicio>a.card::after{animation:none!important}}
+</style>
+<style id="rincon">
+/* estilo de app de club: cabecera vino oscuro, tarjetas muy redondeadas con borde rosado, letra Figtree */
+:root{--dk:#4a0f0b;--dk2:#360a07;--lt:#f2c3bb;--ring:#e8b0a7;--bgp:#f8f2f1;--inkp:#2a0b08;--softp:#6e5551}
+html,body{background:var(--bgp)!important;color:var(--inkp)}
+body,button,input,select,.btn{font-family:Figtree,system-ui,sans-serif!important}
+h1,h2,h3,.amt,.score .n,.tl b,.match .d,.fees b,.quick b,.ticker,.top b,.crest,.kicker{font-family:Figtree,system-ui,sans-serif!important;letter-spacing:-.01em}
+h1,h2{font-weight:900}h3{font-weight:800}
+.ch{background:var(--dk);color:#fff;padding:18px max(4vw,16px) 22px}
+.ch .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:16px}
+.ch img{width:clamp(70px,14vw,104px);height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.ch .t1{font-weight:800;letter-spacing:.18em;font-size:clamp(11px,2.2vw,15px);text-transform:uppercase;opacity:.9}
+.ch .t2{font-weight:900;font-size:clamp(28px,6.4vw,50px);line-height:1;letter-spacing:.02em;text-transform:uppercase}
+.ch .t3{font-family:"Kaushan Script",cursive;font-size:clamp(17px,3.4vw,24px);color:#f6d8d2;margin-top:4px;text-align:right}
+.rc{border-radius:28px;border:3px solid var(--ring);background:#fff;padding:22px 24px;text-decoration:none;color:var(--inkp);display:flex;align-items:center;gap:18px;transition:transform .15s}
+.rc:hover{transform:translateY(-2px)}
+.rc svg{width:34px;height:34px;flex:none}
+.rc b{display:block;font-size:clamp(19px,3.6vw,24px);font-weight:900;line-height:1.1}
+.rc span{color:var(--softp);font-size:clamp(15px,2.6vw,18px)}
+.rc.fill{background:var(--lt);border-color:var(--lt)}
+.rc.dark{background:var(--dk);border-color:var(--dk);color:#fff;box-shadow:0 0 0 6px var(--ring);position:relative;overflow:hidden}
+.rc.dark span{color:#f6d8d2}.rc.dark b{font-size:clamp(23px,4.4vw,30px)}
+.rc.dark::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.8s ease-in-out infinite;pointer-events:none}
+@keyframes shine{55%,100%{transform:translateX(120%)}}
+.vid{border-radius:28px;overflow:hidden;background:#1a0705;aspect-ratio:1/1;max-height:520px;width:100%;position:relative}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.stats{background:var(--dk);color:#fff;border-radius:28px;padding:24px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;position:relative;overflow:hidden}
+.stats b{display:block;font-size:clamp(30px,6vw,44px);font-weight:900;color:var(--lt);line-height:1}
+.stats span{font-size:14px;color:#f6d8d2}
+.stats::before{content:"TEMPORADA 26/27";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font-weight:900;font-size:clamp(40px,9vw,80px);color:rgba(255,255,255,.05);white-space:nowrap;text-align:center;pointer-events:none}
+.bbar{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--dk);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -12px rgba(0,0,0,.4)}
+.bbar a{display:grid;justify-items:center;gap:3px;color:#f0d6d1;text-decoration:none;font-weight:700;font-size:13px;min-height:50px;padding-top:4px}
+.bbar svg{width:26px;height:26px}
+.bbar a.on{color:var(--lt)}.bbar a.on svg{filter:drop-shadow(0 0 6px rgba(242,195,187,.6))}
+.bbar a.pay{color:#fff}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+@media(min-width:900px){.bbar{left:50%;right:auto;transform:translateX(-50%);bottom:14px;width:min(640px,92vw);border-radius:22px;padding-bottom:8px}body{padding-bottom:110px}}
+@media (prefers-reduced-motion:reduce){.rc.dark::after{animation:none}}
+@media(max-width:560px){.rc:not(.dark){flex-direction:column;align-items:flex-start;gap:10px;padding:18px 16px}.rc:not(.dark) b{font-size:19px}.rc:not(.dark) span{font-size:15px}}
+.snd{position:absolute;right:14px;bottom:14px;border:2px solid var(--ring);background:var(--dk);color:#fff;border-radius:999px;padding:10px 18px;font:700 15px Figtree,sans-serif;cursor:pointer}
+</style>
+<style id="app-rincon">
+[hidden]{display:none!important}
+:root{--bg:#f8f2f1;--s1:#fff;--s2:#fbefed;--line:#e8b0a7;--ink:#2a0b08;--soft:#6e5551;--acc:#4a0f0b;--acc2:#360a07;--acc-ink:#4a0f0b}
+.card{border-radius:24px;border:3px solid #e8b0a7;box-shadow:none}
+.ico{background:#f2c3bb;border-radius:14px;font-size:20px}
+.btn:not(.ghost){background:#4a0f0b!important;box-shadow:0 0 0 4px #e8b0a7}
+.btn.ghost{background:#fff;border:3px solid #e8b0a7;color:#2a0b08}
+.pill.ok{background:#e4f3e6;color:#1f6b38}.pill.due{background:#fbf1d9;color:#7a5b0c}.pill.late{background:#fde4e1;color:#a3200f}
+.steps i.on{background:#4a0f0b}
+.opt input:checked+.card{border-color:#4a0f0b;box-shadow:0 0 0 1px #4a0f0b inset;background:#fff}
+input,select{background:#fff;border:2px solid #ecd3ce;border-radius:14px}
+.amt{color:#4a0f0b}
+main{padding-top:20px}
+.bar{display:none!important}
+.sp a{border:3px solid #e8b0a7;box-shadow:none}
 </style>
 <script>
 {
@@ -331,7 +364,7 @@ const season=now.getMonth()>=6?now.getFullYear():now.getFullYear()-1;
 const I={home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',ball:'<circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 5h-5L8 10z"/>',card:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 const nav=[['inicio','Inicio','home'],['temporada','Temporada','ball'],['cuotas','Cuotas','card'],['inscripcion','Inscribirse','pen'],['contacto','Contacto','more']];
-$('#bar').innerHTML=nav.map(n=>`<a href="#${n[0]}" data-v="${n[0]}">${svg(n[2])}<span>${n[1]}</span></a>`).join('');
+
 $('#tabs').innerHTML=[...nav.slice(0,4),['renovacion','Renovaciones'],nav[4]].map(n=>`<a href="#${n[0]}" data-v="${n[0]}">${n[1]}</a>`).join('');
 
 /* datos */
@@ -397,10 +430,12 @@ sendForm('#f-ren','#r','Renovación recibida','%n queda renovado para la tempora
 const parent={equipos:'temporada',entrenamientos:'temporada',equipacion:'temporada',patrocinadores:'temporada',ok:'cuotas',oficina:'cuotas',enviado:'inicio'};
 const route=()=>{let v=location.hash.slice(1)||'inicio';if(!document.getElementById('v-'+v))v='inicio';
  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
- const p=parent[v]||v;document.querySelectorAll('#bar a,#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===p));
+ const p=parent[v]||v;document.querySelectorAll('.bbar a,#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===p));
  if(v==='cuotas'&&$('#c4').hidden&&$('#c3').hidden&&$('#c2').hidden)step(1);window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);step(1);route();
 }
+{const au=document.getElementById('musica'),bt=document.getElementById('snd');if(au&&bt){fetch('musica.mp3',{method:'HEAD'}).then(r=>{if(r.ok)bt.hidden=false}).catch(()=>{});
+bt.addEventListener('click',()=>{if(au.paused){au.play().then(()=>{bt.textContent='Silenciar'}).catch(()=>{})}else{au.pause();bt.textContent='Activar sonido'}})}}
 </script>
 </body>
 </html>
